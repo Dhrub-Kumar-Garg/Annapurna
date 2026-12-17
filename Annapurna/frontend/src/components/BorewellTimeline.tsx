@@ -102,14 +102,21 @@ export function BorewellTimeline({
       .filter((slot) => slot.pump_id === pumpId)
       .sort((a, b) => a.start.localeCompare(b.start))
 
+    const [pumpWord, pumpNum] = pumpLabel.split(' ')
+
     return (
       <div className="flex items-stretch gap-2">
         {/* Pump Row Header */}
-        <div className="flex w-20 shrink-0 flex-col justify-center rounded-xl border border-[#6E7B73]/30 bg-[#FAF7F0] px-2.5 py-2">
-          <span className="flex items-center gap-1 text-xs font-extrabold text-[#3B5B78]">
-            <Droplets className="h-3.5 w-3.5 shrink-0 text-[#3B5B78]" />
-            <span className="truncate">{pumpLabel}</span>
+        <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl border border-[#6E7B73]/30 bg-[#FAF7F0] px-1.5 py-1 text-center">
+          <span className="inline-flex items-center gap-1 text-[11px] font-extrabold leading-tight text-[#3B5B78]">
+            <Droplets className="h-3 w-3 shrink-0 text-[#3B5B78]" />
+            <span>{pumpWord}</span>
           </span>
+          {pumpNum && (
+            <span className="mt-0.5 text-sm font-black leading-none text-[#242926]">
+              {pumpNum}
+            </span>
+          )}
         </div>
 
         {/* Gantt Track (14:00 -> 18:00) */}
