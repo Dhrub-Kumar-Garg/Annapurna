@@ -748,7 +748,7 @@ function buildWeatherSummary(mode: AppMode): WeatherSummary {
       dew_point_2m_c: 3.2,
       soil_temp_0cm_c: 6.9,
       soil_moisture_0_to_1cm: 0.27,
-      source: 'PalaGuard Mock Microclimate Engine (Open-Meteo + TPI)',
+      source: 'Annapurna Mock Microclimate Engine (Open-Meteo + TPI)',
     }
   }
 
@@ -762,7 +762,7 @@ function buildWeatherSummary(mode: AppMode): WeatherSummary {
     dew_point_2m_c: -0.9,
     soil_temp_0cm_c: 1.8,
     soil_moisture_0_to_1cm: 0.21,
-    source: 'PalaGuard Mock Microclimate Engine (Open-Meteo + Copernicus TPI)',
+    source: 'Annapurna Mock Microclimate Engine (Open-Meteo + Copernicus TPI)',
   }
 }
 

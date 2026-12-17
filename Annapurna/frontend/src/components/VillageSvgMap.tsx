@@ -19,38 +19,53 @@ interface PlotColorTheme {
   fill: string
   stroke: string
   strokeWidth: number
+  textColor: string
+  badgeBg: string
+  badgeText: string
   isFrost: boolean
 }
 
 function getPlotColorTheme(tempC: number, isSelected: boolean): PlotColorTheme {
   if (tempC <= 0.5) {
     return {
-      fill: '#dc2626',
-      stroke: isSelected ? '#e0f2fe' : '#38bdf8',
-      strokeWidth: isSelected ? 4 : 2.5,
+      fill: '#C8643B',
+      stroke: isSelected ? '#242926' : '#FAF7F0',
+      strokeWidth: isSelected ? 4 : 2,
+      textColor: '#FAF7F0',
+      badgeBg: '#242926',
+      badgeText: '#FAF7F0',
       isFrost: true,
     }
   }
   if (tempC <= 2.0) {
     return {
-      fill: '#d97706',
-      stroke: isSelected ? '#e0f2fe' : '#fde68a',
+      fill: '#E8B931',
+      stroke: isSelected ? '#242926' : '#A67C13',
       strokeWidth: isSelected ? 4 : 1.75,
+      textColor: '#242926',
+      badgeBg: '#FAF7F0',
+      badgeText: '#242926',
       isFrost: false,
     }
   }
   if (tempC <= 5.0) {
     return {
-      fill: '#0d9488',
-      stroke: isSelected ? '#e0f2fe' : '#5eead4',
+      fill: '#3B5B78',
+      stroke: isSelected ? '#242926' : '#FAF7F0',
       strokeWidth: isSelected ? 4 : 1.5,
+      textColor: '#FAF7F0',
+      badgeBg: '#242926',
+      badgeText: '#FAF7F0',
       isFrost: false,
     }
   }
   return {
-    fill: '#15803d',
-    stroke: isSelected ? '#e0f2fe' : '#86efac',
+    fill: '#3E8E55',
+    stroke: isSelected ? '#242926' : '#2A643B',
     strokeWidth: isSelected ? 4 : 1.5,
+    textColor: '#FAF7F0',
+    badgeBg: '#2A643B',
+    badgeText: '#FAF7F0',
     isFrost: false,
   }
 }
@@ -74,7 +89,9 @@ function formatHourBadge(hhmm: string, lang: Lang): string {
           ? 'सुबह'
           : 'AM'
   const h12 = hour % 12 === 0 ? 12 : hour % 12
-  return lang === 'hi' ? `${hhmm} (${h12}:${mStr} ${period})` : `${h12}:${mStr} ${period}`
+  return lang === 'hi'
+    ? `${hhmm} (${h12}:${mStr} ${period})`
+    : `${h12}:${mStr} ${period}`
 }
 
 export function VillageSvgMap({
@@ -141,28 +158,28 @@ export function VillageSvgMap({
   return (
     <section
       aria-label={t.villageMap.title}
-      className="w-full min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 shadow-xl"
+      className="w-full min-w-0 overflow-hidden rounded-2xl border border-[#6E7B73]/30 bg-[#F2ECE1] shadow-md"
     >
       {/* Map Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#6E7B73]/25 bg-[#F2ECE1] px-4 py-3">
         <div className="min-w-0">
-          <h2 className="text-sm font-extrabold text-white sm:text-base">
+          <h2 className="text-sm font-extrabold text-[#242926] sm:text-base">
             {t.villageMap.title}
           </h2>
-          <p className="text-xs text-slate-400">{t.villageMap.subtitle}</p>
+          <p className="text-xs text-[#6E7B73]">{t.villageMap.subtitle}</p>
         </div>
 
         <div className="flex items-center gap-2">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-extrabold tabular-nums ${
               lowestAtHour <= 0.5
-                ? 'border-cyan-400/60 bg-rose-600/25 text-rose-100'
+                ? 'border-[#C8643B] bg-[#C8643B] text-[#FAF7F0]'
                 : lowestAtHour <= 2.0
-                  ? 'border-amber-400/50 bg-amber-500/20 text-amber-100'
-                  : 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200'
+                  ? 'border-[#B88D16] bg-[#E8B931] text-[#242926]'
+                  : 'border-[#3E8E55] bg-[#E5F2E8] text-[#2A643B]'
             }`}
           >
-            <Snowflake className="h-3.5 w-3.5 text-cyan-300" />
+            <Snowflake className="h-3.5 w-3.5 shrink-0" />
             <span>
               {currentHour} • {lowestAtHour.toFixed(1)}°C
             </span>
@@ -170,66 +187,67 @@ export function VillageSvgMap({
         </div>
       </div>
 
-      {/* Topographic SVG Canvas + Floating Legend Pill */}
-      <div className="relative w-full bg-[#070E1A]">
-        {/* Floating Top-Right Legend Pill */}
-        <div
-          aria-label="Canopy temperature color legend"
-          className="pointer-events-auto absolute top-2.5 right-2.5 z-10 flex flex-col gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/90 px-2.5 py-2 text-[10px] font-bold text-slate-200 shadow-lg backdrop-blur-md"
-        >
-          <div className="grid grid-cols-2 gap-x-2.5 gap-y-1">
-            <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm bg-[#15803d]" />
-              <span>{t.villageMap.bandSafe}</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm bg-[#0d9488]" />
-              <span>{t.villageMap.bandCool}</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm bg-[#d97706]" />
-              <span>{t.villageMap.bandWarn}</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm border border-[#38bdf8] bg-[#dc2626]" />
-              <span>{t.villageMap.bandFrost}</span>
-            </span>
-          </div>
-          <div className="border-t border-slate-800 pt-1 text-center text-[10px] font-extrabold text-slate-300">
-            {t.villageMap.standardAppRef}{' '}
-            <span className="text-amber-300">
-              {weatherSummary.standard_app_temp_c.toFixed(1)}°C
-            </span>
-          </div>
+      {/* Single-Line Canopy Temperature Legend & Weather App Strip ABOVE Map */}
+      <div
+        aria-label="Canopy temperature color legend"
+        className="no-scrollbar flex w-full flex-nowrap items-center justify-between gap-3 overflow-x-auto whitespace-nowrap border-b border-[#6E7B73]/20 bg-[#FAF7F0] px-4 py-2 text-[11px] font-bold text-[#242926]"
+      >
+        <div className="flex shrink-0 flex-nowrap items-center gap-3.5">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 shrink-0 rounded-sm bg-[#3E8E55]" />
+            <span>{t.villageMap.bandSafe}</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 shrink-0 rounded-sm bg-[#3B5B78]" />
+            <span>{t.villageMap.bandCool}</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 shrink-0 rounded-sm bg-[#E8B931]" />
+            <span>{t.villageMap.bandWarn}</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 shrink-0 rounded-sm bg-[#C8643B]" />
+            <span>{t.villageMap.bandFrost}</span>
+          </span>
         </div>
 
+        <div className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#6E7B73]/30 bg-[#F2ECE1] px-2.5 py-0.5 text-[11px] font-extrabold text-[#242926]">
+          <span className="text-[#6E7B73]">{t.villageMap.standardAppRef}</span>
+          <span className="tabular-nums text-[#C8643B]">
+            {weatherSummary.standard_app_temp_c.toFixed(1)}°C
+          </span>
+        </div>
+      </div>
+
+      {/* Topographic SVG Canvas (viewBox extended top/bottom so headers never overlap polygons) */}
+      <div className="w-full bg-[#FAF7F0]">
         <svg
-          viewBox="0 0 600 420"
+          viewBox="0 -30 600 462"
           role="img"
           aria-label="Kumher village 8-plot topographic frost map"
           className="block h-auto w-full select-none"
         >
           <defs>
             <radialGradient id="basinPoolGrad" cx="50%" cy="52%" r="52%">
-              <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.14" />
-              <stop offset="65%" stopColor="#0EA5E9" stopOpacity="0.04" />
-              <stop offset="100%" stopColor="#070E1A" stopOpacity="0" />
+              <stop offset="0%" stopColor="#3B5B78" stopOpacity="0.16" />
+              <stop offset="65%" stopColor="#3B5B78" stopOpacity="0.06" />
+              <stop offset="100%" stopColor="#FAF7F0" stopOpacity="0" />
             </radialGradient>
 
             <filter id="selectedGlow" x="-15%" y="-15%" width="130%" height="130%">
               <feDropShadow
                 dx="0"
                 dy="0"
-                stdDeviation="4"
-                floodColor="#38BDF8"
-                floodOpacity="0.7"
+                stdDeviation="3.5"
+                floodColor="#242926"
+                floodOpacity="0.35"
               />
             </filter>
           </defs>
 
-          {/* Subtle Terrain Contours */}
-          <rect x="0" y="0" width="600" height="420" fill="#070E1A" />
-          <ellipse cx="296" cy="216" rx="220" ry="140" fill="url(#basinPoolGrad)" />
+          {/* Subtle Earth & Terrain Contours */}
+          <rect x="0" y="-30" width="600" height="462" fill="#FAF7F0" />
+          <ellipse cx="296" cy="216" rx="224" ry="142" fill="url(#basinPoolGrad)" />
 
           <ellipse
             cx="296"
@@ -237,8 +255,8 @@ export function VillageSvgMap({
             rx="276"
             ry="184"
             fill="none"
-            stroke="#1E293B"
-            strokeWidth="1.2"
+            stroke="#D8D0C1"
+            strokeWidth="1.3"
             strokeDasharray="6 5"
           />
           <ellipse
@@ -247,9 +265,10 @@ export function VillageSvgMap({
             rx="202"
             ry="132"
             fill="none"
-            stroke="#1E3A5F"
+            stroke="#3B5B78"
             strokeWidth="1.2"
             strokeDasharray="5 4"
+            opacity="0.35"
           />
           <ellipse
             cx="296"
@@ -257,46 +276,46 @@ export function VillageSvgMap({
             rx="132"
             ry="84"
             fill="none"
-            stroke="#38BDF8"
+            stroke="#3B5B78"
             strokeWidth="1.2"
             strokeDasharray="4 4"
-            opacity="0.35"
+            opacity="0.45"
           />
 
-          {/* Cold air drainage flow lines from upper ridge down into central frost pocket */}
-          <g stroke="#38BDF8" strokeWidth="1.4" strokeDasharray="3 4" opacity="0.45">
-            <line x1="210" y1="126" x2="226" y2="152" />
-            <line x1="380" y1="126" x2="366" y2="152" />
-            <line x1="158" y1="216" x2="180" y2="216" />
+          {/* Cold air drainage flow arrows along bund gaps */}
+          <g stroke="#3B5B78" strokeWidth="1.4" strokeDasharray="3 4" opacity="0.5">
+            <line x1="210" y1="126" x2="226" y2="144" />
+            <line x1="380" y1="126" x2="366" y2="144" />
+            <line x1="158" y1="216" x2="178" y2="216" />
             <line x1="432" y1="216" x2="412" y2="216" />
           </g>
 
-          {/* Shared Borewell Pump House & Faint Irrigation Pipe Lines along bund gaps */}
+          {/* Shared Borewell Pump House & Pipe Lines routed cleanly along bund gaps */}
           <g>
             <path
-              d="M 122 15 L 298 128 L 303 234 L 174 238 M 303 234 L 414 240 M 303 234 L 298 308"
+              d="M 152 -12 L 299 -12 L 299 134 L 304 234 L 174 236 M 304 234 L 414 238 M 304 234 L 298 308"
               fill="none"
-              stroke="#22D3EE"
+              stroke="#3B5B78"
               strokeWidth="1.6"
               strokeDasharray="4 4"
-              opacity="0.42"
+              opacity="0.55"
             />
             <rect
-              x="14"
-              y="5"
-              width="122"
-              height="21"
-              rx="10.5"
-              fill="#0F172A"
-              stroke="#22D3EE"
-              strokeWidth="1.3"
+              x="16"
+              y="-23"
+              width="136"
+              height="22"
+              rx="11"
+              fill="#F2ECE1"
+              stroke="#3B5B78"
+              strokeWidth="1.4"
             />
-            <circle cx="27" cy="15.5" r="4.5" fill="#22D3EE" />
+            <circle cx="29" cy="-12" r="4.5" fill="#3B5B78" />
             <text
-              x="80"
-              y="19"
+              x="89"
+              y="-8.5"
               textAnchor="middle"
-              fill="#CFFAFE"
+              fill="#242926"
               fontSize="10"
               fontWeight="800"
             >
@@ -304,12 +323,12 @@ export function VillageSvgMap({
             </text>
           </g>
 
-          {/* Topographic Zone Captions */}
+          {/* Topographic Zone Captions in dedicated non-overlapping top & bottom bands */}
           <text
-            x="298"
-            y="18"
+            x="338"
+            y="-8.5"
             textAnchor="middle"
-            fill="#94A3B8"
+            fill="#6E7B73"
             fontSize="10.5"
             fontWeight="700"
           >
@@ -318,9 +337,9 @@ export function VillageSvgMap({
 
           <text
             x="298"
-            y="411"
+            y="416"
             textAnchor="middle"
-            fill="#7DD3FC"
+            fill="#3B5B78"
             fontSize="10.5"
             fontWeight="700"
           >
@@ -364,7 +383,7 @@ export function VillageSvgMap({
                 <polygon
                   points={plot.svg_polygon}
                   fill={theme.fill}
-                  fillOpacity={isSelected ? 0.96 : 0.85}
+                  fillOpacity={isSelected ? 1 : 0.9}
                   stroke={theme.stroke}
                   strokeWidth={theme.strokeWidth}
                   strokeLinejoin="round"
@@ -374,10 +393,10 @@ export function VillageSvgMap({
                 {/* Centroid High-Contrast Labels */}
                 <text
                   x={cx}
-                  y={cy - 11}
+                  y={cy - 13}
                   textAnchor="middle"
-                  fill="#FFFFFF"
-                  fontSize="10.5"
+                  fill={theme.textColor}
+                  fontSize="10"
                   fontWeight="700"
                 >
                   {firstName} • {shortCrop}
@@ -385,9 +404,9 @@ export function VillageSvgMap({
 
                 <text
                   x={cx}
-                  y={cy + 6}
+                  y={cy + 5}
                   textAnchor="middle"
-                  fill="#FFFFFF"
+                  fill={theme.textColor}
                   fontSize="14.5"
                   fontWeight="800"
                 >
@@ -400,37 +419,37 @@ export function VillageSvgMap({
                   width="62"
                   height="15"
                   rx="7.5"
-                  fill="#020617"
-                  fillOpacity="0.6"
+                  fill={theme.badgeBg}
+                  fillOpacity="0.88"
                 />
                 <text
                   x={cx}
                   y={cy + 21.5}
                   textAnchor="middle"
-                  fill="#E2E8F0"
-                  fontSize="9.2"
+                  fill={theme.badgeText}
+                  fontSize="9"
                   fontWeight="700"
                 >
                   {tpiText}
                 </text>
 
-                {/* Animated Snowflake Badge on Sub-0.5°C Frost Plots */}
+                {/* Snowflake Badge on Sub-0.5°C Frost Plots (compact inside polygon) */}
                 {theme.isFrost && (
                   <g className="animate-pulse">
                     <circle
-                      cx={cx + 42}
-                      cy={cy - 14}
-                      r="9"
-                      fill="#0F172A"
-                      stroke="#38BDF8"
-                      strokeWidth="1.4"
+                      cx={cx + 38}
+                      cy={cy - 16}
+                      r="8"
+                      fill="#FAF7F0"
+                      stroke="#242926"
+                      strokeWidth="1.2"
                     />
                     <text
-                      x={cx + 42}
-                      y={cy - 10.5}
+                      x={cx + 38}
+                      y={cy - 12.5}
                       textAnchor="middle"
-                      fill="#BAE6FD"
-                      fontSize="11"
+                      fill="#3B5B78"
+                      fontSize="10"
                       fontWeight="800"
                     >
                       ❄
@@ -443,14 +462,14 @@ export function VillageSvgMap({
         </svg>
       </div>
 
-      {/* 2. Interactive 18-Hour Time Scrubber Bar */}
-      <div className="border-t border-slate-800 bg-slate-950/90 px-4 py-3.5">
+      {/* Interactive 18-Hour Time Scrubber Bar */}
+      <div className="border-t border-[#6E7B73]/25 bg-[#F2ECE1] px-4 py-3.5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
             onClick={onTogglePlay}
             aria-pressed={isPlaying}
-            className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-cyan-400/50 bg-cyan-500/20 px-4 py-2 text-xs font-extrabold text-cyan-100 transition hover:bg-cyan-500/30 active:scale-[0.98] sm:text-sm"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-[#3B5B78] bg-[#3B5B78] px-4 py-2 text-xs font-extrabold text-[#FAF7F0] shadow-xs transition hover:bg-[#2E4860] active:scale-[0.98] sm:text-sm"
           >
             {isPlaying ? (
               <Pause className="h-4 w-4 shrink-0" />
@@ -460,14 +479,14 @@ export function VillageSvgMap({
             <span>
               {isPlaying ? t.villageMap.pauseLabel : t.villageMap.playLabel}
             </span>
-            <kbd className="rounded border border-cyan-400/40 bg-slate-900 px-1.5 py-0.5 text-[10px] font-bold text-cyan-200">
+            <kbd className="rounded border border-[#FAF7F0]/30 bg-[#242926]/40 px-1.5 py-0.5 text-[10px] font-bold text-[#FAF7F0]">
               Space
             </kbd>
           </button>
 
           {/* Live Current-Hour Readout Chip */}
-          <div className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-extrabold text-white tabular-nums">
-            <span className="h-2 w-2 rounded-full bg-cyan-400" />
+          <div className="inline-flex items-center gap-2 rounded-xl border border-[#6E7B73]/30 bg-[#FAF7F0] px-3 py-2 text-xs font-extrabold text-[#242926] tabular-nums">
+            <span className="h-2 w-2 rounded-full bg-[#3B5B78]" />
             <span>{formatHourBadge(currentHour, lang)}</span>
           </div>
         </div>
@@ -481,7 +500,7 @@ export function VillageSvgMap({
             value={clampedIndex}
             onChange={(e) => onScrub(Number(e.target.value))}
             aria-label="18-hour frost spread timeline scrubber"
-            className="h-2.5 w-full cursor-pointer accent-cyan-400"
+            className="h-2.5 w-full cursor-pointer accent-[#3B5B78]"
           />
         </div>
 
@@ -497,10 +516,10 @@ export function VillageSvgMap({
                 onClick={() => onScrub(marker.index)}
                 className={`rounded-lg border px-2 py-1 text-[11px] font-bold transition ${
                   marker.key === 'sunset'
-                    ? 'border-amber-500/40 bg-amber-500/10 text-amber-200 hover:bg-amber-500/20'
+                    ? 'border-[#B88D16]/60 bg-[#E8B931]/25 text-[#242926] hover:bg-[#E8B931]/40'
                     : isNear
-                      ? 'border-cyan-400 bg-cyan-500/25 text-white'
-                      : 'border-slate-800 bg-slate-900 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                      ? 'border-[#3B5B78] bg-[#3B5B78] text-[#FAF7F0]'
+                      : 'border-[#6E7B73]/25 bg-[#FAF7F0] text-[#6E7B73] hover:border-[#3E8E55] hover:text-[#242926]'
                 }`}
               >
                 {marker.label}

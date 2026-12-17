@@ -13,12 +13,12 @@ export default defineConfig({
       includeAssets: ['icon-192.svg', 'icon-512.svg'],
       manifest: {
         id: '/',
-        name: 'PalaGuard — पाला सुरक्षा',
-        short_name: 'PalaGuard',
+        name: 'Annapurna — अन्नपूर्णा',
+        short_name: 'Annapurna',
         description:
           'Hyperlocal frost-pocket & shared borewell scheduler for North Indian farmers',
-        theme_color: '#0F172A',
-        background_color: '#0F172A',
+        theme_color: '#2A643B',
+        background_color: '#FAF7F0',
         display: 'standalone',
         orientation: 'portrait-primary',
         icons: [

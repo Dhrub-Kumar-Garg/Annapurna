@@ -26,7 +26,9 @@ export function BeforeAfterBanner({
   const t = STRINGS[lang]
   const canopyTemp = selectedPlot?.min_canopy_c ?? weatherSummary.lowest_canopy_c
   const plotTpi = selectedPlot?.tpi_m ?? -2.4
-  const risk = selectedPlot?.risk_level ?? (canopyTemp <= 0.5 ? 'RED' : canopyTemp <= 2.0 ? 'AMBER' : 'GREEN')
+  const risk =
+    selectedPlot?.risk_level ??
+    (canopyTemp <= 0.5 ? 'RED' : canopyTemp <= 2.0 ? 'AMBER' : 'GREEN')
   const isFrostDeception = mode !== 'live' && (risk === 'RED' || risk === 'AMBER')
 
   const terrainLabel =
@@ -38,42 +40,36 @@ export function BeforeAfterBanner({
 
   const rightCardClasses =
     risk === 'RED'
-      ? 'border-rose-400 bg-gradient-to-br from-red-700 via-red-800 to-slate-900 text-white shadow-[0_0_24px_rgba(225,29,72,0.35)]'
+      ? 'border-[#9F4420] bg-[#C8643B] text-[#FAF7F0] shadow-md'
       : risk === 'AMBER'
-        ? 'border-amber-300 bg-gradient-to-br from-amber-500 to-amber-600 text-slate-950 shadow-[0_0_20px_rgba(245,158,11,0.28)]'
-        : 'border-emerald-400/70 bg-gradient-to-br from-emerald-700 to-emerald-900 text-white shadow-lg'
+        ? 'border-[#B88D16] bg-[#E8B931] text-[#242926] shadow-md'
+        : 'border-[#2A643B] bg-[#2A643B] text-[#FAF7F0] shadow-md'
 
   const rightBadgeClasses =
     risk === 'AMBER'
-      ? 'bg-slate-950/15 text-slate-950 border border-slate-950/25'
-      : 'bg-black/25 text-white border border-white/20'
+      ? 'bg-[#242926]/12 text-[#242926] border border-[#242926]/25'
+      : 'bg-[#242926]/25 text-[#FAF7F0] border border-[#FAF7F0]/25'
 
   return (
     <section
-      aria-label="Standard weather app vs PalaGuard canopy temperature comparison"
+      aria-label="Standard weather app vs Annapurna canopy temperature comparison"
       className="grid w-full min-w-0 grid-cols-2 gap-2 sm:gap-4"
     >
       {/* Left panel: Muted/struck standard 2m weather app */}
-      <div
-        className={`relative min-w-0 overflow-hidden rounded-2xl border p-3 sm:p-4 ${
-          isFrostDeception
-            ? 'border-slate-700/90 bg-slate-900/90 text-slate-300'
-            : 'border-slate-800 bg-slate-900/70 text-slate-200'
-        }`}
-      >
+      <div className="relative min-w-0 overflow-hidden rounded-2xl border border-[#6E7B73]/30 bg-[#F2ECE1] p-3 text-[#242926] sm:p-4">
         <div className="flex items-start justify-between gap-1.5">
-          <span className="text-[11px] font-bold leading-snug text-slate-300 sm:text-xs">
+          <span className="text-[11px] font-bold leading-snug text-[#6E7B73] sm:text-xs">
             {t.tonight.beforeAppTitle}
           </span>
-          <CloudSun className="h-4 w-4 shrink-0 text-slate-400" />
+          <CloudSun className="h-4 w-4 shrink-0 text-[#6E7B73]" />
         </div>
 
         <div className="mt-2 flex items-baseline gap-1.5">
           <span
             className={`text-2xl font-extrabold tabular-nums tracking-tight sm:text-3xl ${
               isFrostDeception
-                ? 'text-slate-400 line-through decoration-rose-500/90 decoration-2'
-                : 'text-slate-100'
+                ? 'text-[#6E7B73] line-through decoration-[#C8643B] decoration-2'
+                : 'text-[#242926]'
             }`}
           >
             {formatTemp(weatherSummary.standard_app_temp_c)}
@@ -81,16 +77,16 @@ export function BeforeAfterBanner({
         </div>
 
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
-          <span className="inline-flex items-center gap-1 rounded-full border border-slate-700 bg-slate-800/90 px-2 py-0.5 text-[10px] font-semibold text-slate-300 sm:text-[11px]">
+          <span className="inline-flex items-center gap-1 rounded-full border border-[#6E7B73]/30 bg-[#FAF7F0] px-2 py-0.5 text-[10px] font-semibold text-[#242926] sm:text-[11px]">
             {isFrostDeception && (
-              <AlertTriangle className="h-3 w-3 shrink-0 text-amber-400" />
+              <AlertTriangle className="h-3 w-3 shrink-0 text-[#C8643B]" />
             )}
             <span className="truncate">{t.tonight.beforeAppRisk}</span>
           </span>
         </div>
       </div>
 
-      {/* Right panel: Bold high-contrast PalaGuard canopy frost readout */}
+      {/* Right panel: Bold high-contrast Annapurna canopy frost readout */}
       <div
         className={`relative min-w-0 overflow-hidden rounded-2xl border p-3 transition-colors sm:p-4 ${rightCardClasses}`}
       >
@@ -99,11 +95,11 @@ export function BeforeAfterBanner({
             {t.tonight.afterPalaTitle}
           </span>
           {risk === 'RED' ? (
-            <Snowflake className="h-4 w-4 shrink-0 animate-pulse text-cyan-200" />
+            <Snowflake className="h-4 w-4 shrink-0 animate-pulse text-[#FAF7F0]" />
           ) : risk === 'GREEN' ? (
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-200" />
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#E5F2E8]" />
           ) : (
-            <AlertTriangle className="h-4 w-4 shrink-0 text-slate-950" />
+            <AlertTriangle className="h-4 w-4 shrink-0 text-[#242926]" />
           )}
         </div>
 

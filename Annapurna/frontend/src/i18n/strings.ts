@@ -8,6 +8,8 @@ export interface UiStrings {
     selectedPlot: string
   }
   tabs: {
+    home: string
+    homeSub: string
     tonight: string
     tonightSub: string
     water: string
@@ -214,6 +216,11 @@ export interface UiStrings {
     callPrimaryBtn: string
     secondaryHelplineLabel: string
     captureSectionTitle: string
+    captureLead: string
+    captureStep1: string
+    captureStep2: string
+    captureStep3: string
+    captureTargetLabel: string
     capturePhotoBtn: string
     retakePhotoBtn: string
     gpsCapturing: string
@@ -234,6 +241,9 @@ export interface UiStrings {
     offlineStrip: string
     installBtn: string
     installHint: string
+    installShortcutHint: string
+    expandSidebar: string
+    collapseSidebar: string
     updateReadyBtn: string
     dismissLabel: string
     liveAwsBadge: string
@@ -285,12 +295,14 @@ export interface UiStrings {
 export const STRINGS: Record<Lang, UiStrings> = {
   hi: {
     brand: {
-      title: 'पाला सुरक्षा (PalaGuard)',
+      title: 'अन्नपूर्णा (Annapurna)',
       subtitle: 'खेत के गड्ढे व साझा बोरवेल पाला बचाव प्रणाली',
       clusterFallback: 'कुम्हेर क्लस्टर, भरतपुर',
       selectedPlot: 'चुना गया खेत',
     },
     tabs: {
+      home: 'होम',
+      homeSub: 'नक्शा व बोरवेल',
       tonight: 'आज रात',
       tonightSub: 'Tonight',
       water: 'सिंचाई स्लॉट',
@@ -429,7 +441,7 @@ export const STRINGS: Record<Lang, UiStrings> = {
     tonight: {
       beforeAppTitle: 'सामान्य मौसम ऐप',
       beforeAppRisk: 'कम जोखिम / Low Risk',
-      afterPalaTitle: 'PalaGuard (ज़मीनी पाला)',
+      afterPalaTitle: 'Annapurna (ज़मीनी पाला)',
       basinLow: 'निचला खेत',
       basinMid: 'मध्यम ढलान',
       basinHigh: 'ऊपरी टीला',
@@ -538,7 +550,12 @@ export const STRINGS: Record<Lang, UiStrings> = {
       hoursRemainingSuffix: 'घंटे शेष',
       callPrimaryBtn: '14447 — PMFBY हेल्पलाइन कॉल करें',
       secondaryHelplineLabel: 'वैकल्पिक टोल-फ्री हेल्पलाइन:',
-      captureSectionTitle: 'जियो-टैग नुकसान फोटो सबूत दर्ज करें',
+      captureSectionTitle: '72-घंटे PMFBY जियो-टैग फोटो प्रमाण',
+      captureLead: 'फसल बीमा सर्वेक्षक को पाले से झुलसी फसल का समय, GPS और तापमान प्रमाण दिखाने के लिए फोटो जोड़ें।',
+      captureStep1: '1. झुलसी पत्तियों/फलियों की साफ फोटो खींचें',
+      captureStep2: '2. खेत का GPS व पत्ती तापमान अपने आप जुड़ेगा',
+      captureStep3: '3. क्लाउड में सेव कर PMFBY PDF में लगाएं',
+      captureTargetLabel: 'प्रविष्टि हेतु चुना गया खेत',
       capturePhotoBtn: 'कैमरा / फोटो चुनें (नुकसान खींचें)',
       retakePhotoBtn: 'दूसरी फोटो बदलें',
       gpsCapturing: 'GPS लोकेशन ली जा रही है...',
@@ -558,7 +575,10 @@ export const STRINGS: Record<Lang, UiStrings> = {
     pwa: {
       offlineStrip: 'ऑफ़लाइन मोड — पिछला पाला पूर्वानुमान सुरक्षित है',
       installBtn: 'होम स्क्रीन पर जोड़ें',
-      installHint: 'ऑफ़लाइन खेत अलर्ट के लिए ऐप इंस्टॉल करें',
+      installHint: 'ऑफ़लाइन अलर्ट के लिए Annapurna को होम स्क्रीन पर जोड़ें',
+      installShortcutHint: 'सुझाव: ब्राउज़र मेनू (⋮) → Install App चुनें',
+      expandSidebar: 'मेनू खोलें',
+      collapseSidebar: 'मेनू समेटें',
       updateReadyBtn: 'नया अपडेट तैयार — ताज़ा करें',
       dismissLabel: 'बंद करें',
       liveAwsBadge: 'Live AWS (ap-south-1)',
@@ -595,7 +615,7 @@ export const STRINGS: Record<Lang, UiStrings> = {
       savedEvidenceTitle: 'जुड़े हुए फोटो सबूत',
       noEvidenceYet: 'अभी कोई फोटो नहीं जोड़ी गई है। ऊपर से नुकसान की फोटो अपलोड करें।',
       printHeader: 'प्रधानमंत्री फसल बीमा योजना (PMFBY) — स्थानीय पाला नुकसान रिपोर्ट',
-      printSubheader: 'PalaGuard क्लस्टर प्रमाणित क्षेत्रीय रिपोर्ट',
+      printSubheader: 'Annapurna क्लस्टर प्रमाणित क्षेत्रीय रिपोर्ट',
       timestampLabel: 'दर्ज समय',
       gpsLabel: 'खेत लोकेशन (GPS)',
     },
@@ -609,12 +629,14 @@ export const STRINGS: Record<Lang, UiStrings> = {
   },
   en: {
     brand: {
-      title: 'PalaGuard — पाला सुरक्षा',
+      title: 'Annapurna — अन्नपूर्णा',
       subtitle: 'Hyperlocal Frost-Pocket & Shared Borewell Scheduler',
       clusterFallback: 'Kumher Cluster, Bharatpur',
       selectedPlot: 'Selected Plot',
     },
     tabs: {
+      home: 'Home',
+      homeSub: 'Map & Borewell',
       tonight: 'Tonight',
       tonightSub: 'आज रात',
       water: 'Water Slot',
@@ -753,7 +775,7 @@ export const STRINGS: Record<Lang, UiStrings> = {
     tonight: {
       beforeAppTitle: 'Standard Weather App',
       beforeAppRisk: 'कम जोखिम / Low Risk',
-      afterPalaTitle: 'PalaGuard (Canopy Frost)',
+      afterPalaTitle: 'Annapurna (Canopy Frost)',
       basinLow: 'Low Basin',
       basinMid: 'Mid-Slope',
       basinHigh: 'Upper Ridge',
@@ -862,7 +884,12 @@ export const STRINGS: Record<Lang, UiStrings> = {
       hoursRemainingSuffix: 'Hours Remaining',
       callPrimaryBtn: '14447 — Call PMFBY Helpline',
       secondaryHelplineLabel: 'Secondary Toll-Free Helpline:',
-      captureSectionTitle: 'Geotagged Camera Evidence Capture',
+      captureSectionTitle: 'Geotagged Crop-Loss Proof for PMFBY Claim',
+      captureLead: 'Document frost-scorched pods or foliage within 72 hours so surveyors accept timestamped GPS and microclimate temperature proof.',
+      captureStep1: '1. Snap scorched leaves/pods in daylight',
+      captureStep2: '2. GPS & nadir canopy temp auto-attach',
+      captureStep3: '3. Save to AWS & embed into PMFBY PDF',
+      captureTargetLabel: 'Logging claim proof for',
       capturePhotoBtn: 'Capture / Select Damage Photo',
       retakePhotoBtn: 'Change / Retake Photo',
       gpsCapturing: 'Fetching GPS coordinates...',
@@ -882,7 +909,10 @@ export const STRINGS: Record<Lang, UiStrings> = {
     pwa: {
       offlineStrip: 'Offline Mode — Last Forecast Saved',
       installBtn: 'Install App',
-      installHint: 'Add PalaGuard to your home screen for offline alerts',
+      installHint: 'Add Annapurna to your home screen for offline alerts',
+      installShortcutHint: 'Use browser menu (⋮) → Install App to save offline',
+      expandSidebar: 'Expand menu',
+      collapseSidebar: 'Collapse menu',
       updateReadyBtn: 'Update Ready — Reload',
       dismissLabel: 'Dismiss',
       liveAwsBadge: 'Live AWS (ap-south-1)',
@@ -919,7 +949,7 @@ export const STRINGS: Record<Lang, UiStrings> = {
       savedEvidenceTitle: 'Recorded Photo Evidence',
       noEvidenceYet: 'No damage photos attached yet. Upload field evidence above.',
       printHeader: 'Pradhan Mantri Fasal Bima Yojana (PMFBY) — Localized Frost Loss Packet',
-      printSubheader: 'PalaGuard Cluster Verified Field Report',
+      printSubheader: 'Annapurna Cluster Verified Field Report',
       timestampLabel: 'Captured At',
       gpsLabel: 'Field Coordinates',
     },

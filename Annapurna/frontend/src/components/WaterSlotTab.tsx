@@ -89,12 +89,12 @@ function formatPump(pumpId: PumpId, lang: Lang): string {
 
 function statusBadgeStyle(status: SlotStatus): string {
   if (status === 'CONFIRMED') {
-    return 'border-emerald-400/50 bg-emerald-500/20 text-emerald-200'
+    return 'border-[#3E8E55]/50 bg-[#E5F2E8] text-[#2A643B]'
   }
   if (status === 'SHIFTED') {
-    return 'border-amber-400/50 bg-amber-500/20 text-amber-200'
+    return 'border-[#B88D16]/60 bg-[#FCF4D9] text-[#242926]'
   }
-  return 'border-rose-400/50 bg-rose-500/20 text-rose-200'
+  return 'border-[#C8643B]/60 bg-[#F9EBE4] text-[#9F4420]'
 }
 
 export function WaterSlotTab({
@@ -139,11 +139,19 @@ export function WaterSlotTab({
   const slotEndPt = hasActiveSlot ? minutesToArcPoint(slotEndMin) : null
 
   const hourTicks = [
-    { hhmm: '14:00', label: lang === 'hi' ? '2:00' : '2 PM', anchor: 'middle' as const },
+    {
+      hhmm: '14:00',
+      label: lang === 'hi' ? '2:00' : '2 PM',
+      anchor: 'middle' as const,
+    },
     { hhmm: '15:00', label: '3:00', anchor: 'end' as const },
     { hhmm: '16:00', label: '4:00', anchor: 'middle' as const },
     { hhmm: '17:00', label: '5:00', anchor: 'start' as const },
-    { hhmm: '18:00', label: lang === 'hi' ? '6:00' : '6 PM', anchor: 'middle' as const },
+    {
+      hhmm: '18:00',
+      label: lang === 'hi' ? '6:00' : '6 PM',
+      anchor: 'middle' as const,
+    },
   ]
 
   const alreadyHolding430 =
@@ -202,10 +210,10 @@ export function WaterSlotTab({
                 : '--:--'
             const riskDot =
               plot.risk_level === 'RED'
-                ? 'bg-rose-400'
+                ? 'bg-[#C8643B]'
                 : plot.risk_level === 'AMBER'
-                  ? 'bg-amber-400'
-                  : 'bg-emerald-400'
+                  ? 'bg-[#E8B931]'
+                  : 'bg-[#3E8E55]'
 
             return (
               <button
@@ -216,8 +224,8 @@ export function WaterSlotTab({
                 onClick={() => onSelectPlot(plot.id)}
                 className={`flex min-h-[64px] shrink-0 flex-col justify-center rounded-2xl border px-3.5 py-2 text-left transition active:scale-[0.98] ${
                   isSelected
-                    ? 'border-emerald-400 bg-slate-800 text-white shadow-md ring-1 ring-emerald-400/60'
-                    : 'border-slate-800 bg-slate-900/90 text-slate-300 hover:border-slate-700 hover:text-white'
+                    ? 'border-[#2A643B] bg-[#E5F2E8] text-[#242926] shadow-xs ring-1 ring-[#3E8E55]'
+                    : 'border-[#6E7B73]/30 bg-[#F2ECE1] text-[#242926] hover:border-[#3E8E55]/60'
                 }`}
               >
                 <div className="flex items-center gap-1.5">
@@ -226,7 +234,7 @@ export function WaterSlotTab({
                     {firstName}
                   </span>
                 </div>
-                <span className="mt-1 text-xs font-bold tabular-nums text-emerald-300">
+                <span className="mt-1 text-xs font-bold tabular-nums text-[#2A643B]">
                   {slotBadge} •{' '}
                   {plot.assigned_slot
                     ? formatPump(plot.assigned_slot.pump_id, lang)
@@ -241,15 +249,15 @@ export function WaterSlotTab({
       {/* 1. Custom Responsive SVG Sun-Arc (14:00 -> 18:00 IST) */}
       <section
         aria-label={t.waterTab.arcTitle}
-        className="w-full min-w-0 rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 p-3.5 shadow-xl sm:p-5"
+        className="w-full min-w-0 rounded-2xl border border-[#6E7B73]/30 bg-[#F2ECE1] p-3.5 shadow-sm sm:p-5"
       >
         <div className="mb-2 flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <h1 className="flex items-center gap-2 text-base font-extrabold text-white sm:text-lg">
-              <Sun className="h-5 w-5 shrink-0 text-amber-400" />
+            <h1 className="flex items-center gap-2 text-base font-extrabold text-[#242926] sm:text-lg">
+              <Sun className="h-5 w-5 shrink-0 text-[#E8B931]" />
               <span className="truncate">{t.waterTab.arcTitle}</span>
             </h1>
-            <p className="mt-0.5 text-xs leading-snug text-slate-300">
+            <p className="mt-0.5 text-xs leading-snug text-[#6E7B73]">
               {t.waterTab.arcSubtitle}
             </p>
           </div>
@@ -264,20 +272,19 @@ export function WaterSlotTab({
           >
             <defs>
               <linearGradient id="sunSkyTrack" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#FACC15" />
-                <stop offset="45%" stopColor="#F59E0B" />
-                <stop offset="80%" stopColor="#FB7185" />
-                <stop offset="100%" stopColor="#4338CA" />
+                <stop offset="0%" stopColor="#E8B931" />
+                <stop offset="55%" stopColor="#C8643B" />
+                <stop offset="100%" stopColor="#3B5B78" />
               </linearGradient>
 
               <linearGradient id="slotArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#22D3EE" />
-                <stop offset="100%" stopColor="#10B981" />
+                <stop offset="0%" stopColor="#3B5B78" />
+                <stop offset="100%" stopColor="#3E8E55" />
               </linearGradient>
 
               <linearGradient id="duskWedgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#F43F5E" stopOpacity="0.12" />
-                <stop offset="100%" stopColor="#312E81" stopOpacity="0.42" />
+                <stop offset="0%" stopColor="#C8643B" stopOpacity="0.1" />
+                <stop offset="100%" stopColor="#3B5B78" stopOpacity="0.22" />
               </linearGradient>
             </defs>
 
@@ -290,7 +297,8 @@ export function WaterSlotTab({
               y1={ARC_CY}
               x2="324"
               y2={ARC_CY}
-              stroke="#334155"
+              stroke="#6E7B73"
+              strokeOpacity="0.45"
               strokeWidth="1.5"
               strokeDasharray="4 4"
             />
@@ -302,17 +310,17 @@ export function WaterSlotTab({
               stroke="url(#sunSkyTrack)"
               strokeWidth="8"
               strokeLinecap="round"
-              opacity="0.35"
+              opacity="0.4"
             />
 
-            {/* Darker dusk rim along 17:35 -> 18:00 */}
+            {/* Deeper twilight rim along 17:35 -> 18:00 */}
             <path
               d={duskArcPath}
               fill="none"
-              stroke="#6366F1"
+              stroke="#3B5B78"
               strokeWidth="8"
               strokeLinecap="round"
-              opacity="0.55"
+              opacity="0.7"
             />
 
             {/* Hour tick marks and time labels */}
@@ -329,14 +337,14 @@ export function WaterSlotTab({
                     y1={inner.y}
                     x2={outer.x}
                     y2={outer.y}
-                    stroke="#94A3B8"
+                    stroke="#6E7B73"
                     strokeWidth="1.5"
                   />
                   <text
                     x={labelPt.x}
                     y={isEndpoint ? ARC_CY + 18 : labelPt.y + 3}
                     textAnchor={tick.anchor}
-                    fill="#CBD5E1"
+                    fill="#242926"
                     fontSize="11"
                     fontWeight="700"
                   >
@@ -352,10 +360,10 @@ export function WaterSlotTab({
                 <path
                   d={slotArcPath}
                   fill="none"
-                  stroke="#22D3EE"
+                  stroke="#E5F2E8"
                   strokeWidth="18"
                   strokeLinecap="round"
-                  opacity="0.28"
+                  opacity="0.9"
                 />
                 <path
                   d={slotArcPath}
@@ -368,29 +376,29 @@ export function WaterSlotTab({
                   cx={slotStartPt.x}
                   cy={slotStartPt.y}
                   r="5.5"
-                  fill="#ECFEFF"
-                  stroke="#0891B2"
+                  fill="#FAF7F0"
+                  stroke="#3B5B78"
                   strokeWidth="2.5"
                 />
                 <circle
                   cx={slotEndPt.x}
                   cy={slotEndPt.y}
                   r="5.5"
-                  fill="#ECFDF5"
-                  stroke="#059669"
+                  fill="#FAF7F0"
+                  stroke="#2A643B"
                   strokeWidth="2.5"
                 />
               </g>
             )}
 
-            {/* Glowing Sunset Marker (सूर्यास्त 5:35 PM) */}
+            {/* Glowing Sunset Marker (5:35 PM) */}
             <g>
               <line
                 x1={ARC_CX}
                 y1={ARC_CY}
                 x2={sunsetPt.x}
                 y2={sunsetPt.y}
-                stroke="#FB923C"
+                stroke="#C8643B"
                 strokeWidth="1.25"
                 strokeDasharray="3 3"
                 opacity="0.7"
@@ -399,15 +407,15 @@ export function WaterSlotTab({
                 cx={sunsetPt.x}
                 cy={sunsetPt.y}
                 r="13"
-                fill="#F97316"
-                opacity="0.28"
+                fill="#E8B931"
+                opacity="0.35"
               />
               <circle
                 cx={sunsetPt.x}
                 cy={sunsetPt.y}
                 r="6.5"
-                fill="#FDBA74"
-                stroke="#FFF7ED"
+                fill="#C8643B"
+                stroke="#FAF7F0"
                 strokeWidth="2"
               />
               {/* Sunset pill positioned cleanly inside arch headroom */}
@@ -416,7 +424,7 @@ export function WaterSlotTab({
                 y1="98"
                 x2={sunsetPt.x - 4}
                 y2={sunsetPt.y - 4}
-                stroke="#FDBA74"
+                stroke="#C8643B"
                 strokeWidth="1.5"
               />
               <rect
@@ -425,15 +433,15 @@ export function WaterSlotTab({
                 width="106"
                 height="22"
                 rx="11"
-                fill="#0F172A"
-                stroke="#FB923C"
+                fill="#FAF7F0"
+                stroke="#C8643B"
                 strokeWidth="1.4"
               />
               <text
                 x="235"
                 y="93"
                 textAnchor="middle"
-                fill="#FED7AA"
+                fill="#242926"
                 fontSize="10.5"
                 fontWeight="800"
               >
@@ -448,7 +456,7 @@ export function WaterSlotTab({
                   x={ARC_CX}
                   y="129"
                   textAnchor="middle"
-                  fill="#FFFFFF"
+                  fill="#242926"
                   fontSize="16"
                   fontWeight="800"
                 >
@@ -458,7 +466,7 @@ export function WaterSlotTab({
                   x={ARC_CX}
                   y="146"
                   textAnchor="middle"
-                  fill="#5EEAD4"
+                  fill="#2A643B"
                   fontSize="11.5"
                   fontWeight="700"
                 >
@@ -471,7 +479,7 @@ export function WaterSlotTab({
                 x={ARC_CX}
                 y="138"
                 textAnchor="middle"
-                fill="#94A3B8"
+                fill="#6E7B73"
                 fontSize="12.5"
                 fontWeight="700"
               >
@@ -484,7 +492,7 @@ export function WaterSlotTab({
               x="312"
               y="188"
               textAnchor="end"
-              fill="#A5B4FC"
+              fill="#3B5B78"
               fontSize="10"
               fontWeight="700"
             >
@@ -497,13 +505,13 @@ export function WaterSlotTab({
       {/* 2. Assigned Borewell Ticket Card */}
       <section
         aria-label="Assigned borewell ticket"
-        className="w-full min-w-0 rounded-2xl border border-slate-700 bg-slate-900 p-4 shadow-lg"
+        className="w-full min-w-0 rounded-2xl border border-[#6E7B73]/30 bg-[#F2ECE1] p-4 shadow-sm"
       >
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               {assignedSlot ? (
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/40 bg-cyan-500/15 px-2.5 py-1 text-xs font-extrabold text-cyan-200">
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#3B5B78]/35 bg-[#E8EFF5] px-2.5 py-1 text-xs font-extrabold text-[#3B5B78]">
                   <Droplets className="h-3.5 w-3.5" />
                   <span>{formatPump(assignedSlot.pump_id, lang)}</span>
                 </span>
@@ -518,13 +526,13 @@ export function WaterSlotTab({
               )}
             </div>
 
-            <p className="mt-2.5 text-xl font-extrabold tabular-nums text-white sm:text-2xl">
+            <p className="mt-2.5 text-xl font-extrabold tabular-nums text-[#242926] sm:text-2xl">
               {hasActiveSlot && assignedSlot
                 ? formatWindow(assignedSlot.start, assignedSlot.end, lang)
                 : t.waterTab.noActiveTurn}
             </p>
 
-            <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
+            <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-[#2A643B]">
               <Clock className="h-3.5 w-3.5 shrink-0" />
               <span>{t.waterTab.ticketDuration}</span>
             </p>
@@ -532,7 +540,7 @@ export function WaterSlotTab({
         </div>
 
         {assignedSlot && (
-          <p className="mt-3 rounded-xl border border-slate-800 bg-slate-950/70 p-3 text-sm font-medium leading-relaxed text-slate-200">
+          <p className="mt-3 rounded-xl border border-[#6E7B73]/25 bg-[#FAF7F0] p-3 text-sm font-medium leading-relaxed text-[#242926]">
             {lang === 'hi' ? assignedSlot.note_hi : assignedSlot.note_en}
           </p>
         )}
@@ -542,13 +550,13 @@ export function WaterSlotTab({
           type="button"
           onClick={() => onSpeak(buildSpokenSlotText())}
           aria-pressed={isSpeaking}
-          className="mt-3.5 flex min-h-[64px] w-full items-center justify-between gap-3 rounded-2xl border border-cyan-400/50 bg-cyan-500/15 px-4 py-3 text-left text-base font-extrabold text-cyan-100 transition hover:bg-cyan-500/25 active:scale-[0.98]"
+          className="mt-3.5 flex min-h-[64px] w-full items-center justify-between gap-3 rounded-2xl border border-[#3B5B78]/45 bg-[#E8EFF5] px-4 py-3 text-left text-base font-extrabold text-[#242926] transition hover:bg-[#3B5B78] hover:text-[#FAF7F0] active:scale-[0.98]"
         >
           <span className="flex min-w-0 items-center gap-3">
             {isSpeaking ? (
-              <Square className="h-5 w-5 shrink-0 fill-rose-400 text-rose-400" />
+              <Square className="h-5 w-5 shrink-0 fill-[#C8643B] text-[#C8643B]" />
             ) : (
-              <Volume2 className="h-6 w-6 shrink-0 text-cyan-300" />
+              <Volume2 className="h-6 w-6 shrink-0 text-[#3B5B78]" />
             )}
             <span className="truncate">
               {isSpeaking
@@ -562,8 +570,8 @@ export function WaterSlotTab({
               <span
                 className={`rounded-full border px-2 py-0.5 text-[10px] font-extrabold ${
                   voiceSource === 'polly'
-                    ? 'border-indigo-400/70 bg-indigo-600 text-white'
-                    : 'border-cyan-400/50 bg-slate-900 text-cyan-200'
+                    ? 'border-[#3B5B78] bg-[#3B5B78] text-[#FAF7F0]'
+                    : 'border-[#6E7B73]/40 bg-[#FAF7F0] text-[#242926]'
                 }`}
               >
                 {voiceSource === 'polly'
@@ -584,8 +592,8 @@ export function WaterSlotTab({
                   }}
                   className={`w-1 rounded-full transition-all ${
                     isSpeaking
-                      ? 'animate-voice-wave bg-cyan-300'
-                      : 'bg-cyan-400/40'
+                      ? 'animate-voice-wave bg-[#3B5B78]'
+                      : 'bg-[#6E7B73]/45'
                   }`}
                 />
               ))}
@@ -602,9 +610,9 @@ export function WaterSlotTab({
         {isLocallyConfirmed && hasActiveSlot && (
           <div
             role="status"
-            className="flex items-center gap-2.5 rounded-2xl border border-emerald-400/50 bg-emerald-500/20 px-4 py-3 text-sm font-bold text-emerald-100"
+            className="flex items-center gap-2.5 rounded-2xl border border-[#3E8E55] bg-[#E5F2E8] px-4 py-3 text-sm font-bold text-[#2A643B]"
           >
-            <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-300" />
+            <CheckCircle2 className="h-5 w-5 shrink-0 text-[#3E8E55]" />
             <span>{t.waterTab.confirmedToast}</span>
           </div>
         )}
@@ -613,10 +621,10 @@ export function WaterSlotTab({
           type="button"
           disabled={mutating || !currentPlot}
           onClick={handleConfirmClick}
-          className={`flex min-h-[64px] w-full items-center justify-center gap-2.5 rounded-2xl px-4 py-3 text-base font-extrabold shadow-md transition active:scale-[0.98] disabled:opacity-50 ${
+          className={`flex min-h-[64px] w-full items-center justify-center gap-2.5 rounded-2xl px-4 py-3 text-base font-extrabold shadow-sm transition active:scale-[0.98] disabled:opacity-50 ${
             isLocallyConfirmed && hasActiveSlot
-              ? 'border-2 border-emerald-300 bg-emerald-600 text-white'
-              : 'bg-emerald-500 text-slate-950 hover:bg-emerald-400'
+              ? 'border-2 border-[#2A643B] bg-[#3E8E55] text-[#FAF7F0]'
+              : 'bg-[#2A643B] text-[#FAF7F0] hover:bg-[#3E8E55]'
           }`}
         >
           <CheckCircle2 className="h-5 w-5 shrink-0" />
@@ -629,7 +637,7 @@ export function WaterSlotTab({
           onClick={() =>
             currentPlot && void onRequestSlot(currentPlot.id, '16:30', 'request')
           }
-          className="flex min-h-[64px] w-full items-center justify-center gap-2.5 rounded-2xl border border-amber-400/60 bg-amber-500/20 px-4 py-3 text-base font-extrabold text-amber-100 transition hover:bg-amber-500/30 active:scale-[0.98] disabled:opacity-60"
+          className="flex min-h-[64px] w-full items-center justify-center gap-2.5 rounded-2xl border border-[#B88D16] bg-[#E8B931] px-4 py-3 text-base font-extrabold text-[#242926] transition hover:brightness-95 active:scale-[0.98] disabled:opacity-60"
         >
           <RefreshCw
             className={`h-5 w-5 shrink-0 ${mutating ? 'animate-spin' : ''}`}
@@ -648,9 +656,9 @@ export function WaterSlotTab({
           onClick={() =>
             currentPlot && void onRequestSlot(currentPlot.id, '', 'cancel')
           }
-          className="flex min-h-[64px] w-full items-center justify-center gap-2.5 rounded-2xl border border-rose-500/50 bg-rose-950/60 px-4 py-3 text-base font-extrabold text-rose-100 transition hover:bg-rose-900/70 active:scale-[0.98] disabled:opacity-50"
+          className="flex min-h-[64px] w-full items-center justify-center gap-2.5 rounded-2xl border border-[#C8643B]/70 bg-[#F9EBE4] px-4 py-3 text-base font-extrabold text-[#9F4420] transition hover:bg-[#C8643B] hover:text-[#FAF7F0] active:scale-[0.98] disabled:opacity-50"
         >
-          <XCircle className="h-5 w-5 shrink-0 text-rose-400" />
+          <XCircle className="h-5 w-5 shrink-0" />
           <span>❌ {t.waterTab.releaseSlotBtn}</span>
         </button>
 
@@ -659,9 +667,9 @@ export function WaterSlotTab({
             type="button"
             disabled={mutating}
             onClick={() => void onResetDemo()}
-            className="flex min-h-[64px] w-full items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm font-bold text-slate-300 transition hover:border-slate-600 hover:text-white active:scale-[0.98] disabled:opacity-50"
+            className="flex min-h-[64px] w-full items-center justify-center gap-2 rounded-2xl border border-[#6E7B73]/35 bg-[#F2ECE1] px-4 py-3 text-sm font-bold text-[#242926] transition hover:border-[#3E8E55] active:scale-[0.98] disabled:opacity-50"
           >
-            <RotateCcw className="h-4 w-4 shrink-0" />
+            <RotateCcw className="h-4 w-4 shrink-0 text-[#6E7B73]" />
             <span>{t.waterTab.resetQueueBtn}</span>
           </button>
         )}
@@ -670,15 +678,15 @@ export function WaterSlotTab({
       {/* 4. Village Queue Mini-List */}
       <section
         aria-label={t.waterTab.queueTitle}
-        className="w-full min-w-0 rounded-2xl border border-slate-800 bg-slate-900/80 p-4"
+        className="w-full min-w-0 rounded-2xl border border-[#6E7B73]/30 bg-[#F2ECE1] p-4"
       >
         <div className="mb-3 flex items-start gap-2.5">
-          <Users className="mt-0.5 h-5 w-5 shrink-0 text-cyan-400" />
+          <Users className="mt-0.5 h-5 w-5 shrink-0 text-[#3B5B78]" />
           <div className="min-w-0">
-            <h2 className="text-sm font-extrabold text-white sm:text-base">
+            <h2 className="text-sm font-extrabold text-[#242926] sm:text-base">
               {t.waterTab.queueTitle}
             </h2>
-            <p className="mt-0.5 text-xs text-slate-400">
+            <p className="mt-0.5 text-xs text-[#6E7B73]">
               {t.waterTab.queueSubtitle}
             </p>
           </div>
@@ -690,10 +698,10 @@ export function WaterSlotTab({
             const isSelected = slot.plot_id === currentPlot?.id
             const riskColor =
               plot?.risk_level === 'RED'
-                ? 'bg-rose-400'
+                ? 'bg-[#C8643B]'
                 : plot?.risk_level === 'AMBER'
-                  ? 'bg-amber-400'
-                  : 'bg-emerald-400'
+                  ? 'bg-[#E8B931]'
+                  : 'bg-[#3E8E55]'
 
             return (
               <button
@@ -702,21 +710,27 @@ export function WaterSlotTab({
                 onClick={() => onSelectPlot(slot.plot_id)}
                 className={`flex min-h-[64px] w-full items-center justify-between gap-2 rounded-xl border p-3 text-left transition active:scale-[0.99] ${
                   isSelected
-                    ? 'border-cyan-400 bg-cyan-500/15'
-                    : 'border-slate-800 bg-slate-950/70 hover:border-slate-700'
+                    ? 'border-[#2A643B] bg-[#E5F2E8]'
+                    : 'border-[#6E7B73]/25 bg-[#FAF7F0] hover:border-[#3E8E55]/60'
                 }`}
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
                     <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${riskColor}`} />
-                    <span className="truncate text-sm font-bold text-white">
+                    <span className="truncate text-sm font-bold text-[#242926]">
                       {lang === 'hi' ? slot.farmer_name_hi : slot.farmer_name_en}
                     </span>
-                    <span className="shrink-0 text-xs font-semibold text-slate-400">
-                      ({plot ? (lang === 'hi' ? plot.crop_label_hi.split(' ')[0] : plot.crop_label_en.split(' ')[0]) : slot.crop})
+                    <span className="shrink-0 text-xs font-semibold text-[#6E7B73]">
+                      (
+                      {plot
+                        ? lang === 'hi'
+                          ? plot.crop_label_hi.split(' ')[0]
+                          : plot.crop_label_en.split(' ')[0]
+                        : slot.crop}
+                      )
                     </span>
                   </div>
-                  <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-400">
+                  <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[#6E7B73]">
                     <span>
                       {t.waterTab.whyHerePrefix}{' '}
                       {plot
@@ -724,14 +738,14 @@ export function WaterSlotTab({
                         : '--'}
                     </span>
                     <span>•</span>
-                    <span className="font-semibold text-slate-300">
+                    <span className="font-semibold text-[#3B5B78]">
                       {formatPump(slot.pump_id, lang)}
                     </span>
                   </div>
                 </div>
 
                 <div className="shrink-0 text-right">
-                  <div className="text-xs font-extrabold tabular-nums text-cyan-200">
+                  <div className="text-xs font-extrabold tabular-nums text-[#3B5B78]">
                     {slot.start}–{slot.end}
                   </div>
                   <span

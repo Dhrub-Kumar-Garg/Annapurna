@@ -53,20 +53,20 @@ export function CoordinatorDashboard({
   if (activeTab === 'damage') {
     return (
       <div className="w-full min-w-0 space-y-4">
-        <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-900/90 px-4 py-3">
+        <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#6E7B73]/30 bg-[#F2ECE1] px-4 py-3 shadow-xs">
           <button
             type="button"
             onClick={() => onSelectTab('tonight')}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs font-extrabold text-slate-200 transition hover:border-cyan-400/60 hover:text-white"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#6E7B73]/35 bg-[#FAF7F0] px-3.5 py-2 text-xs font-extrabold text-[#242926] transition hover:border-[#3E8E55] hover:bg-[#E5F2E8]"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4 text-[#2A643B]" />
             <span>{t.desktopShell.backToMapBtn}</span>
           </button>
 
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-xs font-extrabold text-slate-950 transition hover:bg-amber-400"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#B88D16] bg-[#E8B931] px-4 py-2 text-xs font-extrabold text-[#242926] transition hover:brightness-95"
           >
             <Printer className="h-4 w-4" />
             <span>{t.desktopShell.printPacketBtn}</span>
@@ -74,14 +74,14 @@ export function CoordinatorDashboard({
         </div>
 
         {damageWorkspace ?? (
-          <div className="rounded-2xl border border-dashed border-amber-500/40 bg-slate-900/60 p-6">
+          <div className="rounded-2xl border border-dashed border-[#C8643B]/50 bg-[#F2ECE1] p-6">
             <div className="flex items-start gap-3">
-              <ShieldAlert className="mt-0.5 h-6 w-6 shrink-0 text-amber-400" />
+              <ShieldAlert className="mt-0.5 h-6 w-6 shrink-0 text-[#C8643B]" />
               <div>
-                <h2 className="text-base font-extrabold text-white">
+                <h2 className="text-base font-extrabold text-[#242926]">
                   {t.desktopShell.damageWorkspaceTitle}
                 </h2>
-                <p className="mt-1 text-sm text-slate-300">
+                <p className="mt-1 text-sm text-[#6E7B73]">
                   {t.desktopShell.damageWorkspaceDesc}
                 </p>
               </div>
@@ -94,7 +94,7 @@ export function CoordinatorDashboard({
 
   return (
     <div className="w-full min-w-0 space-y-4">
-      {/* Top Strip: BeforeAfterBanner in Frost / Post-Frost mode, calm summary in Live */}
+      {/* Top Strip: BeforeAfterBanner in Frost / Post-Frost mode, calm Sprout Mist summary in Live */}
       {mode !== 'live' ? (
         <BeforeAfterBanner
           weatherSummary={villageState.weather_summary}
@@ -103,17 +103,17 @@ export function CoordinatorDashboard({
           lang={lang}
         />
       ) : (
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-950/30 px-4 py-3">
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#3E8E55]/40 bg-[#E5F2E8] px-4 py-3">
           <div className="flex items-center gap-2.5">
-            <Sprout className="h-5 w-5 shrink-0 text-emerald-400" />
+            <Sprout className="h-5 w-5 shrink-0 text-[#2A643B]" />
             <div>
-              <h2 className="text-sm font-extrabold text-emerald-100">
+              <h2 className="text-sm font-extrabold text-[#2A643B]">
                 {t.banners.safeNightTitle}
               </h2>
-              <p className="text-xs text-slate-300">{t.banners.safeNightBody}</p>
+              <p className="text-xs text-[#242926]/80">{t.banners.safeNightBody}</p>
             </div>
           </div>
-          <span className="shrink-0 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-1 text-xs font-extrabold text-emerald-200 tabular-nums">
+          <span className="shrink-0 rounded-full border border-[#3E8E55]/50 bg-[#FAF7F0] px-2.5 py-1 text-xs font-extrabold text-[#2A643B] tabular-nums">
             {villageState.weather_summary.lowest_canopy_c.toFixed(1)}°C min
           </span>
         </div>
@@ -121,7 +121,7 @@ export function CoordinatorDashboard({
 
       {/* Main 60% / 40% Grid */}
       <div
-        className={`grid gap-4 items-start ${
+        className={`grid items-start gap-4 ${
           compact ? 'grid-cols-1 xl:grid-cols-12' : 'grid-cols-12'
         }`}
       >

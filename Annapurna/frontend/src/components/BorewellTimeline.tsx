@@ -69,7 +69,10 @@ export function BorewellTimeline({
   const primaryShifted = shiftedSlots[0] ?? null
   const promotedWinner =
     activeSlots.find(
-      (s) => s.start === '16:30' && s.pump_id === 'pump-2' && s.status === 'CONFIRMED',
+      (s) =>
+        s.start === '16:30' &&
+        s.pump_id === 'pump-2' &&
+        s.status === 'CONFIRMED',
     ) ??
     activeSlots.find((s) => s.plot_id === 'plot-3' && s.status === 'CONFIRMED') ??
     null
@@ -79,19 +82,19 @@ export function BorewellTimeline({
     const risk = plot?.risk_level ?? 'GREEN'
 
     const selectedRing = isSelected
-      ? 'ring-2 ring-cyan-300 shadow-[0_0_14px_rgba(34,211,238,0.35)]'
+      ? 'ring-2 ring-[#242926] shadow-sm'
       : ''
 
     if (slot.status === 'SHIFTED') {
-      return `border-amber-400 bg-amber-500/20 text-amber-50 ${selectedRing}`
+      return `border-[#B88D16] bg-[#E8B931]/40 text-[#242926] ${selectedRing}`
     }
     if (risk === 'RED') {
-      return `border-rose-400/80 bg-rose-600/30 text-white ${selectedRing}`
+      return `border-[#9F4420] bg-[#C8643B] text-[#FAF7F0] ${selectedRing}`
     }
     if (risk === 'AMBER') {
-      return `border-amber-400/60 bg-amber-600/20 text-amber-100 ${selectedRing}`
+      return `border-[#B88D16] bg-[#E8B931]/75 text-[#242926] ${selectedRing}`
     }
-    return `border-emerald-400/60 bg-emerald-600/20 text-emerald-100 ${selectedRing}`
+    return `border-[#3E8E55] bg-[#E5F2E8] text-[#242926] ${selectedRing}`
   }
 
   const renderPumpLane = (pumpId: PumpId, pumpLabel: string) => {
@@ -102,29 +105,29 @@ export function BorewellTimeline({
     return (
       <div className="flex items-stretch gap-2">
         {/* Pump Row Header */}
-        <div className="flex w-20 shrink-0 flex-col justify-center rounded-xl border border-slate-800 bg-slate-950/90 px-2.5 py-2">
-          <span className="flex items-center gap-1 text-xs font-extrabold text-cyan-200">
-            <Droplets className="h-3.5 w-3.5 shrink-0 text-cyan-400" />
+        <div className="flex w-20 shrink-0 flex-col justify-center rounded-xl border border-[#6E7B73]/30 bg-[#FAF7F0] px-2.5 py-2">
+          <span className="flex items-center gap-1 text-xs font-extrabold text-[#3B5B78]">
+            <Droplets className="h-3.5 w-3.5 shrink-0 text-[#3B5B78]" />
             <span className="truncate">{pumpLabel}</span>
           </span>
         </div>
 
         {/* Gantt Track (14:00 -> 18:00) */}
-        <div className="relative h-16 min-w-0 flex-1 rounded-xl border border-slate-800/90 bg-slate-950/75">
+        <div className="relative h-16 min-w-0 flex-1 rounded-xl border border-[#6E7B73]/25 bg-[#FAF7F0]">
           {/* Subtle 45-min grid lines */}
           {RULER_MARKS.map((mark) => (
             <div
               key={mark.hhmm}
               style={{ left: `${toPercent(toMinutes(mark.hhmm))}%` }}
-              className="pointer-events-none absolute inset-y-0 border-l border-slate-800/70"
+              className="pointer-events-none absolute inset-y-0 border-l border-[#6E7B73]/20"
             />
           ))}
 
-          {/* Sunset 17:35 vertical dashed orange marker */}
+          {/* Sunset 17:35 vertical dashed Terracotta/Gold marker */}
           <div
             style={{ left: `${sunsetPct}%` }}
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 z-10 border-l-2 border-dashed border-orange-400/80"
+            className="pointer-events-none absolute inset-y-0 z-10 border-l-2 border-dashed border-[#C8643B]"
           />
 
           {/* Positioned 45-minute slot blocks */}
@@ -163,14 +166,14 @@ export function BorewellTimeline({
                 }}
                 title={`${lang === 'hi' ? slot.farmer_name_hi : slot.farmer_name_en} (${slot.start}–${slot.end}) • ${t.borewellTimeline.priorityPrefix} ${slot.priority_score} — ${lang === 'hi' ? slot.note_hi : slot.note_en}`}
                 aria-pressed={isSelected}
-                className={`absolute inset-y-1 z-20 flex flex-col justify-center overflow-hidden rounded-lg border px-1.5 text-left transition-all duration-300 hover:brightness-110 focus:outline-none ${getSlotStyles(slot, isSelected)}`}
+                className={`absolute inset-y-1 z-20 flex flex-col justify-center overflow-hidden rounded-lg border px-1.5 text-left transition-all duration-300 hover:brightness-95 focus:outline-none ${getSlotStyles(slot, isSelected)}`}
               >
                 <div className="flex items-center justify-between gap-1">
                   <span className="truncate text-[11px] font-extrabold leading-tight">
                     {firstName}
                   </span>
                   {slot.status === 'SHIFTED' && (
-                    <span className="shrink-0 animate-pulse rounded bg-amber-400 px-1 py-0.5 text-[8.5px] font-black uppercase leading-none text-slate-950">
+                    <span className="shrink-0 animate-pulse rounded bg-[#E8B931] px-1 py-0.5 text-[8px] font-black uppercase leading-none text-[#242926]">
                       {t.borewellTimeline.shiftedTag}
                     </span>
                   )}
@@ -195,7 +198,10 @@ export function BorewellTimeline({
         ? primaryShifted.farmer_name_hi
         : primaryShifted.farmer_name_en
     const shiftedCrop = shiftedPlot
-      ? (lang === 'hi' ? shiftedPlot.crop_label_hi : shiftedPlot.crop_label_en).split(' ')[0]
+      ? (lang === 'hi'
+          ? shiftedPlot.crop_label_hi
+          : shiftedPlot.crop_label_en
+        ).split(' ')[0]
       : primaryShifted.crop
     const shiftedRisk = shiftedPlot ? t.risk[shiftedPlot.risk_level].short : 'GREEN'
 
@@ -206,7 +212,10 @@ export function BorewellTimeline({
           ? promotedWinner.farmer_name_hi
           : promotedWinner.farmer_name_en
       const winnerCrop = winnerPlot
-        ? (lang === 'hi' ? winnerPlot.crop_label_hi : winnerPlot.crop_label_en).split(' ')[0]
+        ? (lang === 'hi'
+            ? winnerPlot.crop_label_hi
+            : winnerPlot.crop_label_en
+          ).split(' ')[0]
         : promotedWinner.crop
       const winnerPump =
         promotedWinner.pump_id === 'pump-1'
@@ -225,16 +234,16 @@ export function BorewellTimeline({
   return (
     <section
       aria-label={t.borewellTimeline.title}
-      className="w-full min-w-0 rounded-2xl border border-slate-800 bg-slate-900/90 p-4 shadow-xl"
+      className="w-full min-w-0 rounded-2xl border border-[#6E7B73]/30 bg-[#F2ECE1] p-4 shadow-md"
     >
       {/* 1. Header & One-Click Conflict Simulator */}
       <div className="flex flex-wrap items-start justify-between gap-2.5">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-sm font-extrabold text-white sm:text-base">
+            <h2 className="text-sm font-extrabold text-[#242926] sm:text-base">
               {t.borewellTimeline.title}
             </h2>
-            <span className="inline-flex items-center rounded-full border border-cyan-500/40 bg-cyan-500/15 px-2.5 py-0.5 text-[11px] font-bold text-cyan-200">
+            <span className="inline-flex items-center rounded-full border border-[#3B5B78]/40 bg-[#E8EFF5] px-2.5 py-0.5 text-[11px] font-bold text-[#3B5B78]">
               {t.borewellTimeline.feederBadge}
             </span>
           </div>
@@ -245,9 +254,11 @@ export function BorewellTimeline({
             type="button"
             disabled={mutating}
             onClick={() => void onSimulateConflict()}
-            className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-amber-400/70 bg-gradient-to-r from-amber-500/25 to-orange-500/25 px-3.5 py-2 text-xs font-extrabold text-amber-100 shadow-md transition hover:border-amber-300 hover:from-amber-500/35 hover:to-orange-500/35 active:scale-[0.98] disabled:opacity-50"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-[#B88D16] bg-[#E8B931] px-3.5 py-2 text-xs font-extrabold text-[#242926] shadow-xs transition hover:brightness-95 active:scale-[0.98] disabled:opacity-50"
           >
-            <Zap className={`h-4 w-4 shrink-0 text-amber-300 ${mutating ? 'animate-pulse' : ''}`} />
+            <Zap
+              className={`h-4 w-4 shrink-0 text-[#242926] ${mutating ? 'animate-pulse' : ''}`}
+            />
             <span>
               {mutating
                 ? t.borewellTimeline.conflictRunningBtn
@@ -261,9 +272,9 @@ export function BorewellTimeline({
             onClick={() => void onResetDemo()}
             title={t.borewellTimeline.resetBtn}
             aria-label={t.borewellTimeline.resetBtn}
-            className="inline-flex min-h-[48px] items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-bold text-slate-300 transition hover:border-slate-500 hover:text-white active:scale-[0.98] disabled:opacity-50"
+            className="inline-flex min-h-[48px] items-center gap-1.5 rounded-xl border border-[#6E7B73]/35 bg-[#FAF7F0] px-3 py-2 text-xs font-bold text-[#242926] transition hover:border-[#3E8E55] active:scale-[0.98] disabled:opacity-50"
           >
-            <RotateCcw className="h-4 w-4 shrink-0" />
+            <RotateCcw className="h-4 w-4 shrink-0 text-[#6E7B73]" />
             <span>{t.borewellTimeline.resetBtn}</span>
           </button>
         </div>
@@ -272,14 +283,14 @@ export function BorewellTimeline({
       {/* 2. 2-Lane Horizontal Gantt Timeline (14:00 -> 18:00) */}
       <div className="mt-4 overflow-x-auto pb-1">
         <div className="min-w-[440px] space-y-2">
-          {/* Time Ruler + Sunset Tag */}
+          {/* Time Ruler + Non-overlapping Sunset Tag */}
           <div className="flex items-end gap-2">
             <div className="w-20 shrink-0" />
-            <div className="relative h-7 flex-1">
-              {/* Sunset label pill */}
+            <div className="relative h-10 flex-1">
+              {/* Sunset label pill cleanly above time ticks */}
               <div
                 style={{ left: `${sunsetPct}%` }}
-                className="absolute -top-0.5 -translate-x-1/2 whitespace-nowrap rounded-full border border-orange-400/60 bg-orange-950/90 px-1.5 py-0.5 text-[9.5px] font-extrabold text-orange-200"
+                className="absolute top-0 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#C8643B]/60 bg-[#FCF4D9] px-2 py-0.5 text-[9.5px] font-extrabold text-[#C8643B]"
               >
                 {t.borewellTimeline.sunsetTag}
               </div>
@@ -288,7 +299,7 @@ export function BorewellTimeline({
                 <span
                   key={mark.hhmm}
                   style={{ left: `${toPercent(toMinutes(mark.hhmm))}%` }}
-                  className={`absolute bottom-0 text-[10px] font-bold tabular-nums text-slate-400 ${mark.align}`}
+                  className={`absolute bottom-0 text-[10px] font-bold tabular-nums text-[#6E7B73] ${mark.align}`}
                 >
                   {mark.hhmm}
                 </span>
@@ -303,20 +314,21 @@ export function BorewellTimeline({
 
       {/* Hover / Selected Slot Note & Priority Sub-Row */}
       {inspectedSlot && (
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/80 px-3 py-2 text-xs">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#6E7B73]/25 bg-[#FAF7F0] px-3 py-2 text-xs">
           <div className="min-w-0 flex-1">
-            <span className="font-extrabold text-white">
+            <span className="font-extrabold text-[#242926]">
               {lang === 'hi'
                 ? inspectedSlot.farmer_name_hi
                 : inspectedSlot.farmer_name_en}{' '}
               ({inspectedSlot.start}–{inspectedSlot.end}):
             </span>{' '}
-            <span className="text-slate-300">
+            <span className="text-[#6E7B73]">
               {lang === 'hi' ? inspectedSlot.note_hi : inspectedSlot.note_en}
             </span>
           </div>
-          <span className="shrink-0 rounded-lg border border-cyan-500/30 bg-cyan-500/15 px-2 py-0.5 text-[11px] font-extrabold text-cyan-200 tabular-nums">
-            {t.borewellTimeline.priorityPrefix} {Math.round(inspectedSlot.priority_score)}
+          <span className="shrink-0 rounded-lg border border-[#3B5B78]/30 bg-[#E8EFF5] px-2 py-0.5 text-[11px] font-extrabold text-[#3B5B78] tabular-nums">
+            {t.borewellTimeline.priorityPrefix}{' '}
+            {Math.round(inspectedSlot.priority_score)}
           </span>
         </div>
       )}
@@ -325,14 +337,14 @@ export function BorewellTimeline({
       {primaryShifted && (
         <div
           role="status"
-          className="mt-3 flex items-start gap-2.5 rounded-xl border border-amber-400/60 bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-cyan-500/15 px-3.5 py-2.5 text-xs text-amber-50 shadow-sm"
+          className="mt-3 flex items-start gap-2.5 rounded-xl border border-[#E8B931] bg-[#FCF4D9] px-3.5 py-2.5 text-xs text-[#242926] shadow-xs"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#C8643B]" />
           <div className="min-w-0">
-            <span className="font-extrabold uppercase tracking-wide text-amber-300">
+            <span className="font-extrabold uppercase tracking-wide text-[#C8643B]">
               {t.borewellTimeline.conflictCalloutTitle}:{' '}
             </span>
-            <span className="font-semibold text-white">
+            <span className="font-semibold text-[#242926]">
               {buildConflictSummary()}
             </span>
           </div>
