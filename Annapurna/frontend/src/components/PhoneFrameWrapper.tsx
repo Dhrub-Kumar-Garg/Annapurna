@@ -21,6 +21,7 @@ import {
 import type { NavTab } from '../hooks/useVillageState'
 import { STRINGS } from '../i18n/strings'
 import type { AppMode, ClusterInfo, Lang } from '../types/api'
+import { FarmerIntroSplash } from './FarmerIntroSplash'
 
 export interface PhoneFrameWrapperProps {
   cluster: ClusterInfo | null | undefined
@@ -28,6 +29,8 @@ export interface PhoneFrameWrapperProps {
   lang: Lang
   activeTab: NavTab
   isOffline: boolean
+  showIntro?: boolean
+  onIntroComplete?: () => void
   onSelectTab: (tab: NavTab) => void
   onToggleLanguage: () => void
   children: ReactNode
@@ -72,6 +75,8 @@ export function PhoneFrameWrapper({
   lang,
   activeTab,
   isOffline,
+  showIntro = false,
+  onIntroComplete,
   onSelectTab,
   onToggleLanguage,
   children,
@@ -346,7 +351,17 @@ export function PhoneFrameWrapper({
             style={{ width: `${PHONE_OUTER_W}px`, height: `${PHONE_OUTER_H}px` }}
             className="absolute top-0 left-0 rounded-[2.5rem] border-[8px] border-[#242926] bg-[#242926] shadow-2xl ring-1 ring-[#6E7B73]/40"
           >
-            {renderPhoneScreen(mainScrollRef, false)}
+            <div className="relative h-[680px] w-[360px] overflow-hidden rounded-[2rem]">
+              {renderPhoneScreen(mainScrollRef, false)}
+
+              {showIntro && onIntroComplete && (
+                <FarmerIntroSplash
+                  lang={lang}
+                  onComplete={onIntroComplete}
+                  className="absolute inset-0 z-20"
+                />
+              )}
+            </div>
           </div>
 
           {/* Right: Dedicated Magnifier Dock Card in free space beside the phone */}

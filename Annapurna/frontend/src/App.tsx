@@ -1,9 +1,10 @@
-import { useCallback, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { FlaskConical, Loader2, Sunrise, Zap } from 'lucide-react'
 import { IS_LIVE_AWS } from './api/client'
 import { BeforeAfterBanner } from './components/BeforeAfterBanner'
 import { CoordinatorDashboard } from './components/CoordinatorDashboard'
 import { DamagePmfbyTab } from './components/DamagePmfbyTab'
+import { FarmerIntroSplash } from './components/FarmerIntroSplash'
 import { FarmerTonightTab } from './components/FarmerTonightTab'
 import { NavigationShell } from './components/NavigationShell'
 import { PhoneFrameWrapper } from './components/PhoneFrameWrapper'
@@ -53,6 +54,21 @@ export function App() {
     activeSource: voiceSource,
   } = useVoicePlayer()
   const lastSpokenTextRef = useRef<string>('')
+  const [farmerIntroDone, setFarmerIntroDone] = useState<boolean>(false)
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 1024 : false,
+  )
+
+  useEffect(() => {
+    const onResize = () => setIsMobileViewport(window.innerWidth < 1024)
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
+  const handleIntroComplete = useCallback(() => {
+    setFarmerIntroDone(true)
+    setActiveTab('tonight')
+  }, [setActiveTab])
 
   const handleToggleFrost = useCallback(() => {
     stopVoice()
@@ -269,6 +285,8 @@ export function App() {
       lang={lang}
       activeTab={activeTab}
       isOffline={isOffline}
+      showIntro={!farmerIntroDone && desktopView === 'farmer'}
+      onIntroComplete={handleIntroComplete}
       onSelectTab={setActiveTab}
       onToggleLanguage={handleToggleLanguage}
     >
@@ -425,6 +443,15 @@ export function App() {
         </span>
       </footer>
       </div>
+
+      {/* Mobile & Tablet (< 1024px) first-load / reload Farmer Intro Splash */}
+      {isMobileViewport && !farmerIntroDone && (
+        <FarmerIntroSplash
+          lang={lang}
+          onComplete={handleIntroComplete}
+          className="no-print fixed inset-0 z-50 lg:hidden"
+        />
+      )}
 
       {/* Print-only 1-page A4 PMFBY Evidence Dossier */}
       <PmfbyPrintPacket
