@@ -1,11 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { FlaskConical, Loader2, Sunrise, Zap } from 'lucide-react'
 import { IS_LIVE_AWS } from './api/client'
+import {
+  type AuthSession,
+  loadStoredSession,
+  saveStoredSession,
+} from './auth/credentials'
 import { BeforeAfterBanner } from './components/BeforeAfterBanner'
 import { CoordinatorDashboard } from './components/CoordinatorDashboard'
 import { DamagePmfbyTab } from './components/DamagePmfbyTab'
 import { FarmerIntroSplash } from './components/FarmerIntroSplash'
 import { FarmerTonightTab } from './components/FarmerTonightTab'
+import { LoginPage } from './components/LoginPage'
 import { NavigationShell } from './components/NavigationShell'
 import { PhoneFrameWrapper } from './components/PhoneFrameWrapper'
 import { PmfbyPrintPacket } from './components/PmfbyPrintPacket'
@@ -26,7 +32,6 @@ export function App() {
     selectedPlotId,
     selectedPlot,
     activeTab,
-    desktopView,
     scrubberIndex,
     isPlaying,
     loading,
@@ -54,16 +59,52 @@ export function App() {
     activeSource: voiceSource,
   } = useVoicePlayer()
   const lastSpokenTextRef = useRef<string>('')
+  const [session, setSession] = useState<AuthSession | null>(loadStoredSession)
   const [farmerIntroDone, setFarmerIntroDone] = useState<boolean>(false)
   const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth < 1024 : false,
   )
+
+  const roleDesktopView =
+    session?.role === 'farmer' ? 'farmer' : 'coordinator'
+
+  // Sync plot & desktop view when restoring a stored session on reload
+  useEffect(() => {
+    if (!session) return
+    setDesktopView(session.role === 'farmer' ? 'farmer' : 'coordinator')
+    if (session.role === 'farmer' && session.plotId) {
+      selectPlot(session.plotId)
+    }
+  }, [session, selectPlot, setDesktopView])
 
   useEffect(() => {
     const onResize = () => setIsMobileViewport(window.innerWidth < 1024)
     window.addEventListener('resize', onResize)
     return () => window.removeEventListener('resize', onResize)
   }, [])
+
+  const handleLoginSuccess = useCallback(
+    (nextSession: AuthSession) => {
+      saveStoredSession(nextSession)
+      setSession(nextSession)
+      setDesktopView(nextSession.role === 'farmer' ? 'farmer' : 'coordinator')
+      setActiveTab('tonight')
+      if (nextSession.role === 'farmer') {
+        setFarmerIntroDone(false)
+        if (nextSession.plotId) {
+          selectPlot(nextSession.plotId)
+        }
+      }
+    },
+    [selectPlot, setActiveTab, setDesktopView],
+  )
+
+  const handleLogout = useCallback(() => {
+    stopVoice()
+    saveStoredSession(null)
+    setSession(null)
+    setFarmerIntroDone(false)
+  }, [stopVoice])
 
   const handleIntroComplete = useCallback(() => {
     setFarmerIntroDone(true)
@@ -285,7 +326,7 @@ export function App() {
       lang={lang}
       activeTab={activeTab}
       isOffline={isOffline}
-      showIntro={!farmerIntroDone && desktopView === 'farmer'}
+      showIntro={!farmerIntroDone && roleDesktopView === 'farmer'}
       onIntroComplete={handleIntroComplete}
       onSelectTab={setActiveTab}
       onToggleLanguage={handleToggleLanguage}
@@ -294,6 +335,16 @@ export function App() {
     </PhoneFrameWrapper>
   )
 
+  if (!session) {
+    return (
+      <LoginPage
+        lang={lang}
+        onToggleLanguage={handleToggleLanguage}
+        onLoginSuccess={handleLoginSuccess}
+      />
+    )
+  }
+
   return (
     <>
       <div className="no-print flex min-h-screen flex-col overflow-x-clip bg-[#FAF7F0] text-[#242926]">
@@ -301,12 +352,12 @@ export function App() {
         cluster={villageState?.cluster}
         mode={mode}
         lang={lang}
-        desktopView={desktopView}
+        session={session}
         isOffline={isOffline}
         onToggleFrost={handleToggleFrost}
         onTogglePostFrost={handleTogglePostFrost}
         onToggleLanguage={handleToggleLanguage}
-        onSelectDesktopView={setDesktopView}
+        onLogout={handleLogout}
       />
 
       <PwaStatusBar lang={lang} isOfflineFallback={isOffline} />
@@ -334,88 +385,31 @@ export function App() {
 
       <NavigationShell
         activeTab={activeTab}
-        desktopView={desktopView}
+        desktopView={roleDesktopView}
         lang={lang}
         onSelectTab={setActiveTab}
       >
         <div
           className={`mx-auto w-full max-w-[1520px] ${
-            desktopView === 'farmer'
+            roleDesktopView === 'farmer'
               ? 'p-2 sm:p-4 lg:px-5 lg:py-2'
               : 'p-3 sm:p-5 lg:p-5'
           }`}
         >
-          {/* Mobile & Tablet (< 1024px): native full-bleed Farmer PWA (never phone-in-phone) */}
-          <div className="@container lg:hidden">{renderFarmerPhoneBody()}</div>
+          {/* Mobile & Tablet (< 1024px): Coordinator on tablet or Farmer Phone */}
+          <div className="@container lg:hidden">
+            {session.role === 'coordinator'
+              ? renderCoordinator(true)
+              : renderFarmerPhoneBody()}
+          </div>
 
-          {/* Desktop (>= 1024px): Coordinator | Farmer Phone */}
+          {/* Desktop (>= 1024px): Strictly role-based Coordinator OR Farmer Phone */}
           <div className="hidden lg:block">
-            {desktopView === 'coordinator' && renderCoordinator(false)}
+            {roleDesktopView === 'coordinator' && renderCoordinator(false)}
 
-            {desktopView === 'farmer' && (
-              <div className="flex items-center justify-center gap-6">
+            {roleDesktopView === 'farmer' && (
+              <div className="flex items-center justify-center">
                 <div className="shrink-0">{renderPhoneFrame()}</div>
-
-                {/* Quick Plot Switcher Strip for Judges */}
-                {villageState && (
-                  <aside
-                    aria-label={t.desktopShell.judgePlotsTitle}
-                    className="max-h-[calc(100vh-9.5rem)] w-64 shrink-0 overflow-y-auto rounded-2xl border border-[#6E7B73]/25 bg-[#F2ECE1] p-3.5 shadow-md"
-                  >
-                    <h2 className="text-sm font-extrabold text-[#242926]">
-                      {t.desktopShell.judgePlotsTitle}
-                    </h2>
-                    <p className="mt-1 text-xs text-[#6E7B73]">
-                      {t.desktopShell.judgePlotsHint}
-                    </p>
-
-                    <div className="mt-3 space-y-2">
-                      {villageState.plots.map((plot) => {
-                        const isSelected = plot.id === selectedPlotId
-                        const riskDot =
-                          plot.risk_level === 'RED'
-                            ? 'bg-[#C8643B]'
-                            : plot.risk_level === 'AMBER'
-                              ? 'bg-[#E8B931]'
-                              : 'bg-[#3E8E55]'
-                        return (
-                          <button
-                            key={plot.id}
-                            type="button"
-                            onClick={() => handleSelectPlot(plot.id)}
-                            className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition ${
-                              isSelected
-                                ? 'border-[#2A643B] bg-[#E5F2E8] text-[#242926] ring-1 ring-[#3E8E55]'
-                                : 'border-[#6E7B73]/25 bg-[#FAF7F0] text-[#242926] hover:border-[#3E8E55]/60'
-                            }`}
-                          >
-                            <div className="min-w-0">
-                              <div className="flex items-center gap-1.5">
-                                <span
-                                  className={`h-2.5 w-2.5 shrink-0 rounded-full ${riskDot}`}
-                                />
-                                <span className="truncate text-xs font-extrabold">
-                                  {lang === 'hi'
-                                    ? plot.farmer_name_hi
-                                    : plot.farmer_name_en}
-                                </span>
-                              </div>
-                              <div className="mt-0.5 truncate text-[11px] text-[#6E7B73]">
-                                {lang === 'hi'
-                                  ? plot.crop_label_hi
-                                  : plot.crop_label_en}{' '}
-                                • TPI {plot.tpi_m > 0 ? `+${plot.tpi_m}` : plot.tpi_m}m
-                              </div>
-                            </div>
-                            <span className="shrink-0 text-xs font-extrabold tabular-nums text-[#3B5B78]">
-                              {plot.min_canopy_c.toFixed(1)}°C
-                            </span>
-                          </button>
-                        )
-                      })}
-                    </div>
-                  </aside>
-                )}
               </div>
             )}
           </div>
@@ -445,7 +439,7 @@ export function App() {
       </div>
 
       {/* Mobile & Tablet (< 1024px) first-load / reload Farmer Intro Splash */}
-      {isMobileViewport && !farmerIntroDone && (
+      {isMobileViewport && session.role === 'farmer' && !farmerIntroDone && (
         <FarmerIntroSplash
           lang={lang}
           onComplete={handleIntroComplete}

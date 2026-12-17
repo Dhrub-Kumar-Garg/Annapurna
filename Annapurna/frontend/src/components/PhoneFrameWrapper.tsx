@@ -63,7 +63,7 @@ const MAG_OPTIONS: Array<{ pct: MagPercent; factor: number }> = [
 function computeFitScale(): number {
   if (typeof window === 'undefined') return 1
   const availableH = window.innerHeight - 148
-  const availableW = window.innerWidth - 330
+  const availableW = window.innerWidth - 64
   const scaleH = availableH / PHONE_OUTER_H
   const scaleW = availableW / STAGE_W
   return Math.min(1.06, Math.max(0.68, Number(Math.min(scaleH, scaleW).toFixed(3))))

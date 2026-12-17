@@ -1,39 +1,38 @@
 import {
   FlaskConical,
-  Monitor,
-  Smartphone,
+  LogOut,
   Snowflake,
   Sunrise,
   WifiOff,
   Zap,
 } from 'lucide-react'
 import { IS_LIVE_AWS } from '../api/client'
+import type { AuthSession } from '../auth/credentials'
 import { STRINGS } from '../i18n/strings'
-import type { DesktopView } from '../hooks/useVillageState'
 import type { AppMode, ClusterInfo, Lang } from '../types/api'
 
 export interface TopControlBarProps {
   cluster: ClusterInfo | null | undefined
   mode: AppMode
   lang: Lang
-  desktopView: DesktopView
+  session: AuthSession
   isOffline: boolean
   onToggleFrost: () => void
   onTogglePostFrost: () => void
   onToggleLanguage: () => void
-  onSelectDesktopView: (view: DesktopView) => void
+  onLogout: () => void
 }
 
 export function TopControlBar({
   cluster,
   mode,
   lang,
-  desktopView,
+  session,
   isOffline,
   onToggleFrost,
   onTogglePostFrost,
   onToggleLanguage,
-  onSelectDesktopView,
+  onLogout,
 }: TopControlBarProps) {
   const t = STRINGS[lang]
   const isFrostActive = mode === 'simulate_frost'
@@ -43,6 +42,9 @@ export function TopControlBar({
     lang === 'hi'
       ? (cluster?.name_hi ?? t.brand.clusterFallback)
       : (cluster?.name_en ?? t.brand.clusterFallback)
+
+  const roleUserLabel =
+    lang === 'hi' ? session.displayNameHi : session.displayNameEn
 
   return (
     <header className="no-print sticky top-0 z-30 border-b border-[#6E7B73]/30 bg-[#242926] text-[#FAF7F0] shadow-sm">
@@ -87,21 +89,21 @@ export function TopControlBar({
                 )}
               </div>
               <p className="hidden truncate text-[11px] text-[#E5F2E8]/80 sm:block">
-                {t.brand.title}
+                {t.brand.title} • {roleUserLabel}
               </p>
             </div>
           </div>
 
-          {/* Mobile/tablet quick language pill right-aligned in row 1 */}
-          <div className="lg:hidden">
+          {/* Mobile/tablet quick language + logout right-aligned in row 1 */}
+          <div className="flex items-center gap-1.5 lg:hidden">
             <button
               type="button"
               onClick={onToggleLanguage}
               aria-label="Toggle language Hindi / English"
-              className="inline-flex min-h-[64px] items-center gap-1 rounded-xl border border-[#6E7B73]/50 bg-[#1B1F1D] p-1.5 text-xs font-bold transition hover:border-[#3E8E55] active:scale-[0.98]"
+              className="inline-flex min-h-[48px] items-center gap-1 rounded-xl border border-[#6E7B73]/50 bg-[#1B1F1D] p-1 text-xs font-bold transition hover:border-[#3E8E55] active:scale-[0.98]"
             >
               <span
-                className={`rounded-lg px-2.5 py-1.5 transition ${
+                className={`rounded-lg px-2 py-1.5 transition ${
                   lang === 'en'
                     ? 'bg-[#3E8E55] text-[#FAF7F0] shadow-sm'
                     : 'text-[#F2ECE1]/80'
@@ -110,7 +112,7 @@ export function TopControlBar({
                 EN
               </span>
               <span
-                className={`rounded-lg px-2.5 py-1.5 transition ${
+                className={`rounded-lg px-2 py-1.5 transition ${
                   lang === 'hi'
                     ? 'bg-[#3E8E55] text-[#FAF7F0] shadow-sm'
                     : 'text-[#F2ECE1]/80'
@@ -119,10 +121,19 @@ export function TopControlBar({
                 हिंदी
               </span>
             </button>
+
+            <button
+              type="button"
+              onClick={onLogout}
+              aria-label="Logout"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#6E7B73]/50 bg-[#1B1F1D] px-3 text-xs font-bold text-[#FAF7F0] transition hover:border-[#C8643B] hover:text-[#E8B931]"
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
           </div>
         </div>
 
-        {/* Right / Row 2: Mode toggles, desktop language pill, and Coordinator / Farmer Phone switcher */}
+        {/* Right / Row 2: Mode toggles, desktop language pill, and Logout */}
         <div className="grid grid-cols-2 gap-2 lg:flex lg:flex-wrap lg:items-center lg:gap-2">
           {/* Desktop language pill switch */}
           <button
@@ -154,7 +165,7 @@ export function TopControlBar({
             </kbd>
           </button>
 
-          {/* Simulate Frost toggle (Slate Denim cool sky + Terracotta freeze emphasis) */}
+          {/* Simulate Frost toggle */}
           <button
             type="button"
             onClick={onToggleFrost}
@@ -178,7 +189,7 @@ export function TopControlBar({
             </kbd>
           </button>
 
-          {/* Morning After / Post-Frost toggle (Golden Grain harvest warmth) */}
+          {/* Morning After / Post-Frost toggle */}
           <button
             type="button"
             onClick={onTogglePostFrost}
@@ -208,40 +219,15 @@ export function TopControlBar({
             </kbd>
           </button>
 
-          {/* Desktop-only segmented view switcher (Coordinator | Farmer Phone) */}
-          <div
-            role="group"
-            aria-label="Desktop view switcher"
-            className="hidden min-h-[48px] items-center gap-1 rounded-xl border border-[#6E7B73]/50 bg-[#1B1F1D] p-1 lg:flex"
+          {/* Desktop Role Badge + Logout */}
+          <button
+            type="button"
+            onClick={onLogout}
+            className="hidden min-h-[48px] items-center gap-2 rounded-xl border border-[#6E7B73]/50 bg-[#1B1F1D] px-3.5 py-2 text-xs font-bold text-[#FAF7F0] transition hover:border-[#C8643B] hover:bg-[#C8643B]/20 lg:inline-flex"
           >
-            <button
-              type="button"
-              onClick={() => onSelectDesktopView('coordinator')}
-              aria-pressed={desktopView === 'coordinator'}
-              className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-                desktopView === 'coordinator'
-                  ? 'bg-[#3E8E55] text-[#FAF7F0] shadow-sm'
-                  : 'text-[#F2ECE1]/80 hover:bg-[#242926] hover:text-[#FAF7F0]'
-              }`}
-            >
-              <Monitor className="h-3.5 w-3.5" />
-              <span>{t.topBar.coordinatorView}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onSelectDesktopView('farmer')}
-              aria-pressed={desktopView === 'farmer'}
-              className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-                desktopView === 'farmer'
-                  ? 'bg-[#3E8E55] text-[#FAF7F0] shadow-sm'
-                  : 'text-[#F2ECE1]/80 hover:bg-[#242926] hover:text-[#FAF7F0]'
-              }`}
-            >
-              <Smartphone className="h-3.5 w-3.5" />
-              <span>{t.topBar.farmerView}</span>
-            </button>
-          </div>
+            <LogOut className="h-4 w-4 shrink-0 text-[#E8B931]" />
+            <span>{lang === 'hi' ? 'लॉग आउट' : 'Logout'}</span>
+          </button>
         </div>
       </div>
     </header>
