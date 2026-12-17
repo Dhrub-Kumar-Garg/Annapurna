@@ -16,6 +16,8 @@ export interface UiStrings {
     waterSub: string
     damage: string
     damageSub: string
+    community: string
+    communitySub: string
     radar: string
     map: string
     borewell: string
@@ -294,6 +296,22 @@ export interface UiStrings {
     cachedBadge: string
     localEvidenceNote: string
   }
+  community: {
+    title: string
+    subtitle: string
+    broadcastTag: string
+    postingAsLabel: string
+    mobileLabel: string
+    mobilePlaceholder: string
+    messageLabel: string
+    messagePlaceholder: string
+    postBtn: string
+    mobileRequired: string
+    messageRequired: string
+    roleCoordinator: string
+    roleFarmer: string
+    feedTitle: string
+  }
 }
 
 export const STRINGS: Record<Lang, UiStrings> = {
@@ -313,6 +331,8 @@ export const STRINGS: Record<Lang, UiStrings> = {
       waterSub: 'Water Slot',
       damage: 'नुकसान व PMFBY',
       damageSub: 'Damage',
+      community: 'समुदाय',
+      communitySub: 'Community',
       radar: 'पाला रडार',
       map: 'खेत नक्शा',
       borewell: 'बोरवेल बारी',
@@ -634,6 +654,22 @@ export const STRINGS: Record<Lang, UiStrings> = {
       cachedBadge: 'सेव डेटा',
       localEvidenceNote: 'डिवाइस में सेव (लोकल स्टोरेज)',
     },
+    community: {
+      title: 'गाँव प्रसारण संदेश (Community)',
+      subtitle: 'समन्वयक व किसान सभी के साथ सूचना, सिंचाई समय या सहायता संदेश साझा करें (केवल प्रसारण — कोई उत्तर या वोट नहीं)',
+      broadcastTag: 'प्रसारण चैनल',
+      postingAsLabel: 'पोस्टकर्ता',
+      mobileLabel: 'मोबाइल नंबर',
+      mobilePlaceholder: 'जैसे: 9829011223',
+      messageLabel: 'संदेश लिखें',
+      messagePlaceholder: 'उदाहरण: आज शाम 4 बजे पंप-1 क्षेत्र में हल्की सिंचाई शुरू होगी, या अतिरिक्त सिंचाई सहायता उपलब्ध है...',
+      postBtn: 'संदेश साझा करें',
+      mobileRequired: 'कृपया 10 अंकों का वैध मोबाइल नंबर दर्ज करें।',
+      messageRequired: 'कृपया पोस्ट करने के लिए कुछ संदेश लिखें।',
+      roleCoordinator: 'समन्वयक',
+      roleFarmer: 'किसान',
+      feedTitle: 'ताज़ा गाँव प्रसारण',
+    },
   },
   en: {
     brand: {
@@ -651,6 +687,8 @@ export const STRINGS: Record<Lang, UiStrings> = {
       waterSub: 'सिंचाई स्लॉट',
       damage: 'Damage',
       damageSub: 'नुकसान व PMFBY',
+      community: 'Community',
+      communitySub: 'समुदाय',
       radar: 'Frost Radar',
       map: 'Plot Map',
       borewell: 'Borewell Queue',
@@ -971,6 +1009,22 @@ export const STRINGS: Record<Lang, UiStrings> = {
       lastSavedPrefix: 'Last saved:',
       cachedBadge: 'Cached State',
       localEvidenceNote: 'Saved locally on device',
+    },
+    community: {
+      title: 'Village Broadcast Board',
+      subtitle: 'Share alerts, borewell updates, or field notices with coordinators and farmers across the cluster.',
+      broadcastTag: 'Broadcast Only',
+      postingAsLabel: 'Posting as',
+      mobileLabel: 'Mobile Number',
+      mobilePlaceholder: 'e.g. 9829011223',
+      messageLabel: 'Broadcast Message',
+      messagePlaceholder: 'Share weather observations, pump updates, mandi info, or support notices...',
+      postBtn: 'Post Broadcast',
+      mobileRequired: 'Please enter a valid 10-digit mobile number.',
+      messageRequired: 'Please write a message before posting.',
+      roleCoordinator: 'Coordinator',
+      roleFarmer: 'Farmer',
+      feedTitle: 'Recent Village Broadcasts',
     },
   },
 }

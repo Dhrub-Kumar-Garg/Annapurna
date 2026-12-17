@@ -6,6 +6,7 @@ import {
   Download,
   Droplets,
   Home,
+  Megaphone,
   ShieldAlert,
   Smartphone,
   ThermometerSnowflake,
@@ -134,10 +135,20 @@ export function NavigationShell({
       railTone:
         'border-[#C8643B] bg-[#C8643B] text-[#FAF7F0] shadow-sm',
     },
+    {
+      id: 'community',
+      label: t.tabs.community,
+      subLabel: t.tabs.communitySub,
+      icon: Megaphone,
+      activeTone:
+        'bg-[#3B5B78] text-[#FAF7F0] ring-1 ring-[#3B5B78] shadow-sm',
+      railTone:
+        'border-[#3B5B78] bg-[#3B5B78] text-[#FAF7F0] shadow-sm',
+    },
   ]
 
   const coordinatorTabs: Array<{
-    id: 'home' | 'damage'
+    id: 'home' | 'damage' | 'community'
     targetTab: NavTab
     isActive: boolean
     label: string
@@ -148,7 +159,7 @@ export function NavigationShell({
     {
       id: 'home',
       targetTab: 'tonight',
-      isActive: activeTab !== 'damage',
+      isActive: activeTab !== 'damage' && activeTab !== 'community',
       label: t.tabs.home,
       subLabel: t.tabs.homeSub,
       icon: Home,
@@ -164,6 +175,16 @@ export function NavigationShell({
       icon: ShieldAlert,
       railTone:
         'border-[#C8643B] bg-[#C8643B] text-[#FAF7F0] shadow-sm',
+    },
+    {
+      id: 'community',
+      targetTab: 'community',
+      isActive: activeTab === 'community',
+      label: t.tabs.community,
+      subLabel: t.tabs.communitySub,
+      icon: Megaphone,
+      railTone:
+        'border-[#3B5B78] bg-[#3B5B78] text-[#FAF7F0] shadow-sm',
     },
   ]
 
@@ -303,7 +324,7 @@ export function NavigationShell({
         aria-label="Mobile navigation"
         className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-[#6E7B73]/30 bg-[#FAF7F0]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
       >
-        <div className="mx-auto grid max-w-2xl grid-cols-3 gap-1.5 px-2 py-1.5">
+        <div className="mx-auto grid max-w-2xl grid-cols-4 gap-1 px-2 py-1.5">
           {phoneTabs.map((tab) => {
             const Icon = tab.icon
             const isActive = activeTab === tab.id

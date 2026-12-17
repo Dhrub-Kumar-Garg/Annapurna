@@ -10,6 +10,7 @@ import {
 import {
   BatteryCharging,
   Droplets,
+  Megaphone,
   Search,
   ShieldAlert,
   Signal,
@@ -206,6 +207,12 @@ export function PhoneFrameWrapper({
       icon: ShieldAlert,
       activeTone: 'bg-[#C8643B] text-[#FAF7F0] shadow-xs',
     },
+    {
+      id: 'community',
+      label: t.tabs.community,
+      icon: Megaphone,
+      activeTone: 'bg-[#3B5B78] text-[#FAF7F0] shadow-xs',
+    },
   ]
 
   const renderPhoneScreen = (
@@ -292,10 +299,10 @@ export function PhoneFrameWrapper({
         {children}
       </div>
 
-      {/* Bottom 3-Tab Bar inside Phone */}
+      {/* Bottom 4-Tab Bar inside Phone */}
       <nav
         aria-label={isClone ? undefined : 'Phone frame navigation'}
-        className="grid shrink-0 grid-cols-3 gap-1 border-t border-[#6E7B73]/25 bg-[#F2ECE1] px-2 py-1.5"
+        className="grid shrink-0 grid-cols-4 gap-1 border-t border-[#6E7B73]/25 bg-[#F2ECE1] px-2 py-1.5"
       >
         {tabs.map((tab) => {
           const Icon = tab.icon

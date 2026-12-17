@@ -17,7 +17,7 @@ import type {
   VillageState,
 } from '../types/api'
 
-export type NavTab = 'tonight' | 'water' | 'damage'
+export type NavTab = 'tonight' | 'water' | 'damage' | 'community'
 export type DesktopView = 'coordinator' | 'farmer'
 
 export type SubmitEvidenceInput = Omit<EvidenceRequestBody, 'cluster_id'> & {

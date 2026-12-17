@@ -21,6 +21,7 @@ export interface CoordinatorDashboardProps {
   mutating: boolean
   compact?: boolean
   damageWorkspace?: ReactNode
+  communityWorkspace?: ReactNode
   onSelectPlot: (plotId: string) => void
   onScrub: (index: number) => void
   onTogglePlay: () => void
@@ -41,6 +42,7 @@ export function CoordinatorDashboard({
   mutating,
   compact = false,
   damageWorkspace,
+  communityWorkspace,
   onSelectPlot,
   onScrub,
   onTogglePlay,
@@ -88,6 +90,14 @@ export function CoordinatorDashboard({
             </div>
           </div>
         )}
+      </div>
+    )
+  }
+
+  if (activeTab === 'community') {
+    return (
+      <div className="@container w-full min-w-0">
+        <div className="mx-auto max-w-3xl">{communityWorkspace}</div>
       </div>
     )
   }
