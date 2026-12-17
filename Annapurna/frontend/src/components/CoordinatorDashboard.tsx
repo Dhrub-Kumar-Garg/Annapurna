@@ -93,7 +93,7 @@ export function CoordinatorDashboard({
   }
 
   return (
-    <div className="w-full min-w-0 space-y-4">
+    <div className="@container w-full min-w-0 space-y-4">
       {/* Top Strip: BeforeAfterBanner in Frost / Post-Frost mode, calm Sprout Mist summary in Live */}
       {mode !== 'live' ? (
         <BeforeAfterBanner

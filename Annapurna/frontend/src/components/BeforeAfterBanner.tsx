@@ -53,20 +53,20 @@ export function BeforeAfterBanner({
   return (
     <section
       aria-label="Standard weather app vs Annapurna canopy temperature comparison"
-      className="grid w-full min-w-0 grid-cols-2 gap-2 sm:gap-4"
+      className="grid w-full min-w-0 grid-cols-2 gap-2 @sm:gap-4"
     >
       {/* Left panel: Muted/struck standard 2m weather app */}
-      <div className="relative min-w-0 overflow-hidden rounded-2xl border border-[#6E7B73]/30 bg-[#F2ECE1] p-3 text-[#242926] sm:p-4">
+      <div className="relative min-w-0 overflow-hidden rounded-2xl border border-[#6E7B73]/30 bg-[#F2ECE1] p-2.5 text-[#242926] @sm:p-4">
         <div className="flex items-start justify-between gap-1.5">
-          <span className="text-[11px] font-bold leading-snug text-[#6E7B73] sm:text-xs">
+          <span className="text-[10px] font-bold leading-snug text-[#6E7B73] @sm:text-xs">
             {t.tonight.beforeAppTitle}
           </span>
           <CloudSun className="h-4 w-4 shrink-0 text-[#6E7B73]" />
         </div>
 
-        <div className="mt-2 flex items-baseline gap-1.5">
+        <div className="mt-1.5 flex items-baseline gap-1.5 @sm:mt-2">
           <span
-            className={`text-2xl font-extrabold tabular-nums tracking-tight sm:text-3xl ${
+            className={`text-xl font-extrabold tabular-nums tracking-tight @sm:text-3xl ${
               isFrostDeception
                 ? 'text-[#6E7B73] line-through decoration-[#C8643B] decoration-2'
                 : 'text-[#242926]'
@@ -76,8 +76,8 @@ export function BeforeAfterBanner({
           </span>
         </div>
 
-        <div className="mt-2 flex flex-wrap items-center gap-1.5">
-          <span className="inline-flex items-center gap-1 rounded-full border border-[#6E7B73]/30 bg-[#FAF7F0] px-2 py-0.5 text-[10px] font-semibold text-[#242926] sm:text-[11px]">
+        <div className="mt-1.5 flex flex-wrap items-center gap-1.5 @sm:mt-2">
+          <span className="inline-flex items-center gap-1 rounded-full border border-[#6E7B73]/30 bg-[#FAF7F0] px-2 py-0.5 text-[10px] font-semibold text-[#242926] @sm:text-[11px]">
             {isFrostDeception && (
               <AlertTriangle className="h-3 w-3 shrink-0 text-[#C8643B]" />
             )}
@@ -88,10 +88,10 @@ export function BeforeAfterBanner({
 
       {/* Right panel: Bold high-contrast Annapurna canopy frost readout */}
       <div
-        className={`relative min-w-0 overflow-hidden rounded-2xl border p-3 transition-colors sm:p-4 ${rightCardClasses}`}
+        className={`relative min-w-0 overflow-hidden rounded-2xl border p-2.5 transition-colors @sm:p-4 ${rightCardClasses}`}
       >
         <div className="flex items-start justify-between gap-1.5">
-          <span className="text-[11px] font-extrabold leading-snug sm:text-xs">
+          <span className="text-[10px] font-extrabold leading-snug @sm:text-xs">
             {t.tonight.afterPalaTitle}
           </span>
           {risk === 'RED' ? (
@@ -103,15 +103,15 @@ export function BeforeAfterBanner({
           )}
         </div>
 
-        <div className="mt-2 flex items-baseline gap-1.5">
-          <span className="text-2xl font-extrabold tabular-nums tracking-tight sm:text-3xl">
+        <div className="mt-1.5 flex items-baseline gap-1.5 @sm:mt-2">
+          <span className="text-xl font-extrabold tabular-nums tracking-tight @sm:text-3xl">
             {formatTemp(canopyTemp)}
           </span>
         </div>
 
-        <div className="mt-2">
+        <div className="mt-1.5 @sm:mt-2">
           <span
-            className={`inline-flex max-w-full items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold sm:text-[11px] ${rightBadgeClasses}`}
+            className={`inline-flex max-w-full items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold @sm:text-[11px] ${rightBadgeClasses}`}
           >
             <span className="truncate">
               TPI {formatTpi(plotTpi)} • {terrainLabel}

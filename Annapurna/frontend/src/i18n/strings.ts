@@ -197,6 +197,10 @@ export interface UiStrings {
   }
   desktopShell: {
     phoneCaption: string
+    magnifierHint: string
+    magnifierTitle: string
+    magnificationLabel: string
+    magnifierResetHint: string
     judgePlotsTitle: string
     judgePlotsHint: string
     backToMapBtn: string
@@ -532,6 +536,10 @@ export const STRINGS: Record<Lang, UiStrings> = {
     },
     desktopShell: {
       phoneCaption: 'Farmer View (360px Android PWA)',
+      magnifierHint: 'घुमाएँ और बड़ा देखें',
+      magnifierTitle: 'स्क्रीन आवर्धक',
+      magnificationLabel: 'आवर्धन स्तर',
+      magnifierResetHint: 'वापस रखने के लिए क्लिक करें',
       judgePlotsTitle: 'जज त्वरित खेत चयन',
       judgePlotsHint: 'फोन स्क्रीन में तुरंत पाला व बोरवेल स्थिति बदलने के लिए कोई भी खेत चुनें',
       backToMapBtn: 'मानचित्र और बोरवेल कतार पर लौटें',
@@ -866,6 +874,10 @@ export const STRINGS: Record<Lang, UiStrings> = {
     },
     desktopShell: {
       phoneCaption: 'Farmer View (360px Android PWA)',
+      magnifierHint: 'move & magnify',
+      magnifierTitle: 'Screen Magnifier',
+      magnificationLabel: 'Magnification',
+      magnifierResetHint: 'Click slot to return lens',
       judgePlotsTitle: 'Judge Quick Plot Switcher',
       judgePlotsHint: 'Tap any plot to preview its canopy risk & borewell slot inside the 360px phone',
       backToMapBtn: 'Back to Map & Borewell Queue',

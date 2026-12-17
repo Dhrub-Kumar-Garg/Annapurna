@@ -108,7 +108,8 @@ export function NavigationShell({
 
   return (
     <div className="flex flex-1">
-      {/* Desktop (>= 1024px) collapsible sidebar */}
+      {/* Desktop (>= 1024px) collapsible sidebar — Coordinator view only */}
+      {isCoordinatorDesktop && (
       <aside
         aria-label="Desktop navigation sidebar"
         className={`no-print hidden lg:flex lg:shrink-0 lg:flex-col lg:border-r lg:border-[#6E7B73]/25 lg:bg-[#F2ECE1] transition-[width] duration-200 ${
@@ -301,9 +302,14 @@ export function NavigationShell({
           )}
         </div>
       </aside>
+      )}
 
       {/* Main content area */}
-      <main className="min-w-0 flex-1 overflow-x-hidden pb-24 lg:pb-8">
+      <main
+        className={`min-w-0 flex-1 overflow-x-hidden ${
+          isCoordinatorDesktop ? 'pb-24 lg:pb-8' : 'pb-24 lg:pb-1'
+        }`}
+      >
         {children}
       </main>
 

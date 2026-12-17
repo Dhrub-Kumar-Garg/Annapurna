@@ -190,7 +190,7 @@ export function WaterSlotTab({
   })
 
   return (
-    <div className="w-full min-w-0 space-y-3.5 sm:space-y-4">
+    <div className="w-full min-w-0 space-y-3 @sm:space-y-4">
       {/* Compact Farmer Plot Picker Pill Strip */}
       <div className="w-full min-w-0">
         <div
@@ -249,12 +249,12 @@ export function WaterSlotTab({
       {/* 1. Custom Responsive SVG Sun-Arc (14:00 -> 18:00 IST) */}
       <section
         aria-label={t.waterTab.arcTitle}
-        className="w-full min-w-0 rounded-2xl border border-[#6E7B73]/30 bg-[#F2ECE1] p-3.5 shadow-sm sm:p-5"
+        className="w-full min-w-0 rounded-2xl border border-[#6E7B73]/30 bg-[#F2ECE1] p-3 shadow-sm @sm:p-5"
       >
         <div className="mb-2 flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <h1 className="flex items-center gap-2 text-base font-extrabold text-[#242926] sm:text-lg">
-              <Sun className="h-5 w-5 shrink-0 text-[#E8B931]" />
+            <h1 className="flex items-center gap-2 text-sm font-extrabold text-[#242926] @sm:text-lg">
+              <Sun className="h-4 w-4 shrink-0 text-[#E8B931] @sm:h-5 @sm:w-5" />
               <span className="truncate">{t.waterTab.arcTitle}</span>
             </h1>
             <p className="mt-0.5 text-xs leading-snug text-[#6E7B73]">
@@ -526,7 +526,7 @@ export function WaterSlotTab({
               )}
             </div>
 
-            <p className="mt-2.5 text-xl font-extrabold tabular-nums text-[#242926] sm:text-2xl">
+            <p className="mt-2 text-lg font-extrabold tabular-nums text-[#242926] @sm:mt-2.5 @sm:text-2xl">
               {hasActiveSlot && assignedSlot
                 ? formatWindow(assignedSlot.start, assignedSlot.end, lang)
                 : t.waterTab.noActiveTurn}
@@ -540,7 +540,7 @@ export function WaterSlotTab({
         </div>
 
         {assignedSlot && (
-          <p className="mt-3 rounded-xl border border-[#6E7B73]/25 bg-[#FAF7F0] p-3 text-sm font-medium leading-relaxed text-[#242926]">
+          <p className="mt-2.5 rounded-xl border border-[#6E7B73]/25 bg-[#FAF7F0] p-2.5 text-xs font-medium leading-relaxed text-[#242926] @sm:mt-3 @sm:p-3 @sm:text-sm">
             {lang === 'hi' ? assignedSlot.note_hi : assignedSlot.note_en}
           </p>
         )}
@@ -550,7 +550,7 @@ export function WaterSlotTab({
           type="button"
           onClick={() => onSpeak(buildSpokenSlotText())}
           aria-pressed={isSpeaking}
-          className="mt-3.5 flex min-h-[64px] w-full items-center justify-between gap-3 rounded-2xl border border-[#3B5B78]/45 bg-[#E8EFF5] px-4 py-3 text-left text-base font-extrabold text-[#242926] transition hover:bg-[#3B5B78] hover:text-[#FAF7F0] active:scale-[0.98]"
+          className="mt-3 flex min-h-[64px] w-full items-center justify-between gap-2.5 rounded-2xl border border-[#3B5B78]/45 bg-[#E8EFF5] px-3.5 py-2.5 text-left text-sm font-extrabold text-[#242926] transition hover:bg-[#3B5B78] hover:text-[#FAF7F0] active:scale-[0.98] @sm:mt-3.5 @sm:px-4 @sm:py-3 @sm:text-base"
         >
           <span className="flex min-w-0 items-center gap-3">
             {isSpeaking ? (
@@ -621,7 +621,7 @@ export function WaterSlotTab({
           type="button"
           disabled={mutating || !currentPlot}
           onClick={handleConfirmClick}
-          className={`flex min-h-[64px] w-full items-center justify-center gap-2.5 rounded-2xl px-4 py-3 text-base font-extrabold shadow-sm transition active:scale-[0.98] disabled:opacity-50 ${
+          className={`flex min-h-[64px] w-full items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-extrabold shadow-sm transition active:scale-[0.98] disabled:opacity-50 @sm:text-base ${
             isLocallyConfirmed && hasActiveSlot
               ? 'border-2 border-[#2A643B] bg-[#3E8E55] text-[#FAF7F0]'
               : 'bg-[#2A643B] text-[#FAF7F0] hover:bg-[#3E8E55]'
@@ -637,7 +637,7 @@ export function WaterSlotTab({
           onClick={() =>
             currentPlot && void onRequestSlot(currentPlot.id, '16:30', 'request')
           }
-          className="flex min-h-[64px] w-full items-center justify-center gap-2.5 rounded-2xl border border-[#B88D16] bg-[#E8B931] px-4 py-3 text-base font-extrabold text-[#242926] transition hover:brightness-95 active:scale-[0.98] disabled:opacity-60"
+          className="flex min-h-[64px] w-full items-center justify-center gap-2 rounded-2xl border border-[#B88D16] bg-[#E8B931] px-4 py-3 text-sm font-extrabold text-[#242926] transition hover:brightness-95 active:scale-[0.98] disabled:opacity-60 @sm:text-base"
         >
           <RefreshCw
             className={`h-5 w-5 shrink-0 ${mutating ? 'animate-spin' : ''}`}
@@ -656,7 +656,7 @@ export function WaterSlotTab({
           onClick={() =>
             currentPlot && void onRequestSlot(currentPlot.id, '', 'cancel')
           }
-          className="flex min-h-[64px] w-full items-center justify-center gap-2.5 rounded-2xl border border-[#C8643B]/70 bg-[#F9EBE4] px-4 py-3 text-base font-extrabold text-[#9F4420] transition hover:bg-[#C8643B] hover:text-[#FAF7F0] active:scale-[0.98] disabled:opacity-50"
+          className="flex min-h-[64px] w-full items-center justify-center gap-2 rounded-2xl border border-[#C8643B]/70 bg-[#F9EBE4] px-4 py-3 text-sm font-extrabold text-[#9F4420] transition hover:bg-[#C8643B] hover:text-[#FAF7F0] active:scale-[0.98] disabled:opacity-50 @sm:text-base"
         >
           <XCircle className="h-5 w-5 shrink-0" />
           <span>❌ {t.waterTab.releaseSlotBtn}</span>
@@ -683,7 +683,7 @@ export function WaterSlotTab({
         <div className="mb-3 flex items-start gap-2.5">
           <Users className="mt-0.5 h-5 w-5 shrink-0 text-[#3B5B78]" />
           <div className="min-w-0">
-            <h2 className="text-sm font-extrabold text-[#242926] sm:text-base">
+            <h2 className="text-sm font-extrabold text-[#242926] @sm:text-base">
               {t.waterTab.queueTitle}
             </h2>
             <p className="mt-0.5 text-xs text-[#6E7B73]">
@@ -717,7 +717,7 @@ export function WaterSlotTab({
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
                     <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${riskColor}`} />
-                    <span className="truncate text-sm font-bold text-[#242926]">
+                    <span className="truncate text-xs font-bold text-[#242926] @sm:text-sm">
                       {lang === 'hi' ? slot.farmer_name_hi : slot.farmer_name_en}
                     </span>
                     <span className="shrink-0 text-xs font-semibold text-[#6E7B73]">

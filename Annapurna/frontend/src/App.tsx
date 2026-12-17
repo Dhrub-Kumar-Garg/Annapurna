@@ -320,23 +320,29 @@ export function App() {
         lang={lang}
         onSelectTab={setActiveTab}
       >
-        <div className="mx-auto w-full max-w-[1520px] p-3 sm:p-5 lg:p-5">
+        <div
+          className={`mx-auto w-full max-w-[1520px] ${
+            desktopView === 'farmer'
+              ? 'p-2 sm:p-4 lg:px-5 lg:py-2'
+              : 'p-3 sm:p-5 lg:p-5'
+          }`}
+        >
           {/* Mobile & Tablet (< 1024px): native full-bleed Farmer PWA (never phone-in-phone) */}
-          <div className="lg:hidden">{renderFarmerPhoneBody()}</div>
+          <div className="@container lg:hidden">{renderFarmerPhoneBody()}</div>
 
           {/* Desktop (>= 1024px): Coordinator | Farmer Phone */}
           <div className="hidden lg:block">
             {desktopView === 'coordinator' && renderCoordinator(false)}
 
             {desktopView === 'farmer' && (
-              <div className="flex items-start justify-center gap-6 py-2">
-                {renderPhoneFrame()}
+              <div className="flex items-center justify-center gap-6">
+                <div className="shrink-0">{renderPhoneFrame()}</div>
 
                 {/* Quick Plot Switcher Strip for Judges */}
                 {villageState && (
                   <aside
                     aria-label={t.desktopShell.judgePlotsTitle}
-                    className="w-72 shrink-0 rounded-2xl border border-[#6E7B73]/25 bg-[#F2ECE1] p-4 shadow-md"
+                    className="max-h-[calc(100vh-9.5rem)] w-64 shrink-0 overflow-y-auto rounded-2xl border border-[#6E7B73]/25 bg-[#F2ECE1] p-3.5 shadow-md"
                   >
                     <h2 className="text-sm font-extrabold text-[#242926]">
                       {t.desktopShell.judgePlotsTitle}

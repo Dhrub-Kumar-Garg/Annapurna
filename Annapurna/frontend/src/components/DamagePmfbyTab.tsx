@@ -215,7 +215,7 @@ export function DamagePmfbyTab({
   }
 
   return (
-    <div className="w-full min-w-0 space-y-3.5 sm:space-y-4">
+    <div className="w-full min-w-0 space-y-3 @sm:space-y-4">
       {/* Compact Farmer Plot Picker Pill Strip */}
       <div className="w-full min-w-0">
         <div
@@ -281,10 +281,10 @@ export function DamagePmfbyTab({
             <span className="inline-block rounded-full bg-[#242926]/12 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wide">
               {t.damageTab.pruneTitle}
             </span>
-            <h1 className="mt-1 text-lg font-black leading-snug sm:text-xl">
+            <h1 className="mt-1 text-base font-black leading-snug @sm:text-xl">
               {pruneDays} {t.damageTab.pruneDaysSuffix}
             </h1>
-            <p className="mt-1 text-xs font-bold leading-relaxed text-[#242926]/90 sm:text-sm">
+            <p className="mt-1 text-xs font-bold leading-relaxed text-[#242926]/90 @sm:text-sm">
               {t.damageTab.pruneReason}
             </p>
           </div>
@@ -295,7 +295,7 @@ export function DamagePmfbyTab({
             type="button"
             onClick={() => onSpeak(buildSpokenClaimText())}
             aria-pressed={isSpeaking}
-            className="mt-3.5 flex min-h-[64px] w-full items-center justify-between gap-3 rounded-2xl border border-[#242926] bg-[#242926] px-4 py-3 text-left text-base font-extrabold text-[#FAF7F0] shadow-sm transition hover:bg-[#1B1F1D] active:scale-[0.98]"
+            className="mt-3 flex min-h-[64px] w-full items-center justify-between gap-2.5 rounded-2xl border border-[#242926] bg-[#242926] px-3.5 py-2.5 text-left text-sm font-extrabold text-[#FAF7F0] shadow-sm transition hover:bg-[#1B1F1D] active:scale-[0.98] @sm:mt-3.5 @sm:px-4 @sm:py-3 @sm:text-base"
           >
             <span className="flex min-w-0 items-center gap-3">
               {isSpeaking ? (
@@ -356,7 +356,7 @@ export function DamagePmfbyTab({
         <div className="mb-3 flex items-start gap-2.5">
           <Bug className="mt-0.5 h-5 w-5 shrink-0 text-[#C8643B]" />
           <div className="min-w-0">
-            <h2 className="text-sm font-extrabold text-[#242926] sm:text-base">
+            <h2 className="text-sm font-extrabold text-[#242926] @sm:text-base">
               {t.damageTab.scoutingTitle}
             </h2>
             <p className="text-xs text-[#6E7B73]">
@@ -387,7 +387,7 @@ export function DamagePmfbyTab({
                   <Square className="mt-0.5 h-5 w-5 shrink-0 text-[#6E7B73]" />
                 )}
                 <div className="min-w-0">
-                  <div className="text-sm font-extrabold">
+                  <div className="text-xs font-extrabold @sm:text-sm">
                     {lang === 'hi' ? alert.pest_hi : alert.pest_en}
                   </div>
                   <div className="mt-0.5 text-xs leading-relaxed text-[#6E7B73]">
@@ -406,7 +406,7 @@ export function DamagePmfbyTab({
         className="w-full min-w-0 rounded-2xl border border-[#3E8E55]/45 bg-[#F2ECE1] p-4 shadow-sm"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="flex items-center gap-2 text-sm font-extrabold text-[#242926] sm:text-base">
+          <h2 className="flex items-center gap-2 text-sm font-extrabold text-[#242926] @sm:text-base">
             <ShieldCheck className="h-5 w-5 shrink-0 text-[#2A643B]" />
             <span>{t.damageTab.claimShieldTitle}</span>
           </h2>
@@ -419,14 +419,14 @@ export function DamagePmfbyTab({
           </span>
         </div>
 
-        <p className="mt-3 rounded-xl border border-[#6E7B73]/25 bg-[#FAF7F0] p-3 text-xs font-semibold leading-relaxed text-[#242926] sm:text-sm">
+        <p className="mt-3 rounded-xl border border-[#6E7B73]/25 bg-[#FAF7F0] p-3 text-xs font-semibold leading-relaxed text-[#242926] @sm:text-sm">
           {lang === 'hi' ? postFrost.peril_notice_hi : postFrost.peril_notice_en}
         </p>
 
         {/* 64px Tap-to-Call Button */}
         <a
           href={`tel:${postFrost.helpline_primary}`}
-          className="mt-3.5 flex min-h-[64px] w-full items-center justify-center gap-2.5 rounded-2xl bg-[#2A643B] px-4 py-3 text-base font-extrabold text-[#FAF7F0] shadow-sm transition hover:bg-[#3E8E55] active:scale-[0.98]"
+          className="mt-3.5 flex min-h-[64px] w-full items-center justify-center gap-2 rounded-2xl bg-[#2A643B] px-4 py-3 text-sm font-extrabold text-[#FAF7F0] shadow-sm transition hover:bg-[#3E8E55] active:scale-[0.98] @sm:text-base"
         >
           <Phone className="h-5 w-5 shrink-0" />
           <span>📞 {t.damageTab.callPrimaryBtn}</span>
@@ -449,7 +449,7 @@ export function DamagePmfbyTab({
         className="w-full min-w-0 space-y-3 rounded-2xl border border-[#3B5B78]/35 bg-[#F2ECE1] p-4 shadow-sm"
       >
         <div>
-          <h2 className="flex items-center gap-2 text-sm font-extrabold text-[#242926] sm:text-base">
+          <h2 className="flex items-center gap-2 text-sm font-extrabold text-[#242926] @sm:text-base">
             <Camera className="h-5 w-5 shrink-0 text-[#3B5B78]" />
             <span>{t.damageTab.captureSectionTitle}</span>
           </h2>
@@ -484,7 +484,7 @@ export function DamagePmfbyTab({
         )}
 
         {/* 3-Step Visual Guide */}
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2 @sm:grid-cols-3">
           <div className="rounded-xl border border-[#6E7B73]/20 bg-[#FAF7F0] px-3 py-2 text-[11px] font-bold text-[#242926]">
             {t.damageTab.captureStep1}
           </div>
@@ -509,7 +509,7 @@ export function DamagePmfbyTab({
           type="button"
           disabled={processingPhoto}
           onClick={() => fileInputRef.current?.click()}
-          className="flex min-h-[64px] w-full items-center justify-center gap-2.5 rounded-2xl border border-[#3B5B78] bg-[#3B5B78] px-4 py-3 text-base font-extrabold text-[#FAF7F0] shadow-xs transition hover:bg-[#2E4860] active:scale-[0.98] disabled:opacity-50"
+          className="flex min-h-[64px] w-full items-center justify-center gap-2 rounded-2xl border border-[#3B5B78] bg-[#3B5B78] px-4 py-3 text-sm font-extrabold text-[#FAF7F0] shadow-xs transition hover:bg-[#2E4860] active:scale-[0.98] disabled:opacity-50 @sm:text-base"
         >
           <Camera className="h-5 w-5 shrink-0" />
           <span>
@@ -563,7 +563,7 @@ export function DamagePmfbyTab({
               type="button"
               disabled={mutating}
               onClick={() => void handleSaveEvidence()}
-              className="flex min-h-[64px] w-full items-center justify-center gap-2.5 rounded-2xl bg-[#2A643B] px-4 py-3 text-base font-extrabold text-[#FAF7F0] shadow-sm transition hover:bg-[#3E8E55] active:scale-[0.98] disabled:opacity-50"
+              className="flex min-h-[64px] w-full items-center justify-center gap-2 rounded-2xl bg-[#2A643B] px-4 py-3 text-sm font-extrabold text-[#FAF7F0] shadow-sm transition hover:bg-[#3E8E55] active:scale-[0.98] disabled:opacity-50 @sm:text-base"
             >
               <CloudUpload className="h-5 w-5 shrink-0" />
               <span>
@@ -644,7 +644,7 @@ export function DamagePmfbyTab({
       <button
         type="button"
         onClick={() => window.print()}
-        className="flex min-h-[64px] w-full items-center justify-center gap-2.5 rounded-2xl border border-[#B88D16] bg-[#E8B931] px-4 py-3 text-base font-extrabold text-[#242926] shadow-sm transition hover:brightness-95 active:scale-[0.98]"
+        className="flex min-h-[64px] w-full items-center justify-center gap-2 rounded-2xl border border-[#B88D16] bg-[#E8B931] px-4 py-3 text-sm font-extrabold text-[#242926] shadow-sm transition hover:brightness-95 active:scale-[0.98] @sm:text-base"
       >
         <FileText className="h-5 w-5 shrink-0" />
         <span>📄 {t.damageTab.exportPdfBtn}</span>
