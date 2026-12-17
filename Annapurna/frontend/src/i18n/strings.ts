@@ -245,7 +245,7 @@ export interface UiStrings {
     offlineStrip: string
     installBtn: string
     installHint: string
-    installShortcutHint: string
+    offlineDownloaded: string
     expandSidebar: string
     collapseSidebar: string
     updateReadyBtn: string
@@ -584,7 +584,7 @@ export const STRINGS: Record<Lang, UiStrings> = {
       offlineStrip: 'ऑफ़लाइन मोड — पिछला पाला पूर्वानुमान सुरक्षित है',
       installBtn: 'होम स्क्रीन पर जोड़ें',
       installHint: 'ऑफ़लाइन अलर्ट के लिए Annapurna को होम स्क्रीन पर जोड़ें',
-      installShortcutHint: 'सुझाव: ब्राउज़र मेनू (⋮) → Install App चुनें',
+      offlineDownloaded: 'ऑफ़लाइन अलर्ट फ़ाइल डाउनलोड हो गई!',
       expandSidebar: 'मेनू खोलें',
       collapseSidebar: 'मेनू समेटें',
       updateReadyBtn: 'नया अपडेट तैयार — ताज़ा करें',
@@ -922,7 +922,7 @@ export const STRINGS: Record<Lang, UiStrings> = {
       offlineStrip: 'Offline Mode — Last Forecast Saved',
       installBtn: 'Install App',
       installHint: 'Add Annapurna to your home screen for offline alerts',
-      installShortcutHint: 'Use browser menu (⋮) → Install App to save offline',
+      offlineDownloaded: 'Offline alert summary downloaded!',
       expandSidebar: 'Expand menu',
       collapseSidebar: 'Collapse menu',
       updateReadyBtn: 'Update Ready — Reload',
