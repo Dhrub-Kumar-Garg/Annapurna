@@ -242,9 +242,9 @@ export function PhoneFrameWrapper({
       <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#6E7B73]/25 bg-[#F2ECE1] px-3 py-2">
         <div className="flex min-w-0 items-center gap-2">
           <img
-            src="/icon-192.svg"
+            src="/logo.png"
             alt="Annapurna"
-            className="h-7 w-7 shrink-0 rounded-lg border border-[#3E8E55]/40"
+            className="h-10 w-auto shrink-0 object-contain drop-shadow-xs"
           />
           <div className="min-w-0">
             <div className="truncate text-xs font-extrabold text-[#242926]">

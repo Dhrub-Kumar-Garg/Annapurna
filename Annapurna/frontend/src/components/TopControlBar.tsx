@@ -51,9 +51,9 @@ export function TopControlBar({
         <div className="flex items-center justify-between gap-2 lg:justify-start lg:gap-3">
           <div className="flex min-w-0 items-center gap-2.5">
             <img
-              src="/icon-192.svg"
+              src="/logo.png"
               alt="Annapurna"
-              className="h-9 w-9 shrink-0 rounded-lg border border-[#3E8E55]/60 shadow-sm lg:h-10 lg:w-10"
+              className="h-12 w-auto shrink-0 object-contain drop-shadow-[0_1px_4px_rgba(250,247,240,0.45)] lg:h-14"
             />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
