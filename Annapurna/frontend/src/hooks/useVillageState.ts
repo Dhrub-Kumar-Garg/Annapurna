@@ -18,7 +18,7 @@ import type {
 } from '../types/api'
 
 export type NavTab = 'tonight' | 'water' | 'damage'
-export type DesktopView = 'coordinator' | 'farmer' | 'split'
+export type DesktopView = 'coordinator' | 'farmer'
 
 export type SubmitEvidenceInput = Omit<EvidenceRequestBody, 'cluster_id'> & {
   cluster_id?: string
@@ -73,7 +73,7 @@ export function useVillageState(
   clusterId: string = DEFAULT_CLUSTER_ID,
 ): UseVillageStateReturn {
   const [mode, setMode] = useState<AppMode>(getInitialMode)
-  const [lang, setLang] = useState<Lang>('hi')
+  const [lang, setLang] = useState<Lang>('en')
   const [selectedPlotId, setSelectedPlotId] = useState<string>('plot-1')
   const [activeTab, setActiveTab] = useState<NavTab>('tonight')
   const [desktopView, setDesktopView] = useState<DesktopView>('coordinator')

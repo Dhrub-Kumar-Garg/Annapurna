@@ -50,7 +50,7 @@ export function PmfbyPrintPacket({
               Pradhan Mantri Fasal Bima Yojana (PMFBY) — Field Evidence Dossier
             </p>
             <h1 className="mt-0.5 text-lg font-extrabold text-slate-950">
-              PalaGuard — 72-Hour Frost Damage &amp; PMFBY Intimation Packet
+              Annapurna — 72-Hour Frost Damage &amp; PMFBY Intimation Packet
             </h1>
           </div>
           <div className="text-right text-[11px]">
@@ -198,7 +198,7 @@ export function PmfbyPrintPacket({
           </div>
         ) : (
           <div className="flex h-24 items-center justify-center rounded border border-dashed border-slate-400 text-xs text-slate-600">
-            No geotagged photograph attached yet — capture via PalaGuard Damage tab before submitting to CSC / surveyor.
+            No geotagged photograph attached yet — capture via Annapurna Damage tab before submitting to CSC / surveyor.
           </div>
         )}
       </section>
@@ -233,7 +233,7 @@ export function PmfbyPrintPacket({
             <span className="font-bold">Secondary Toll-Free:</span>{' '}
             {postFrost?.helpline_secondary ?? '1800-200-7710'}
           </div>
-          <div>Generated offline-ready by PalaGuard — पाला सुरक्षा</div>
+          <div>Generated offline-ready by Annapurna — अन्नपूर्णा</div>
         </div>
         <div className="text-right">
           <div className="mb-4 border-b border-slate-500 w-44" />

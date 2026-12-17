@@ -1,9 +1,10 @@
-import { useCallback, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { FlaskConical, Loader2, Sunrise, Zap } from 'lucide-react'
 import { IS_LIVE_AWS } from './api/client'
 import { BeforeAfterBanner } from './components/BeforeAfterBanner'
 import { CoordinatorDashboard } from './components/CoordinatorDashboard'
 import { DamagePmfbyTab } from './components/DamagePmfbyTab'
+import { FarmerIntroSplash } from './components/FarmerIntroSplash'
 import { FarmerTonightTab } from './components/FarmerTonightTab'
 import { NavigationShell } from './components/NavigationShell'
 import { PhoneFrameWrapper } from './components/PhoneFrameWrapper'
@@ -53,6 +54,21 @@ export function App() {
     activeSource: voiceSource,
   } = useVoicePlayer()
   const lastSpokenTextRef = useRef<string>('')
+  const [farmerIntroDone, setFarmerIntroDone] = useState<boolean>(false)
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 1024 : false,
+  )
+
+  useEffect(() => {
+    const onResize = () => setIsMobileViewport(window.innerWidth < 1024)
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
+  const handleIntroComplete = useCallback(() => {
+    setFarmerIntroDone(true)
+    setActiveTab('tonight')
+  }, [setActiveTab])
 
   const handleToggleFrost = useCallback(() => {
     stopVoice()
@@ -125,16 +141,16 @@ export function App() {
       className="w-full min-w-0 animate-pulse space-y-3.5"
     >
       <div className="grid grid-cols-2 gap-2">
-        <div className="h-24 rounded-2xl border border-slate-800 bg-slate-900/90" />
-        <div className="h-24 rounded-2xl border border-slate-800 bg-slate-900/90" />
+        <div className="h-24 rounded-2xl border border-[#6E7B73]/20 bg-[#F2ECE1]" />
+        <div className="h-24 rounded-2xl border border-[#6E7B73]/20 bg-[#F2ECE1]" />
       </div>
       <div className="flex gap-2 overflow-hidden">
-        <div className="h-16 w-32 shrink-0 rounded-2xl bg-slate-900/90" />
-        <div className="h-16 w-32 shrink-0 rounded-2xl bg-slate-900/90" />
-        <div className="h-16 w-32 shrink-0 rounded-2xl bg-slate-900/90" />
+        <div className="h-16 w-32 shrink-0 rounded-2xl bg-[#F2ECE1]" />
+        <div className="h-16 w-32 shrink-0 rounded-2xl bg-[#F2ECE1]" />
+        <div className="h-16 w-32 shrink-0 rounded-2xl bg-[#F2ECE1]" />
       </div>
-      <div className="h-56 rounded-2xl border border-slate-800 bg-slate-900/90" />
-      <div className="h-32 rounded-2xl border border-slate-800 bg-slate-900/90" />
+      <div className="h-56 rounded-2xl border border-[#6E7B73]/20 bg-[#F2ECE1]" />
+      <div className="h-32 rounded-2xl border border-[#6E7B73]/20 bg-[#F2ECE1]" />
     </div>
   )
 
@@ -144,12 +160,12 @@ export function App() {
       aria-label="Loading village coordinator dashboard"
       className="w-full min-w-0 animate-pulse space-y-4"
     >
-      <div className="h-24 rounded-2xl border border-slate-800 bg-slate-900/90" />
+      <div className="h-24 rounded-2xl border border-[#6E7B73]/20 bg-[#F2ECE1]" />
       <div className="grid grid-cols-12 gap-4">
-        <div className="col-span-7 h-[420px] rounded-2xl border border-slate-800 bg-slate-900/90" />
+        <div className="col-span-7 h-[420px] rounded-2xl border border-[#6E7B73]/20 bg-[#F2ECE1]" />
         <div className="col-span-5 space-y-4">
-          <div className="h-56 rounded-2xl border border-slate-800 bg-slate-900/90" />
-          <div className="h-48 rounded-2xl border border-slate-800 bg-slate-900/90" />
+          <div className="h-56 rounded-2xl border border-[#6E7B73]/20 bg-[#F2ECE1]" />
+          <div className="h-48 rounded-2xl border border-[#6E7B73]/20 bg-[#F2ECE1]" />
         </div>
       </div>
     </div>
@@ -160,7 +176,7 @@ export function App() {
       return loading ? (
         renderFarmerSkeleton()
       ) : (
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 text-center text-sm text-slate-400">
+        <div className="rounded-2xl border border-[#6E7B73]/25 bg-[#F2ECE1] p-6 text-center text-sm text-[#6E7B73]">
           Cluster data unavailable
         </div>
       )
@@ -196,14 +212,14 @@ export function App() {
         />
 
         {mode === 'post_frost' && (
-          <div className="rounded-2xl border border-amber-500/40 bg-amber-950/60 p-3.5 text-amber-100">
+          <div className="rounded-2xl border border-[#E8B931] bg-[#FCF4D9] p-3.5 text-[#242926]">
             <div className="flex items-start gap-2.5">
-              <Sunrise className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
+              <Sunrise className="mt-0.5 h-5 w-5 shrink-0 text-[#C8643B]" />
               <div className="min-w-0">
-                <h2 className="text-sm font-extrabold">
+                <h2 className="text-sm font-extrabold text-[#242926]">
                   {t.banners.postFrostTitle}
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-amber-100/90">
+                <p className="mt-1 text-xs leading-relaxed text-[#242926]/85">
                   {t.banners.postFrostBody}
                 </p>
               </div>
@@ -231,7 +247,7 @@ export function App() {
       return loading ? (
         renderCoordinatorSkeleton()
       ) : (
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-8 text-center text-sm text-slate-400">
+        <div className="rounded-2xl border border-[#6E7B73]/25 bg-[#F2ECE1] p-8 text-center text-sm text-[#6E7B73]">
           Cluster data unavailable
         </div>
       )
@@ -269,6 +285,8 @@ export function App() {
       lang={lang}
       activeTab={activeTab}
       isOffline={isOffline}
+      showIntro={!farmerIntroDone && desktopView === 'farmer'}
+      onIntroComplete={handleIntroComplete}
       onSelectTab={setActiveTab}
       onToggleLanguage={handleToggleLanguage}
     >
@@ -278,7 +296,7 @@ export function App() {
 
   return (
     <>
-      <div className="no-print flex min-h-screen flex-col overflow-x-clip bg-slate-950 text-slate-100">
+      <div className="no-print flex min-h-screen flex-col overflow-x-clip bg-[#FAF7F0] text-[#242926]">
       <TopControlBar
         cluster={villageState?.cluster}
         mode={mode}
@@ -296,51 +314,58 @@ export function App() {
       {(loading || mutating) && (
         <div
           role="status"
-          className="no-print border-b border-cyan-500/20 bg-slate-950/95 px-3 py-1.5 sm:px-5"
+          className="no-print border-b border-[#3B5B78]/25 bg-[#E8EFF5] px-3 py-1.5 sm:px-5"
         >
-          <div className="mx-auto flex max-w-[1520px] items-center justify-between gap-2 text-xs font-bold text-cyan-200">
+          <div className="mx-auto flex max-w-[1520px] items-center justify-between gap-2 text-xs font-bold text-[#3B5B78]">
             <span className="inline-flex items-center gap-2">
-              <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-cyan-400" />
+              <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[#3B5B78]" />
               <span>
                 {IS_LIVE_AWS
-                  ? `${STRINGS.hi.pwa.strandsLoading} / ${STRINGS.en.pwa.strandsLoading}`
+                  ? `${STRINGS.en.pwa.strandsLoading} / ${STRINGS.hi.pwa.strandsLoading}`
                   : t.pwa.strandsLoading}
               </span>
             </span>
           </div>
-          <div className="mt-1 h-0.5 w-full overflow-hidden rounded bg-slate-900">
-            <div className="h-full w-1/3 animate-pulse bg-gradient-to-r from-cyan-400 via-emerald-400 to-cyan-400" />
+          <div className="mt-1 h-0.5 w-full overflow-hidden rounded bg-[#F2ECE1]">
+            <div className="h-full w-1/3 animate-pulse bg-gradient-to-r from-[#3B5B78] via-[#3E8E55] to-[#E8B931]" />
           </div>
         </div>
       )}
 
       <NavigationShell
         activeTab={activeTab}
+        desktopView={desktopView}
         lang={lang}
         onSelectTab={setActiveTab}
       >
-        <div className="mx-auto w-full max-w-[1520px] p-3 sm:p-5 lg:p-5">
+        <div
+          className={`mx-auto w-full max-w-[1520px] ${
+            desktopView === 'farmer'
+              ? 'p-2 sm:p-4 lg:px-5 lg:py-2'
+              : 'p-3 sm:p-5 lg:p-5'
+          }`}
+        >
           {/* Mobile & Tablet (< 1024px): native full-bleed Farmer PWA (never phone-in-phone) */}
-          <div className="lg:hidden">{renderFarmerPhoneBody()}</div>
+          <div className="@container lg:hidden">{renderFarmerPhoneBody()}</div>
 
-          {/* Desktop (>= 1024px): Coordinator | Farmer Phone | Split Demo */}
+          {/* Desktop (>= 1024px): Coordinator | Farmer Phone */}
           <div className="hidden lg:block">
             {desktopView === 'coordinator' && renderCoordinator(false)}
 
             {desktopView === 'farmer' && (
-              <div className="flex items-start justify-center gap-6 py-2">
-                {renderPhoneFrame()}
+              <div className="flex items-center justify-center gap-6">
+                <div className="shrink-0">{renderPhoneFrame()}</div>
 
                 {/* Quick Plot Switcher Strip for Judges */}
                 {villageState && (
                   <aside
                     aria-label={t.desktopShell.judgePlotsTitle}
-                    className="w-72 shrink-0 rounded-2xl border border-slate-800 bg-slate-900/90 p-4 shadow-xl"
+                    className="max-h-[calc(100vh-9.5rem)] w-64 shrink-0 overflow-y-auto rounded-2xl border border-[#6E7B73]/25 bg-[#F2ECE1] p-3.5 shadow-md"
                   >
-                    <h2 className="text-sm font-extrabold text-white">
+                    <h2 className="text-sm font-extrabold text-[#242926]">
                       {t.desktopShell.judgePlotsTitle}
                     </h2>
-                    <p className="mt-1 text-xs text-slate-400">
+                    <p className="mt-1 text-xs text-[#6E7B73]">
                       {t.desktopShell.judgePlotsHint}
                     </p>
 
@@ -349,10 +374,10 @@ export function App() {
                         const isSelected = plot.id === selectedPlotId
                         const riskDot =
                           plot.risk_level === 'RED'
-                            ? 'bg-rose-400'
+                            ? 'bg-[#C8643B]'
                             : plot.risk_level === 'AMBER'
-                              ? 'bg-amber-400'
-                              : 'bg-emerald-400'
+                              ? 'bg-[#E8B931]'
+                              : 'bg-[#3E8E55]'
                         return (
                           <button
                             key={plot.id}
@@ -360,8 +385,8 @@ export function App() {
                             onClick={() => handleSelectPlot(plot.id)}
                             className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition ${
                               isSelected
-                                ? 'border-cyan-400 bg-cyan-500/15 text-white'
-                                : 'border-slate-800 bg-slate-950/70 text-slate-300 hover:border-slate-700 hover:text-white'
+                                ? 'border-[#2A643B] bg-[#E5F2E8] text-[#242926] ring-1 ring-[#3E8E55]'
+                                : 'border-[#6E7B73]/25 bg-[#FAF7F0] text-[#242926] hover:border-[#3E8E55]/60'
                             }`}
                           >
                             <div className="min-w-0">
@@ -375,14 +400,14 @@ export function App() {
                                     : plot.farmer_name_en}
                                 </span>
                               </div>
-                              <div className="mt-0.5 truncate text-[11px] text-slate-400">
+                              <div className="mt-0.5 truncate text-[11px] text-[#6E7B73]">
                                 {lang === 'hi'
                                   ? plot.crop_label_hi
                                   : plot.crop_label_en}{' '}
                                 • TPI {plot.tpi_m > 0 ? `+${plot.tpi_m}` : plot.tpi_m}m
                               </div>
                             </div>
-                            <span className="shrink-0 text-xs font-extrabold tabular-nums text-cyan-300">
+                            <span className="shrink-0 text-xs font-extrabold tabular-nums text-[#3B5B78]">
                               {plot.min_canopy_c.toFixed(1)}°C
                             </span>
                           </button>
@@ -393,39 +418,40 @@ export function App() {
                 )}
               </div>
             )}
-
-            {desktopView === 'split' && (
-              <div className="flex items-start gap-5">
-                {/* Left: Fixed 360px Android Phone Frame */}
-                <div className="shrink-0">{renderPhoneFrame()}</div>
-
-                {/* Right: Live Coordinator Dashboard */}
-                <div className="min-w-0 flex-1">{renderCoordinator(true)}</div>
-              </div>
-            )}
           </div>
         </div>
       </NavigationShell>
 
       {/* Subtle Desktop Footer Status Pill */}
-      <footer className="no-print hidden border-t border-slate-900 bg-slate-950 px-6 py-2 text-[11px] text-slate-400 lg:flex lg:items-center lg:justify-between">
-        <span>PalaGuard — पाला सुरक्षा • {villageState?.cluster.district ?? 'Bharatpur, Rajasthan'}</span>
+      <footer className="no-print hidden border-t border-[#6E7B73]/20 bg-[#F2ECE1] px-6 py-2 text-[11px] text-[#6E7B73] lg:flex lg:items-center lg:justify-between">
+        <span className="font-semibold text-[#242926]">
+          Annapurna — अन्नपूर्णा • {villageState?.cluster.district ?? 'Bharatpur, Rajasthan'}
+        </span>
         <span
           className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-bold ${
             IS_LIVE_AWS
-              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
-              : 'border-slate-700 bg-slate-900 text-slate-300'
+              ? 'border-[#3E8E55]/50 bg-[#E5F2E8] text-[#2A643B]'
+              : 'border-[#6E7B73]/30 bg-[#FAF7F0] text-[#242926]'
           }`}
         >
           {IS_LIVE_AWS ? (
-            <Zap className="h-3 w-3 text-emerald-300" />
+            <Zap className="h-3 w-3 text-[#3E8E55]" />
           ) : (
-            <FlaskConical className="h-3 w-3 text-amber-300" />
+            <FlaskConical className="h-3 w-3 text-[#C8643B]" />
           )}
           <span>{IS_LIVE_AWS ? t.pwa.liveAwsBadge : t.pwa.localMockBadge}</span>
         </span>
       </footer>
       </div>
+
+      {/* Mobile & Tablet (< 1024px) first-load / reload Farmer Intro Splash */}
+      {isMobileViewport && !farmerIntroDone && (
+        <FarmerIntroSplash
+          lang={lang}
+          onComplete={handleIntroComplete}
+          className="no-print fixed inset-0 z-50 lg:hidden"
+        />
+      )}
 
       {/* Print-only 1-page A4 PMFBY Evidence Dossier */}
       <PmfbyPrintPacket

@@ -1,10 +1,8 @@
 import {
-  Columns2,
   FlaskConical,
   Monitor,
   Smartphone,
   Snowflake,
-  Sparkles,
   Sunrise,
   WifiOff,
   Zap,
@@ -47,32 +45,32 @@ export function TopControlBar({
       : (cluster?.name_en ?? t.brand.clusterFallback)
 
   return (
-    <header className="no-print sticky top-0 z-30 border-b border-slate-800 bg-slate-950/95 text-white backdrop-blur-md">
+    <header className="no-print sticky top-0 z-30 border-b border-[#6E7B73]/30 bg-[#242926] text-[#FAF7F0] shadow-sm">
       <div className="mx-auto flex max-w-[1600px] flex-col gap-2 px-3 py-2 sm:px-4 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-3 lg:px-5 lg:py-2.5">
         {/* Left: Brand emblem, active village, and offline badge */}
         <div className="flex items-center justify-between gap-2 lg:justify-start lg:gap-3">
           <div className="flex min-w-0 items-center gap-2.5">
             <img
-              src="/icon-192.svg"
-              alt="PalaGuard"
-              className="h-9 w-9 shrink-0 rounded-lg border border-slate-700/80 shadow-sm lg:h-10 lg:w-10"
+              src="/logo.png"
+              alt="Annapurna"
+              className="h-12 w-auto shrink-0 object-contain drop-shadow-[0_1px_4px_rgba(250,247,240,0.45)] lg:h-14"
             />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="truncate text-sm font-bold tracking-tight text-white sm:text-base">
+                <span className="truncate text-sm font-bold tracking-tight text-[#FAF7F0] sm:text-base">
                   {clusterName}
                 </span>
                 <span
                   className={`hidden items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-extrabold lg:inline-flex ${
                     IS_LIVE_AWS
-                      ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-200'
-                      : 'border-slate-700 bg-slate-900 text-slate-300'
+                      ? 'border-[#3E8E55]/70 bg-[#2A643B]/60 text-[#E5F2E8]'
+                      : 'border-[#6E7B73]/50 bg-[#242926] text-[#F2ECE1]'
                   }`}
                 >
                   {IS_LIVE_AWS ? (
-                    <Zap className="h-3 w-3 text-emerald-300" />
+                    <Zap className="h-3 w-3 text-[#E8B931]" />
                   ) : (
-                    <FlaskConical className="h-3 w-3 text-amber-300" />
+                    <FlaskConical className="h-3 w-3 text-[#E8B931]" />
                   )}
                   <span>
                     {IS_LIVE_AWS ? t.pwa.liveAwsBadge : t.pwa.localMockBadge}
@@ -81,14 +79,14 @@ export function TopControlBar({
                 {isOffline && (
                   <span
                     role="status"
-                    className="inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200"
+                    className="inline-flex items-center gap-1 rounded-full border border-[#E8B931]/60 bg-[#E8B931]/20 px-2.5 py-0.5 text-[11px] font-semibold text-[#FAF7F0]"
                   >
-                    <WifiOff className="h-3.5 w-3.5 shrink-0 text-amber-300" />
+                    <WifiOff className="h-3.5 w-3.5 shrink-0 text-[#E8B931]" />
                     <span>{t.topBar.offlineBadge}</span>
                   </span>
                 )}
               </div>
-              <p className="hidden truncate text-[11px] text-slate-400 sm:block">
+              <p className="hidden truncate text-[11px] text-[#E5F2E8]/80 sm:block">
                 {t.brand.title}
               </p>
             </div>
@@ -100,124 +98,130 @@ export function TopControlBar({
               type="button"
               onClick={onToggleLanguage}
               aria-label="Toggle language Hindi / English"
-              className="inline-flex min-h-[64px] items-center gap-1 rounded-xl border border-slate-700 bg-slate-900 p-1.5 text-xs font-bold transition hover:border-slate-600 active:scale-[0.98]"
+              className="inline-flex min-h-[64px] items-center gap-1 rounded-xl border border-[#6E7B73]/50 bg-[#1B1F1D] p-1.5 text-xs font-bold transition hover:border-[#3E8E55] active:scale-[0.98]"
             >
               <span
                 className={`rounded-lg px-2.5 py-1.5 transition ${
-                  lang === 'hi'
-                    ? 'bg-emerald-400 text-slate-950 shadow-sm'
-                    : 'text-slate-300'
-                }`}
-              >
-                हिंदी
-              </span>
-              <span
-                className={`rounded-lg px-2.5 py-1.5 transition ${
                   lang === 'en'
-                    ? 'bg-emerald-400 text-slate-950 shadow-sm'
-                    : 'text-slate-300'
+                    ? 'bg-[#3E8E55] text-[#FAF7F0] shadow-sm'
+                    : 'text-[#F2ECE1]/80'
                 }`}
               >
                 EN
+              </span>
+              <span
+                className={`rounded-lg px-2.5 py-1.5 transition ${
+                  lang === 'hi'
+                    ? 'bg-[#3E8E55] text-[#FAF7F0] shadow-sm'
+                    : 'text-[#F2ECE1]/80'
+                }`}
+              >
+                हिंदी
               </span>
             </button>
           </div>
         </div>
 
-        {/* Right / Row 2: Mode toggles, desktop language pill, and Split Demo switcher */}
+        {/* Right / Row 2: Mode toggles, desktop language pill, and Coordinator / Farmer Phone switcher */}
         <div className="grid grid-cols-2 gap-2 lg:flex lg:flex-wrap lg:items-center lg:gap-2">
           {/* Desktop language pill switch */}
           <button
             type="button"
             onClick={onToggleLanguage}
             aria-label="Toggle language Hindi / English (Shortcut L)"
-            className="hidden min-h-[48px] items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-1.5 py-1 text-xs font-bold transition hover:border-slate-500 lg:inline-flex"
+            className="hidden min-h-[48px] items-center gap-1.5 rounded-xl border border-[#6E7B73]/50 bg-[#1B1F1D] px-1.5 py-1 text-xs font-bold transition hover:border-[#3E8E55] lg:inline-flex"
           >
             <span
               className={`rounded-lg px-2.5 py-1.5 transition ${
-                lang === 'hi'
-                  ? 'bg-emerald-400 text-slate-950 shadow-sm'
-                  : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              हिंदी
-            </span>
-            <span
-              className={`rounded-lg px-2.5 py-1.5 transition ${
                 lang === 'en'
-                  ? 'bg-emerald-400 text-slate-950 shadow-sm'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-[#3E8E55] text-[#FAF7F0] shadow-sm'
+                  : 'text-[#F2ECE1]/75 hover:text-[#FAF7F0]'
               }`}
             >
               EN
             </span>
-            <kbd className="mr-1 hidden rounded border border-slate-700 bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold text-slate-300 lg:inline-flex">
+            <span
+              className={`rounded-lg px-2.5 py-1.5 transition ${
+                lang === 'hi'
+                  ? 'bg-[#3E8E55] text-[#FAF7F0] shadow-sm'
+                  : 'text-[#F2ECE1]/75 hover:text-[#FAF7F0]'
+              }`}
+            >
+              हिंदी
+            </span>
+            <kbd className="mr-1 hidden rounded border border-[#6E7B73]/50 bg-[#242926] px-1.5 py-0.5 text-[10px] font-semibold text-[#F2ECE1] lg:inline-flex">
               L
             </kbd>
           </button>
 
-          {/* Simulate Frost toggle */}
+          {/* Simulate Frost toggle (Slate Denim cool sky + Terracotta freeze emphasis) */}
           <button
             type="button"
             onClick={onToggleFrost}
             aria-pressed={isFrostActive}
             className={`inline-flex min-h-[64px] items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition active:scale-[0.98] sm:text-sm lg:min-h-[48px] lg:px-3.5 ${
               isFrostActive
-                ? 'border-cyan-400/80 bg-gradient-to-r from-cyan-500/25 via-sky-500/20 to-rose-500/30 text-white shadow-[0_0_24px_rgba(34,211,238,0.28)] ring-1 ring-rose-400/50'
-                : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-cyan-500/50 hover:bg-slate-800/90'
+                ? 'border-[#E8B931] bg-[#3B5B78] text-[#FAF7F0] shadow-md ring-1 ring-[#C8643B]'
+                : 'border-[#6E7B73]/50 bg-[#1B1F1D] text-[#FAF7F0] hover:border-[#3B5B78] hover:bg-[#3B5B78]/40'
             }`}
           >
             <Snowflake
               className={`h-4 w-4 shrink-0 ${
-                isFrostActive ? 'animate-pulse text-cyan-300' : 'text-cyan-400'
+                isFrostActive ? 'animate-pulse text-[#E8B931]' : 'text-[#E5F2E8]'
               }`}
             />
             <span className="text-center leading-tight lg:text-left">
               {t.topBar.simulateFrostBtn}
             </span>
-            <kbd className="hidden rounded border border-slate-600/80 bg-slate-800/90 px-1.5 py-0.5 text-[10px] font-semibold text-slate-200 lg:inline-flex">
+            <kbd className="hidden rounded border border-[#6E7B73]/60 bg-[#242926]/90 px-1.5 py-0.5 text-[10px] font-semibold text-[#F2ECE1] lg:inline-flex">
               F
             </kbd>
           </button>
 
-          {/* Morning After / Post-Frost toggle */}
+          {/* Morning After / Post-Frost toggle (Golden Grain harvest warmth) */}
           <button
             type="button"
             onClick={onTogglePostFrost}
             aria-pressed={isPostFrostActive}
             className={`inline-flex min-h-[64px] items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition active:scale-[0.98] sm:text-sm lg:min-h-[48px] lg:px-3.5 ${
               isPostFrostActive
-                ? 'border-amber-400/80 bg-gradient-to-r from-amber-500/25 to-orange-500/25 text-amber-50 shadow-[0_0_20px_rgba(245,158,11,0.25)] ring-1 ring-amber-400/50'
-                : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-amber-500/50 hover:bg-slate-800/90'
+                ? 'border-[#E8B931] bg-[#E8B931] text-[#242926] shadow-md'
+                : 'border-[#6E7B73]/50 bg-[#1B1F1D] text-[#FAF7F0] hover:border-[#E8B931] hover:bg-[#E8B931]/15'
             }`}
           >
             <Sunrise
               className={`h-4 w-4 shrink-0 ${
-                isPostFrostActive ? 'text-amber-300' : 'text-amber-400'
+                isPostFrostActive ? 'text-[#242926]' : 'text-[#E8B931]'
               }`}
             />
             <span className="text-center leading-tight lg:text-left">
               {t.topBar.morningAfterBtn}
             </span>
-            <kbd className="hidden rounded border border-slate-600/80 bg-slate-800/90 px-1.5 py-0.5 text-[10px] font-semibold text-slate-200 lg:inline-flex">
+            <kbd
+              className={`hidden rounded border px-1.5 py-0.5 text-[10px] font-semibold lg:inline-flex ${
+                isPostFrostActive
+                  ? 'border-[#242926]/30 bg-[#FAF7F0]/40 text-[#242926]'
+                  : 'border-[#6E7B73]/60 bg-[#242926]/90 text-[#F2ECE1]'
+              }`}
+            >
               M
             </kbd>
           </button>
 
-          {/* Desktop-only segmented view switcher (Coordinator | Farmer Phone | Split Demo) */}
+          {/* Desktop-only segmented view switcher (Coordinator | Farmer Phone) */}
           <div
             role="group"
             aria-label="Desktop view switcher"
-            className="hidden min-h-[48px] items-center gap-1 rounded-xl border border-slate-800 bg-slate-900/90 p-1 lg:flex"
+            className="hidden min-h-[48px] items-center gap-1 rounded-xl border border-[#6E7B73]/50 bg-[#1B1F1D] p-1 lg:flex"
           >
             <button
               type="button"
               onClick={() => onSelectDesktopView('coordinator')}
               aria-pressed={desktopView === 'coordinator'}
-              className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
+              className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                 desktopView === 'coordinator'
-                  ? 'bg-slate-700 text-white shadow-sm'
-                  : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                  ? 'bg-[#3E8E55] text-[#FAF7F0] shadow-sm'
+                  : 'text-[#F2ECE1]/80 hover:bg-[#242926] hover:text-[#FAF7F0]'
               }`}
             >
               <Monitor className="h-3.5 w-3.5" />
@@ -228,32 +232,14 @@ export function TopControlBar({
               type="button"
               onClick={() => onSelectDesktopView('farmer')}
               aria-pressed={desktopView === 'farmer'}
-              className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
+              className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                 desktopView === 'farmer'
-                  ? 'bg-slate-700 text-white shadow-sm'
-                  : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                  ? 'bg-[#3E8E55] text-[#FAF7F0] shadow-sm'
+                  : 'text-[#F2ECE1]/80 hover:bg-[#242926] hover:text-[#FAF7F0]'
               }`}
             >
               <Smartphone className="h-3.5 w-3.5" />
               <span>{t.topBar.farmerView}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onSelectDesktopView('split')}
-              aria-pressed={desktopView === 'split'}
-              className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-bold transition ${
-                desktopView === 'split'
-                  ? 'border-cyan-400/70 bg-gradient-to-r from-cyan-500/30 to-emerald-500/30 text-white shadow-[0_0_18px_rgba(34,211,238,0.28)]'
-                  : 'border-cyan-500/40 bg-cyan-500/10 text-cyan-200 hover:border-cyan-400/70 hover:bg-cyan-500/20'
-              }`}
-            >
-              <Columns2 className="h-3.5 w-3.5 text-cyan-300" />
-              <span>{t.topBar.splitView}</span>
-              <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-400/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-200">
-                <Sparkles className="h-2.5 w-2.5" />
-                {t.topBar.splitBadge}
-              </span>
             </button>
           </div>
         </div>
