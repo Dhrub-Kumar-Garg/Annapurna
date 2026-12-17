@@ -1,9 +1,9 @@
 version = 0.1
 
 [default.deploy.parameters]
-stack_name = "palaguard-backend"
+stack_name = "annapurna-backend"
 resolve_s3 = true
-s3_prefix = "palaguard-backend"
+s3_prefix = "annapurna-backend"
 region = "ap-south-1"
 confirm_changeset = false
 capabilities = "CAPABILITY_IAM"

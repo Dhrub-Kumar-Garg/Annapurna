@@ -261,7 +261,7 @@ Resources:
   DailyFrostSchedule:
     Type: AWS::Scheduler::Schedule
     Properties:
-      Name: palaguard-daily-frost-eval-2pm-ist
+      Name: !Sub "${AWS::StackName}-daily-frost-eval-2pm-ist"
       Description: Daily 14:00 IST (08:30 UTC) PalaGuard village frost risk evaluation
       ScheduleExpression: "cron(30 8 * * ? *)"
       ScheduleExpressionTimezone: UTC

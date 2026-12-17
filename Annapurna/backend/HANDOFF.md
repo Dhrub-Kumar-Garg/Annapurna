@@ -1,18 +1,21 @@
-# PalaGuard Backend Deployment & Member 2 Handoff
+# PalaGuard / Annapurna Backend Deployment & Member 2 Handoff
 
 ## 1. Live Deployed AWS Stack (`ap-south-1` / Mumbai)
-- **CloudFormation Stack:** `palaguard-backend`
-- **API Base URL (`ApiBaseUrl`):** `https://74y0j4b8cg.execute-api.ap-south-1.amazonaws.com`
-- **Media S3 Bucket (`MediaBucketName`):** `palaguard-backend-palaguardmediabucket-pqpsx64arknw`
-- **Daily Cron Lambda (`DailyFrostEvalFunctionName`):** `palaguard-backend-DailyFrostEvalFunction-eT8oUslRyP6o`
-- **EventBridge Schedule (`DailyScheduleArn`):** `arn:aws:scheduler:ap-south-1:138067046268:schedule/default/palaguard-daily-frost-eval-2pm-ist` (`cron(30 8 * * ? *)` = 14:00 IST daily)
+- **Live Frontend URL (AWS Amplify):** `https://main.d3gks8gs6tqz2h.amplifyapp.com` (App ID: `d3gks8gs6tqz2h`)
+- **CloudFormation Backend Stack:** `annapurna-backend`
+- **API Base URL (`ApiBaseUrl`):** `https://r1oxz7dl6f.execute-api.ap-south-1.amazonaws.com`
+- **Media S3 Bucket (`MediaBucketName`):** `annapurna-backend-palaguardmediabucket-csfuplmrkmcv`
+- **Daily Cron Lambda (`DailyFrostEvalFunctionName`):** `annapurna-backend-DailyFrostEvalFunction-Lu226nutTyah`
+- **EventBridge Schedule (`DailyScheduleArn`):** `arn:aws:scheduler:ap-south-1:138067046268:schedule/default/annapurna-backend-daily-frost-eval-2pm-ist` (`cron(30 8 * * ? *)` = 14:00 IST daily)
 
 ---
 
 ## 2. Frontend Integration (Member 2)
-Point your Vite frontend environment (`frontend/.env.local` or build env) to:
+Point your Vite frontend environment (`frontend/.env.local` or `.env.production`) to:
 ```env
-VITE_API_BASE_URL=https://74y0j4b8cg.execute-api.ap-south-1.amazonaws.com
+VITE_USE_MOCK=false
+VITE_API_BASE_URL=https://r1oxz7dl6f.execute-api.ap-south-1.amazonaws.com
+VITE_CLUSTER_ID=bharatpur-01
 ```
 - All response schemas are locked in `../shared/api_contract.md`.
 - CORS allows `*` (`GET`, `POST`, `OPTIONS`, headers `Content-Type`, `Authorization`).
@@ -42,7 +45,7 @@ Pop-Location
 
 ### Run End-to-End Smoke Test Against Deployed API
 ```powershell
-.\backend\scripts\smoke_test.ps1 -ApiBaseUrl "https://74y0j4b8cg.execute-api.ap-south-1.amazonaws.com"
+.\backend\scripts\smoke_test.ps1 -ApiBaseUrl "https://r1oxz7dl6f.execute-api.ap-south-1.amazonaws.com"
 ```
 
 ---
