@@ -1,0 +1,4 @@
+strands-agents
+boto3
+httpx
+pydantic>=2.7

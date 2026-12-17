@@ -1,0 +1,288 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: PalaGuard - Sub-canopy radiative frost prediction, borewell slot optimizer, and PMFBY evidence backend
+
+Parameters:
+  LambdaArch:
+    Type: String
+    Default: x86_64
+    AllowedValues:
+      - x86_64
+      - arm64
+  BedrockModelId:
+    Type: String
+    Default: apac.amazon.nova-lite-v1:0
+  EnableBedrock:
+    Type: String
+    Default: "true"
+    AllowedValues:
+      - "true"
+      - "false"
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures:
+      - !Ref LambdaArch
+    Timeout: 30
+    MemorySize: 1024
+    CodeUri: dist/
+    Environment:
+      Variables:
+        CLUSTERS_TABLE: !Ref PalaGuardClustersTable
+        PLOTS_TABLE: !Ref PalaGuardPlotsTable
+        SLOTS_TABLE: !Ref PalaGuardSlotsTable
+        EVIDENCE_TABLE: !Ref PalaGuardEvidenceTable
+        MEDIA_BUCKET: !Ref PalaGuardMediaBucket
+        BEDROCK_MODEL_ID: !Ref BedrockModelId
+        ENABLE_BEDROCK: !Ref EnableBedrock
+        PYTHONUTF8: "1"
+
+Resources:
+  PalaGuardHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - "*"
+        AllowMethods:
+          - GET
+          - POST
+          - OPTIONS
+        AllowHeaders:
+          - Content-Type
+          - Authorization
+
+  PalaGuardClustersTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${AWS::StackName}-clusters"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: cluster_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: cluster_id
+          KeyType: HASH
+
+  PalaGuardPlotsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${AWS::StackName}-plots"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: cluster_id
+          AttributeType: S
+        - AttributeName: plot_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: cluster_id
+          KeyType: HASH
+        - AttributeName: plot_id
+          KeyType: RANGE
+
+  PalaGuardSlotsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${AWS::StackName}-slots"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: cluster_id
+          AttributeType: S
+        - AttributeName: slot_key
+          AttributeType: S
+      KeySchema:
+        - AttributeName: cluster_id
+          KeyType: HASH
+        - AttributeName: slot_key
+          KeyType: RANGE
+
+  PalaGuardEvidenceTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${AWS::StackName}-evidence"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: evidence_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: evidence_id
+          KeyType: HASH
+
+  PalaGuardMediaBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      CorsConfiguration:
+        CorsRules:
+          - AllowedOrigins:
+              - "*"
+            AllowedMethods:
+              - GET
+              - PUT
+              - HEAD
+            AllowedHeaders:
+              - "*"
+            MaxAge: 3600
+
+  VillageStateFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers.village_api.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PalaGuardClustersTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PalaGuardPlotsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PalaGuardSlotsTable
+        - Statement:
+            - Sid: BedrockNovaLiteInvoke
+              Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+                - bedrock:InvokeModelWithResponseStream
+              Resource:
+                - "arn:aws:bedrock:*::foundation-model/amazon.nova-lite-v1:0"
+                - "arn:aws:bedrock:*:*:inference-profile/apac.amazon.nova-lite-v1:0"
+      Events:
+        GetVillageState:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref PalaGuardHttpApi
+            Path: /api/village/{clusterId}/state
+            Method: GET
+        RequestSlot:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref PalaGuardHttpApi
+            Path: /api/village/{clusterId}/slots/request
+            Method: POST
+        SeedVillage:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref PalaGuardHttpApi
+            Path: /api/village/{clusterId}/seed
+            Method: POST
+
+  DailyFrostEvalFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers.daily_cron.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PalaGuardClustersTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PalaGuardPlotsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PalaGuardSlotsTable
+        - Statement:
+            - Sid: BedrockNovaLiteInvoke
+              Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+                - bedrock:InvokeModelWithResponseStream
+              Resource:
+                - "arn:aws:bedrock:*::foundation-model/amazon.nova-lite-v1:0"
+                - "arn:aws:bedrock:*:*:inference-profile/apac.amazon.nova-lite-v1:0"
+
+  TtsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers.tts_api.lambda_handler
+      Policies:
+        - S3CrudPolicy:
+            BucketName: !Ref PalaGuardMediaBucket
+        - Statement:
+            - Sid: PollySynthesizeKajal
+              Effect: Allow
+              Action:
+                - polly:SynthesizeSpeech
+              Resource: "*"
+      Events:
+        SynthesizeTts:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref PalaGuardHttpApi
+            Path: /api/tts
+            Method: POST
+
+  EvidenceFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers.evidence_api.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref PalaGuardClustersTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref PalaGuardPlotsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PalaGuardEvidenceTable
+        - S3CrudPolicy:
+            BucketName: !Ref PalaGuardMediaBucket
+      Events:
+        PostEvidence:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref PalaGuardHttpApi
+            Path: /api/damage/evidence
+            Method: POST
+        GetEvidence:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref PalaGuardHttpApi
+            Path: /api/damage/evidence/{clusterId}
+            Method: GET
+
+  SchedulerExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: scheduler.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: InvokeDailyFrostEvalFunction
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - lambda:InvokeFunction
+                Resource: !GetAtt DailyFrostEvalFunction.Arn
+
+  DailyFrostSchedule:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      Name: palaguard-daily-frost-eval-2pm-ist
+      Description: Daily 14:00 IST (08:30 UTC) PalaGuard village frost risk evaluation
+      ScheduleExpression: "cron(30 8 * * ? *)"
+      ScheduleExpressionTimezone: UTC
+      FlexibleTimeWindow:
+        Mode: "OFF"
+      State: ENABLED
+      Target:
+        Arn: !GetAtt DailyFrostEvalFunction.Arn
+        RoleArn: !GetAtt SchedulerExecutionRole.Arn
+        Input: '{"cluster_id":"bharatpur-01","mode":"live"}'
+
+Outputs:
+  ApiBaseUrl:
+    Description: HTTP API Gateway v2 base URL
+    Value: !Sub "https://${PalaGuardHttpApi}.execute-api.${AWS::Region}.amazonaws.com"
+  MediaBucketName:
+    Description: S3 bucket for Polly MP3 cache and PMFBY evidence photos
+    Value: !Ref PalaGuardMediaBucket
+  DailyFrostEvalFunctionName:
+    Description: Daily 14:00 IST evaluation Lambda function name
+    Value: !Ref DailyFrostEvalFunction
+  DailyScheduleArn:
+    Description: EventBridge Scheduler ARN for daily frost evaluation
+    Value: !GetAtt DailyFrostSchedule.Arn

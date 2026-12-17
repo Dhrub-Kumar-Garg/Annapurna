@@ -1,0 +1,13 @@
+.venv/
+**/.venv/
+backend/.venv/
+**/backend/.venv/
+backend/dist/
+**/backend/dist/
+backend/.aws-sam/
+**/backend/.aws-sam/
+__pycache__/
+.pytest_cache/
+.env
+*.pyc
+.coverage
