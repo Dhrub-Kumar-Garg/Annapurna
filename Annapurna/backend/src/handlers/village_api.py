@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import os
 import re
@@ -12,7 +13,6 @@ from pydantic import ValidationError
 from agent.palaguard_agent import run_palaguard_orchestration
 from common.db import PalaGuardRepository
 from common.http_utils import (
-    CORS_HEADERS,
     extract_method,
     extract_path,
     json_response,
@@ -111,7 +111,7 @@ def lambda_handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]
                 except ValidationError as exc:
                     return json_response(
                         400,
-                        {"error": "validation_error", "detail": exc.errors()},
+                        {"error": "validation_error", "detail": json.loads(exc.json(include_url=False))},
                     )
                 except ValueError as exc:
                     msg = str(exc)

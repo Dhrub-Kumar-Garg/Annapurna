@@ -19,6 +19,10 @@ import type {
 } from '../types/api'
 
 export const TIMELINE_HOURS: string[] = [
+  '14:00',
+  '15:00',
+  '16:00',
+  '17:00',
   '18:00',
   '19:00',
   '20:00',
@@ -33,10 +37,6 @@ export const TIMELINE_HOURS: string[] = [
   '05:00',
   '06:00',
   '07:00',
-  '08:00',
-  '09:00',
-  '10:00',
-  '11:00',
 ]
 
 const FEEDER_SLOTS: Array<{ start: string; end: string }> = [
@@ -71,14 +71,14 @@ interface PlotSeed {
 const BHARATPUR_PLOT_SEEDS: PlotSeed[] = [
   {
     id: 'plot-1',
-    farmer_name_en: 'Ramesh Kumar',
-    farmer_name_hi: 'रमेश कुमार',
+    farmer_name_en: 'Ramesh Chaudhary',
+    farmer_name_hi: 'रमेश चौधरी',
     crop: 'mustard',
     crop_label_en: 'Mustard (Pusa Bold)',
     crop_label_hi: 'सरसों (पूसा बोल्ड)',
     sensitivity_weight: 1.35,
-    lat: 27.2172,
-    lon: 77.4901,
+    lat: 27.2144,
+    lon: 77.5028,
     elevation_m: 175.6,
     tpi_m: -2.4,
     soil_moisture: 0.21,
@@ -86,12 +86,12 @@ const BHARATPUR_PLOT_SEEDS: PlotSeed[] = [
     svg_polygon: '172,146 294,138 298,224 182,230',
     svg_centroid: [236, 184],
     frost_hourly_c: [
-      11.2, 8.8, 6.6, 4.9, 3.5, 2.2, 1.1, 0.3, -0.2, -0.5, -0.7, -0.5, 0.4,
-      2.5, 5.8, 9.1, 12.0, 14.3,
+      16.5, 15.0, 13.6, 12.3, 11.2, 8.8, 6.6, 4.9, 3.5, 2.2, 1.1, 0.3, -0.2,
+      -0.5, -0.7, -0.5, 0.4, 2.5,
     ],
     live_hourly_c: [
-      14.4, 12.6, 10.9, 9.4, 8.1, 7.0, 6.1, 5.3, 4.7, 4.3, 4.1, 4.3, 5.2, 7.1,
-      10.0, 13.0, 15.6, 17.6,
+      18.4, 17.3, 16.3, 15.3, 14.4, 12.6, 10.9, 9.4, 8.1, 7.0, 6.1, 5.3, 4.7,
+      4.3, 4.1, 4.3, 5.2, 7.1,
     ],
     frost_priority: 98,
     live_priority: 34,
@@ -104,8 +104,8 @@ const BHARATPUR_PLOT_SEEDS: PlotSeed[] = [
     crop_label_en: 'Potato (Kufri Jyoti)',
     crop_label_hi: 'आलू (कुफरी ज्योति)',
     sensitivity_weight: 1.45,
-    lat: 27.2175,
-    lon: 77.4916,
+    lat: 27.2142,
+    lon: 77.5014,
     elevation_m: 175.9,
     tpi_m: -2.1,
     soil_moisture: 0.24,
@@ -113,12 +113,12 @@ const BHARATPUR_PLOT_SEEDS: PlotSeed[] = [
     svg_polygon: '308,138 420,148 408,236 312,226',
     svg_centroid: [362, 186],
     frost_hourly_c: [
-      11.5, 9.1, 6.9, 5.2, 3.8, 2.5, 1.4, 0.6, 0.1, -0.2, -0.4, -0.2, 0.7, 2.8,
-      6.1, 9.4, 12.3, 14.6,
+      16.5, 15.1, 13.8, 12.6, 11.5, 9.1, 6.9, 5.2, 3.8, 2.5, 1.4, 0.6, 0.1,
+      -0.2, -0.4, -0.2, 0.7, 2.8,
     ],
     live_hourly_c: [
-      14.7, 12.9, 11.2, 9.7, 8.4, 7.3, 6.4, 5.6, 5.0, 4.6, 4.4, 4.6, 5.5, 7.4,
-      10.3, 13.3, 15.9, 17.9,
+      18.5, 17.5, 16.5, 15.6, 14.7, 12.9, 11.2, 9.7, 8.4, 7.3, 6.4, 5.6, 5.0,
+      4.6, 4.4, 4.6, 5.5, 7.4,
     ],
     frost_priority: 96,
     live_priority: 32,
@@ -131,8 +131,8 @@ const BHARATPUR_PLOT_SEEDS: PlotSeed[] = [
     crop_label_en: 'Potato (Kufri Bahar)',
     crop_label_hi: 'आलू (कुफरी बहार)',
     sensitivity_weight: 1.45,
-    lat: 27.2162,
-    lon: 77.4909,
+    lat: 27.2143,
+    lon: 77.5043,
     elevation_m: 176.2,
     tpi_m: -1.8,
     soil_moisture: 0.23,
@@ -140,12 +140,12 @@ const BHARATPUR_PLOT_SEEDS: PlotSeed[] = [
     svg_polygon: '180,244 298,238 406,248 418,296 296,302 164,294',
     svg_centroid: [292, 272],
     frost_hourly_c: [
-      11.8, 9.4, 7.2, 5.5, 4.1, 2.8, 1.7, 0.9, 0.4, 0.1, -0.1, 0.1, 1.0, 3.1,
-      6.4, 9.7, 12.6, 14.9,
+      16.5, 15.2, 14.0, 12.8, 11.8, 9.4, 7.2, 5.5, 4.1, 2.8, 1.7, 0.9, 0.4,
+      0.1, -0.1, 0.1, 1.0, 3.1,
     ],
     live_hourly_c: [
-      15.0, 13.2, 11.5, 10.0, 8.7, 7.6, 6.7, 5.9, 5.3, 4.9, 4.7, 4.9, 5.8, 7.7,
-      10.6, 13.6, 16.2, 18.2,
+      18.6, 17.6, 16.7, 15.8, 15.0, 13.2, 11.5, 10.0, 8.7, 7.6, 6.7, 5.9, 5.3,
+      4.9, 4.7, 4.9, 5.8, 7.7,
     ],
     frost_priority: 93,
     live_priority: 30,
@@ -158,8 +158,8 @@ const BHARATPUR_PLOT_SEEDS: PlotSeed[] = [
     crop_label_en: 'Mustard (RH-749)',
     crop_label_hi: 'सरसों (RH-749)',
     sensitivity_weight: 1.35,
-    lat: 27.2169,
-    lon: 77.4886,
+    lat: 27.2153,
+    lon: 77.5012,
     elevation_m: 176.9,
     tpi_m: -1.1,
     soil_moisture: 0.26,
@@ -167,26 +167,26 @@ const BHARATPUR_PLOT_SEEDS: PlotSeed[] = [
     svg_polygon: '32,134 156,144 168,262 146,296 30,278',
     svg_centroid: [104, 214],
     frost_hourly_c: [
-      12.3, 10.0, 7.9, 6.2, 4.8, 3.5, 2.4, 1.6, 1.1, 0.8, 0.7, 0.9, 1.8, 3.8,
-      7.0, 10.2, 13.0, 15.2,
+      16.6, 15.4, 14.3, 13.2, 12.3, 10.0, 7.9, 6.2, 4.8, 3.5, 2.4, 1.6, 1.1,
+      0.8, 0.7, 0.9, 1.8, 3.8,
     ],
     live_hourly_c: [
-      15.5, 13.7, 12.0, 10.5, 9.2, 8.1, 7.2, 6.4, 5.8, 5.4, 5.2, 5.4, 6.3, 8.2,
-      11.1, 14.0, 16.6, 18.6,
+      18.8, 17.9, 17.1, 16.3, 15.5, 13.7, 12.0, 10.5, 9.2, 8.1, 7.2, 6.4, 5.8,
+      5.4, 5.2, 5.4, 6.3, 8.2,
     ],
     frost_priority: 79,
     live_priority: 26,
   },
   {
     id: 'plot-5',
-    farmer_name_en: 'Sunita Meena',
-    farmer_name_hi: 'सुनीता मीणा',
+    farmer_name_en: 'Sunita Verma',
+    farmer_name_hi: 'सुनीता वर्मा',
     crop: 'tomato',
     crop_label_en: 'Tomato (Pusa Ruby)',
     crop_label_hi: 'टमाटर (पूसा रूबी)',
     sensitivity_weight: 1.5,
-    lat: 27.2168,
-    lon: 77.4931,
+    lat: 27.2155,
+    lon: 77.5029,
     elevation_m: 177.2,
     tpi_m: -0.8,
     soil_moisture: 0.27,
@@ -194,26 +194,26 @@ const BHARATPUR_PLOT_SEEDS: PlotSeed[] = [
     svg_polygon: '434,148 568,142 570,274 446,290 420,256',
     svg_centroid: [496, 216],
     frost_hourly_c: [
-      12.6, 10.3, 8.2, 6.6, 5.2, 3.9, 2.8, 2.0, 1.5, 1.2, 1.1, 1.3, 2.2, 4.2,
-      7.3, 10.5, 13.3, 15.5,
+      16.7, 15.6, 14.5, 13.5, 12.6, 10.3, 8.2, 6.6, 5.2, 3.9, 2.8, 2.0, 1.5,
+      1.2, 1.1, 1.3, 2.2, 4.2,
     ],
     live_hourly_c: [
-      15.8, 14.0, 12.3, 10.8, 9.5, 8.4, 7.5, 6.7, 6.1, 5.7, 5.5, 5.7, 6.6, 8.5,
-      11.4, 14.3, 16.9, 18.9,
+      18.9, 18.1, 17.3, 16.5, 15.8, 14.0, 12.3, 10.8, 9.5, 8.4, 7.5, 6.7, 6.1,
+      5.7, 5.5, 5.7, 6.6, 8.5,
     ],
     frost_priority: 76,
     live_priority: 25,
   },
   {
     id: 'plot-6',
-    farmer_name_en: 'Brijesh Gurjar',
-    farmer_name_hi: 'बृजेश गुर्जर',
+    farmer_name_en: 'Brijesh Meena',
+    farmer_name_hi: 'बृजेश मीणा',
     crop: 'gram',
     crop_label_en: 'Gram (Chana)',
     crop_label_hi: 'चना (देसी)',
     sensitivity_weight: 1.2,
-    lat: 27.2151,
-    lon: 77.4908,
+    lat: 27.2154,
+    lon: 77.5045,
     elevation_m: 178.3,
     tpi_m: 0.3,
     soil_moisture: 0.28,
@@ -221,12 +221,12 @@ const BHARATPUR_PLOT_SEEDS: PlotSeed[] = [
     svg_polygon: '42,294 148,312 296,318 436,312 564,292 556,390 44,390',
     svg_centroid: [298, 352],
     frost_hourly_c: [
-      13.1, 10.9, 8.9, 7.3, 5.9, 4.6, 3.5, 2.7, 2.2, 1.9, 1.8, 2.0, 2.9, 4.9,
-      8.0, 11.1, 13.8, 16.0,
+      16.8, 15.8, 14.8, 13.9, 13.1, 10.9, 8.9, 7.3, 5.9, 4.6, 3.5, 2.7, 2.2,
+      1.9, 1.8, 2.0, 2.9, 4.9,
     ],
     live_hourly_c: [
-      16.3, 14.5, 12.8, 11.3, 10.0, 8.9, 8.0, 7.2, 6.6, 6.2, 6.0, 6.2, 7.1, 9.0,
-      11.9, 14.8, 17.3, 19.3,
+      19.1, 18.4, 17.7, 17.0, 16.3, 14.5, 12.8, 11.3, 10.0, 8.9, 8.0, 7.2, 6.6,
+      6.2, 6.0, 6.2, 7.1, 9.0,
     ],
     frost_priority: 61,
     live_priority: 21,
@@ -237,10 +237,10 @@ const BHARATPUR_PLOT_SEEDS: PlotSeed[] = [
     farmer_name_hi: 'देवेंद्र सिंह',
     crop: 'wheat',
     crop_label_en: 'Wheat (HD-2967)',
-    crop_label_hi: 'गेहूँ (HD-2967)',
+    crop_label_hi: 'गेहूं (HD-2967)',
     sensitivity_weight: 0.85,
-    lat: 27.2188,
-    lon: 77.4894,
+    lat: 27.2165,
+    lon: 77.5018,
     elevation_m: 179.4,
     tpi_m: 1.4,
     soil_moisture: 0.31,
@@ -248,12 +248,12 @@ const BHARATPUR_PLOT_SEEDS: PlotSeed[] = [
     svg_polygon: '32,34 274,28 292,118 148,132 36,120',
     svg_centroid: [158, 84],
     frost_hourly_c: [
-      13.7, 11.6, 9.6, 8.0, 6.6, 5.3, 4.2, 3.4, 2.9, 2.6, 2.5, 2.7, 3.6, 5.6,
-      8.6, 11.6, 14.3, 16.4,
+      16.9, 16.0, 15.2, 14.4, 13.7, 11.6, 9.6, 8.0, 6.6, 5.3, 4.2, 3.4, 2.9,
+      2.6, 2.5, 2.7, 3.6, 5.6,
     ],
     live_hourly_c: [
-      16.8, 15.0, 13.3, 11.8, 10.5, 9.4, 8.5, 7.7, 7.1, 6.7, 6.5, 6.7, 7.6, 9.5,
-      12.4, 15.3, 17.8, 19.8,
+      19.3, 18.6, 18.0, 17.4, 16.8, 15.0, 13.3, 11.8, 10.5, 9.4, 8.5, 7.7, 7.1,
+      6.7, 6.5, 6.7, 7.6, 9.5,
     ],
     frost_priority: 32,
     live_priority: 18,
@@ -264,10 +264,10 @@ const BHARATPUR_PLOT_SEEDS: PlotSeed[] = [
     farmer_name_hi: 'कमला देवी',
     crop: 'wheat',
     crop_label_en: 'Wheat (PBW-550)',
-    crop_label_hi: 'गेहूँ (PBW-550)',
+    crop_label_hi: 'गेहूं (PBW-550)',
     sensitivity_weight: 0.85,
-    lat: 27.2189,
-    lon: 77.4925,
+    lat: 27.2166,
+    lon: 77.504,
     elevation_m: 179.9,
     tpi_m: 1.9,
     soil_moisture: 0.32,
@@ -275,12 +275,12 @@ const BHARATPUR_PLOT_SEEDS: PlotSeed[] = [
     svg_polygon: '290,28 564,34 568,128 430,136 308,118',
     svg_centroid: [430, 84],
     frost_hourly_c: [
-      14.0, 11.9, 10.0, 8.4, 7.0, 5.7, 4.6, 3.8, 3.3, 3.0, 2.9, 3.1, 4.0, 6.0,
-      9.0, 12.0, 14.6, 16.7,
+      17.0, 16.2, 15.4, 14.6, 14.0, 11.9, 10.0, 8.4, 7.0, 5.7, 4.6, 3.8, 3.3,
+      3.0, 2.9, 3.1, 4.0, 6.0,
     ],
     live_hourly_c: [
-      17.2, 15.4, 13.7, 12.2, 10.9, 9.8, 8.9, 8.1, 7.5, 7.1, 6.9, 7.1, 8.0, 9.9,
-      12.8, 15.7, 18.2, 20.2,
+      19.5, 18.9, 18.3, 17.7, 17.2, 15.4, 13.7, 12.2, 10.9, 9.8, 8.9, 8.1, 7.5,
+      7.1, 6.9, 7.1, 8.0, 9.9,
     ],
     frost_priority: 26,
     live_priority: 16,
@@ -442,8 +442,8 @@ const POST_FROST_TRACE: AgentTraceStep[] = [
   {
     step: 2,
     tool: 'trigger_post_frost_protocol',
-    summary_en: 'Enabled 14-day no-prune recovery lock, PMFBY 14447 checklist, and fungal blight scouting alerts.',
-    summary_hi: '14-दिन फसल न काटने की सुरक्षा चेतावनी, PMFBY 14447 निर्देश और झुलसा रोग निगरानी सक्रिय की।',
+    summary_en: 'Enabled 7-day no-prune recovery lock, PMFBY 14447 checklist, and fungal blight scouting alerts.',
+    summary_hi: '7-दिन फसल न काटने की सुरक्षा चेतावनी, PMFBY 14447 निर्देश और झुलसा रोग निगरानी सक्रिय की।',
     duration_ms: 118,
   },
 ]
@@ -488,8 +488,8 @@ function buildAgrometAdvisory(
   if (mode === 'post_frost') {
     return {
       plot_id: plot.id,
-      headline_hi: `${plot.farmer_name_hi} (${plot.crop_label_hi}): पाला के बाद 14 दिन कटाई रोकें और बीमा फोटो दर्ज करें`,
-      headline_en: `${plot.farmer_name_en} (${plot.crop_label_en}): Hold pruning for 14 days & log PMFBY evidence`,
+      headline_hi: `${plot.farmer_name_hi} (${plot.crop_label_hi}): पाला के बाद 7 दिन कटाई रोकें और बीमा फोटो दर्ज करें`,
+      headline_en: `${plot.farmer_name_en} (${plot.crop_label_en}): Hold pruning for 7 days & log PMFBY evidence`,
       do_list: [
         {
           hi: 'क्षतिग्रस्त खेत की अलग-अलग कोण से 3–4 जियो-टैग फोटो 72 घंटे के भीतर सेव करें।',
@@ -506,8 +506,8 @@ function buildAgrometAdvisory(
       ],
       dont_list: [
         {
-          hi: '14 दिन तक जली हुई पत्तियां या टहनियां न काटें और न ही खेत की जुताई करें।',
-          en: 'Do NOT prune, uproot, or plough frost-damaged plants for at least 14 days.',
+          hi: '7 दिन तक जली हुई पत्तियां या टहनियां न काटें और न ही खेत की जुताई करें।',
+          en: 'Do NOT prune, uproot, or plough frost-damaged plants for at least 7 days.',
         },
         {
           hi: 'बीमा सर्वे पूरा होने से पहले फसल अवशेष को जलाएं या मवेशियों को न चराएं।',
@@ -1122,6 +1122,18 @@ export function resolveMockSlotConflict(
       requesterSlot.status = 'CONFIRMED'
       requesterSlot.note_en = `Promoted to ${targetWindow.start}–${targetWindow.end} on ${takenPump} (priority ${requester.priority_score} > ${lowestHolderPlot.priority_score}).`
       requesterSlot.note_hi = `पाला जोखिम (अंक ${requester.priority_score} > ${lowestHolderPlot.priority_score}) के आधार पर ${targetWindow.start}–${targetWindow.end} की बारी पक्की।`
+    } else {
+      runtime.slots.push({
+        slot_id: `slot-${requester.id}`,
+        plot_id: requester.id,
+        pump_id: takenPump,
+        start: targetWindow.start,
+        end: targetWindow.end,
+        duration_min: 45,
+        status: 'CONFIRMED',
+        note_en: `Promoted to ${targetWindow.start}–${targetWindow.end} on ${takenPump} (priority ${requester.priority_score} > ${lowestHolderPlot.priority_score}).`,
+        note_hi: `पाला जोखिम (अंक ${requester.priority_score} > ${lowestHolderPlot.priority_score}) के आधार पर ${targetWindow.start}–${targetWindow.end} की बारी पक्की।`,
+      })
     }
 
     runtime.traceByMode[mode] = [
@@ -1224,8 +1236,9 @@ export function saveMockDamageEvidence(
 ): EvidenceResponse {
   const seed = BHARATPUR_PLOT_SEEDS.find((p) => p.id === body.plot_id)
   const capturedAt = body.captured_at || new Date().toISOString()
-  const frostIso = '2026-12-16T04:00:00+05:30'
-  const deadlineMs = new Date(frostIso).getTime() + 72 * 60 * 60 * 1000
+  const parsedCapturedMs = new Date(capturedAt).getTime()
+  const baseTimeMs = Number.isNaN(parsedCapturedMs) ? Date.now() : parsedCapturedMs
+  const deadlineMs = baseTimeMs + 72 * 60 * 60 * 1000
   const recordedCanopy = seed ? Math.min(...seed.frost_hourly_c) : -0.7
   const recordedStation = 4.0
 
@@ -1233,8 +1246,8 @@ export function saveMockDamageEvidence(
     evidence_id: `ev-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     cluster_id: body.cluster_id,
     plot_id: body.plot_id,
-    lat: body.lat ?? seed?.lat ?? 27.2172,
-    lon: body.lon ?? seed?.lon ?? 77.4901,
+    lat: body.lat ?? seed?.lat ?? 27.2144,
+    lon: body.lon ?? seed?.lon ?? 77.5028,
     captured_at: capturedAt,
     notes: body.notes.trim() || 'पाले से पत्ती व फली झुलसने का प्रमाण',
     photo_url: body.image_base64,

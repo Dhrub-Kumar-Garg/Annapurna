@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import re
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+_SAFE_ID_RE = re.compile(r"^[A-Za-z0-9_-]+$")
 
 ModeLiteral = Literal["live", "simulate_frost", "post_frost"]
 LangLiteral = Literal["hi", "en"]
@@ -137,7 +140,7 @@ class PostFrostState(BaseModel):
 class VillageState(BaseModel):
     cluster: ClusterInfo
     weather_summary: WeatherSummary
-    timeline_hours: list[str]
+    timeline_hours: list[str] = Field(..., min_length=18, max_length=18)
     plots: list[PlotState]
     pump_slots: list[PumpSlot]
     agromet_advisory: AgrometAdvisory
@@ -152,10 +155,28 @@ class SlotRequestBody(BaseModel):
     mode: ModeLiteral = "live"
     lang: LangLiteral = "hi"
 
+    @field_validator("plot_id")
+    @classmethod
+    def _validate_plot_id(cls, value: str) -> str:
+        stripped = value.strip()
+        if not stripped:
+            raise ValueError("plot_id must not be empty")
+        return stripped
+
 
 class TtsRequestBody(BaseModel):
     text: str = Field(..., min_length=1)
     lang: LangLiteral = "hi"
+
+    @field_validator("text")
+    @classmethod
+    def _validate_text(cls, value: str) -> str:
+        stripped = value.strip()
+        if not stripped:
+            raise ValueError("text must not be empty")
+        if len(stripped) > 600:
+            raise ValueError("text exceeds maximum length of 600 characters")
+        return stripped
 
 
 class TtsResponse(BaseModel):
@@ -173,6 +194,22 @@ class EvidenceRequestBody(BaseModel):
     captured_at: str = Field(..., min_length=1)
     notes: str = ""
     image_base64: str = Field(..., min_length=1)
+
+    @field_validator("cluster_id", "plot_id")
+    @classmethod
+    def _validate_safe_id(cls, value: str) -> str:
+        stripped = value.strip()
+        if not stripped or not _SAFE_ID_RE.match(stripped):
+            raise ValueError("identifier must match ^[A-Za-z0-9_-]+$")
+        return stripped
+
+    @field_validator("captured_at", "image_base64")
+    @classmethod
+    def _validate_non_blank(cls, value: str) -> str:
+        stripped = value.strip()
+        if not stripped:
+            raise ValueError("field must not be empty")
+        return stripped
 
 
 class EvidenceRecord(BaseModel):

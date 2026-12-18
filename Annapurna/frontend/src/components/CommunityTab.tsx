@@ -34,8 +34,8 @@ const SEED_POSTS: CommunityPost[] = [
   },
   {
     id: 'seed-2',
-    authorNameEn: 'Ramesh Kumar',
-    authorNameHi: 'रमेश कुमार',
+    authorNameEn: 'Ramesh Chaudhary',
+    authorNameHi: 'रमेश चौधरी',
     role: 'farmer',
     mobile: '9414277812',
     message:

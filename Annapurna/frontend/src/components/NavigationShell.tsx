@@ -25,6 +25,15 @@ export interface NavigationShellProps {
   children: ReactNode
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;')
+}
+
 function downloadOfflineSummaryFile(lang: Lang) {
   let clusterTitle = 'Kumher Cluster, Bharatpur'
   let appTemp = '—'
@@ -35,17 +44,22 @@ function downloadOfflineSummaryFile(lang: Lang) {
     const raw = localStorage.getItem(LAST_STATE_CACHE_KEY)
     if (raw) {
       const state = JSON.parse(raw) as VillageState
-      clusterTitle = lang === 'hi' ? state.cluster.name_hi : state.cluster.name_en
+      clusterTitle = escapeHtml(
+        lang === 'hi' ? state.cluster.name_hi : state.cluster.name_en,
+      )
       appTemp = `${state.weather_summary.standard_app_temp_c.toFixed(1)}°C`
       canopyTemp = `${state.weather_summary.lowest_canopy_c.toFixed(1)}°C`
       rowsHtml = state.plots
         .map((p) => {
-          const name = lang === 'hi' ? p.farmer_name_hi : p.farmer_name_en
-          const crop = lang === 'hi' ? p.crop_label_hi : p.crop_label_en
-          const slot = p.assigned_slot
-            ? `${p.assigned_slot.start}-${p.assigned_slot.end} (${p.assigned_slot.pump_id})`
-            : '—'
-          return `<tr><td>${name}</td><td>${crop}</td><td>${p.min_canopy_c.toFixed(1)}°C</td><td>${p.risk_level}</td><td>${slot}</td></tr>`
+          const name = escapeHtml(lang === 'hi' ? p.farmer_name_hi : p.farmer_name_en)
+          const crop = escapeHtml(lang === 'hi' ? p.crop_label_hi : p.crop_label_en)
+          const risk = escapeHtml(p.risk_level)
+          const slot = escapeHtml(
+            p.assigned_slot
+              ? `${p.assigned_slot.start}-${p.assigned_slot.end} (${p.assigned_slot.pump_id})`
+              : '—',
+          )
+          return `<tr><td>${name}</td><td>${crop}</td><td>${p.min_canopy_c.toFixed(1)}°C</td><td>${risk}</td><td>${slot}</td></tr>`
         })
         .join('')
     }
@@ -324,37 +338,70 @@ export function NavigationShell({
         aria-label="Mobile navigation"
         className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-[#6E7B73]/30 bg-[#FAF7F0]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
       >
-        <div className="mx-auto grid max-w-2xl grid-cols-4 gap-1 px-2 py-1.5">
-          {phoneTabs.map((tab) => {
-            const Icon = tab.icon
-            const isActive = activeTab === tab.id
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => onSelectTab(tab.id)}
-                aria-current={isActive ? 'page' : undefined}
-                className={`flex h-16 min-h-[64px] flex-col items-center justify-center gap-1 rounded-xl px-2 transition active:scale-[0.97] ${
-                  isActive
-                    ? tab.activeTone
-                    : 'text-[#6E7B73] hover:bg-[#F2ECE1] hover:text-[#242926]'
-                }`}
-              >
-                <Icon className="h-5 w-5 shrink-0" />
-                <span className="max-w-full truncate text-xs font-bold leading-tight">
-                  {tab.label}
-                </span>
-                <span
-                  className={`max-w-full truncate text-[10px] font-medium leading-none ${
-                    isActive ? 'text-[#FAF7F0]/85' : 'text-[#6E7B73]'
+        {isCoordinatorDesktop ? (
+          <div className="mx-auto grid max-w-2xl grid-cols-3 gap-1 px-2 py-1.5">
+            {coordinatorTabs.map((tab) => {
+              const Icon = tab.icon
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => onSelectTab(tab.targetTab)}
+                  aria-current={tab.isActive ? 'page' : undefined}
+                  className={`flex h-16 min-h-[64px] flex-col items-center justify-center gap-1 rounded-xl border px-2 transition active:scale-[0.97] ${
+                    tab.isActive
+                      ? tab.railTone
+                      : 'border-transparent text-[#6E7B73] hover:bg-[#F2ECE1] hover:text-[#242926]'
                   }`}
                 >
-                  {tab.subLabel}
-                </span>
-              </button>
-            )
-          })}
-        </div>
+                  <Icon className="h-5 w-5 shrink-0" />
+                  <span className="max-w-full truncate text-xs font-bold leading-tight">
+                    {tab.label}
+                  </span>
+                  <span
+                    className={`max-w-full truncate text-[10px] font-medium leading-none ${
+                      tab.isActive ? 'text-[#FAF7F0]/85' : 'text-[#6E7B73]'
+                    }`}
+                  >
+                    {tab.subLabel}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        ) : (
+          <div className="mx-auto grid max-w-2xl grid-cols-4 gap-1 px-2 py-1.5">
+            {phoneTabs.map((tab) => {
+              const Icon = tab.icon
+              const isActive = activeTab === tab.id
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => onSelectTab(tab.id)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`flex h-16 min-h-[64px] flex-col items-center justify-center gap-1 rounded-xl px-2 transition active:scale-[0.97] ${
+                    isActive
+                      ? tab.activeTone
+                      : 'text-[#6E7B73] hover:bg-[#F2ECE1] hover:text-[#242926]'
+                  }`}
+                >
+                  <Icon className="h-5 w-5 shrink-0" />
+                  <span className="max-w-full truncate text-xs font-bold leading-tight">
+                    {tab.label}
+                  </span>
+                  <span
+                    className={`max-w-full truncate text-[10px] font-medium leading-none ${
+                      isActive ? 'text-[#FAF7F0]/85' : 'text-[#6E7B73]'
+                    }`}
+                  >
+                    {tab.subLabel}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        )}
       </nav>
     </div>
   )

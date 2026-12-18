@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from collections.abc import Mapping, Sequence
 from typing import Any
 
@@ -158,7 +159,6 @@ def _request_json_with_retry(
     client: httpx.Client | None = None,
 ) -> dict[str, Any]:
     def _do_request(http_client: httpx.Client) -> dict[str, Any]:
-        last_exc: Exception | None = None
         for attempt in range(2):
             try:
                 response = http_client.get(url, params=params)
@@ -168,13 +168,11 @@ def _request_json_with_retry(
                     return payload
                 raise ValueError("Open-Meteo response JSON is not an object")
             except (httpx.RequestError, httpx.HTTPStatusError, ValueError) as exc:
-                last_exc = exc
                 if isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code < 500:
                     raise
                 if attempt == 1:
                     raise
-        assert last_exc is not None
-        raise last_exc
+        raise RuntimeError("Open-Meteo retry loop exhausted unexpectedly")
 
     if client is not None:
         return _do_request(client)
@@ -187,7 +185,8 @@ def _safe_float(value: Any, fallback: float) -> float:
     if value is None:
         return fallback
     try:
-        return float(value)
+        parsed = float(value)
+        return parsed if math.isfinite(parsed) else fallback
     except (TypeError, ValueError):
         return fallback
 

@@ -25,10 +25,9 @@ Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With
 | Code | Meaning | Example Body |
 | --- | --- | --- |
 | `200 OK` | Request succeeded | Endpoint-specific JSON |
-| `400 Bad Request` | Malformed JSON or invalid business action (e.g., unknown `plot_id`) | `{ "error": "BAD_REQUEST", "detail": "..." }` |
-| `404 Not Found` | Unknown `clusterId` or resource | `{ "error": "NOT_FOUND", "detail": "..." }` |
-| `422 Unprocessable Entity` | Pydantic schema validation error | `{ "error": "VALIDATION_ERROR", "detail": [...] }` |
-| `500 Internal Server Error` | Unhandled backend or upstream AWS failure | `{ "error": "INTERNAL_ERROR", "detail": "..." }` |
+| `400 Bad Request` | Malformed JSON, schema validation error, or invalid business action (e.g., unknown `plot_id`) | `{ "error": "validation_error", "detail": "..." }` |
+| `404 Not Found` | Unknown `clusterId` or resource | `{ "error": "not_found", "detail": "..." }` |
+| `500 Internal Server Error` | Unhandled backend or upstream AWS failure | `{ "error": "internal_error", "detail": "..." }` |
 
 ### Shared Enumerations & Invariants
 - `mode`: `"live" | "simulate_frost" | "post_frost"`
@@ -36,7 +35,7 @@ Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With
 - `pump_id`: `"pump-1" | "pump-2"` (feeder cap `max_concurrent_pumps: 2`)
 - `risk_level`: `"RED" | "AMBER" | "GREEN"`
 - `slot status`: `"CONFIRMED" | "SHIFTED" | "CANCELLED"`
-- `timeline_hours` and every `PlotState.hourly_canopy_c` contain **exactly 18 hourly points** (`18:00` through `11:00` IST).
+- `timeline_hours` and every `PlotState.hourly_canopy_c` contain **exactly 18 hourly points** (`14:00` through `07:00` IST).
 
 ---
 
@@ -82,9 +81,9 @@ Returns the full frost-risk, microclimate telemetry, feeder pump schedule, bilin
     "source": "open-meteo+physics-model"
   },
   "timeline_hours": [
-    "18:00", "19:00", "20:00", "21:00", "22:00", "23:00",
-    "00:00", "01:00", "02:00", "03:00", "04:00", "05:00",
-    "06:00", "07:00", "08:00", "09:00", "10:00", "11:00"
+    "14:00", "15:00", "16:00", "17:00", "18:00", "19:00",
+    "20:00", "21:00", "22:00", "23:00", "00:00", "01:00",
+    "02:00", "03:00", "04:00", "05:00", "06:00", "07:00"
   ],
   "plots": [
     {
@@ -111,32 +110,32 @@ Returns the full frost-risk, microclimate telemetry, feeder pump schedule, bilin
       "svg_polygon": "208,252 392,252 388,388 212,388",
       "svg_centroid": [300, 320],
       "assigned_slot": {
-        "slot_id": "slot-plot-1-1500",
+        "slot_id": "slot-plot-1-1715",
         "pump_id": "pump-1",
-        "start": "15:00",
-        "end": "16:00",
-        "duration_min": 60,
+        "start": "17:15",
+        "end": "18:00",
+        "duration_min": 45,
         "status": "CONFIRMED",
-        "note_en": "Afternoon feeder thermal-buffering irrigation on Pump 1",
-        "note_hi": "पंप 1 पर रात के पाले से बचाव हेतु दोपहर की सिंचाई तय"
+        "note_en": "Prime pre-dusk thermal buffer assigned for deep frost-pocket mustard",
+        "note_hi": "गहरे पाला-प्रवण सरसों खेत के लिए सर्वोत्तम गोधूलि सिंचाई स्लॉट तय"
       }
     }
   ],
   "pump_slots": [
     {
-      "slot_id": "slot-plot-1-1500",
+      "slot_id": "slot-plot-1-1715",
       "plot_id": "plot-1",
       "farmer_name_en": "Ramesh Chaudhary",
       "farmer_name_hi": "रमेश चौधरी",
       "crop": "mustard",
       "pump_id": "pump-1",
-      "start": "15:00",
-      "end": "16:00",
-      "duration_min": 60,
+      "start": "17:15",
+      "end": "18:00",
+      "duration_min": 45,
       "status": "CONFIRMED",
       "priority_score": 92.4,
-      "note_en": "Afternoon feeder thermal-buffering irrigation on Pump 1",
-      "note_hi": "पंप 1 पर रात के पाले से बचाव हेतु दोपहर की सिंचाई तय"
+      "note_en": "Prime pre-dusk thermal buffer assigned for deep frost-pocket mustard",
+      "note_hi": "गहरे पाला-प्रवण सरसों खेत के लिए सर्वोत्तम गोधूलि सिंचाई स्लॉट तय"
     }
   ],
   "agromet_advisory": {
@@ -183,7 +182,7 @@ Returns the full frost-risk, microclimate telemetry, feeder pump schedule, bilin
     "prune_lock_days_remaining": 0,
     "pmfby_hours_remaining": 72,
     "helpline_primary": "14447",
-    "helpline_secondary": "1800-180-1551",
+    "helpline_secondary": "1800-200-7710",
     "scouting_alerts": [
       {
         "crop": "mustard",

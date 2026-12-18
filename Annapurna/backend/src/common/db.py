@@ -12,6 +12,7 @@ from typing import Any
 
 import boto3
 from boto3.dynamodb.conditions import Attr, Key
+from botocore.exceptions import ClientError
 from pydantic import BaseModel
 
 from common.models import PumpSlot
@@ -200,6 +201,16 @@ class PalaGuardRepository:
                 decimals_to_floats(item) for item in sorted_plots
             ]
 
+        # Clean up extraneous stale plot keys if corrupted count (> 8 or stray IDs)
+        valid_ids = {f"plot-{i}" for i in range(1, 9)}
+        stale_plots = [p for p in plot_items if p.get("plot_id") not in valid_ids]
+        if stale_plots:
+            with self._plots_table.batch_writer() as batch:
+                for p in stale_plots:
+                    batch.delete_item(
+                        Key={"cluster_id": cluster_id, "plot_id": p["plot_id"]}
+                    )
+
         return self._seed_cluster_records(cluster_id)
 
     def reset_and_seed(self, cluster_id: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -382,11 +393,16 @@ class PalaGuardRepository:
         )
         if plot_min_canopy:
             for pid, canopy_c in plot_min_canopy.items():
-                self._plots_table.update_item(
-                    Key={"cluster_id": cluster_id, "plot_id": pid},
-                    UpdateExpression="SET min_canopy_c = :mc",
-                    ExpressionAttributeValues={":mc": floats_to_decimals(float(canopy_c))},
-                )
+                try:
+                    self._plots_table.update_item(
+                        Key={"cluster_id": cluster_id, "plot_id": pid},
+                        UpdateExpression="SET min_canopy_c = :mc",
+                        ConditionExpression="attribute_exists(plot_id)",
+                        ExpressionAttributeValues={":mc": floats_to_decimals(float(canopy_c))},
+                    )
+                except ClientError as exc:
+                    if exc.response.get("Error", {}).get("Code") != "ConditionalCheckFailedException":
+                        raise
 
     def get_cluster_and_plot(
         self, cluster_id: str, plot_id: str

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import binascii
+import json
 import logging
 import os
 import re
@@ -181,7 +182,7 @@ def lambda_handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]
             except ValidationError as exc:
                 return json_response(
                     400,
-                    {"error": "validation_error", "detail": exc.errors()},
+                    {"error": "validation_error", "detail": json.loads(exc.json(include_url=False))},
                 )
             except ValueError as exc:
                 return json_response(400, {"error": "validation_error", "detail": str(exc)})

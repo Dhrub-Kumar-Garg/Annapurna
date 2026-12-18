@@ -253,6 +253,11 @@ def resolve_slot_request(
     if plot_id not in plots_by_id:
         raise ValueError(f"Unknown plot_id: {plot_id}")
 
+    # Refresh cached slot priority scores against latest plot weather/risk scores
+    for slot in copied_slots:
+        if slot.plot_id in plots_by_id:
+            slot.priority_score = plots_by_id[slot.plot_id].priority_score
+
     requester = plots_by_id[plot_id]
 
     if action == "cancel":
@@ -515,27 +520,42 @@ def _handle_request(
 
     if nearest_open is not None:
         assigned_pump, assigned_start = nearest_open
+        assigned_status: SlotStatusLiteral = "SHIFTED"
     elif existing_req_slot is not None:
         assigned_pump, assigned_start = existing_req_slot.pump_id, existing_req_slot.start
+        assigned_status = existing_req_slot.status
     else:
         raise ValueError("No open feeder slot available")
 
     _, assigned_end, _, _ = WINDOW_BY_START[assigned_start]
+    kept_existing = nearest_open is None and existing_req_slot is not None
+    note_en = (
+        f"Higher-risk plots retained {requested_start}-{req_end}; kept existing "
+        f"window {assigned_start}-{assigned_end} on {assigned_pump}"
+        if kept_existing
+        else (
+            f"Higher-risk plots retained {requested_start}-{req_end}; assigned nearest open "
+            f"earlier window {assigned_start}-{assigned_end} on {assigned_pump}"
+        )
+    )
+    note_hi = (
+        f"अधिक पाला-जोखिम वाले खेतों के लिए {requested_start}-{req_end} सुरक्षित रहा; "
+        f"{assigned_pump} पर मौजूदा स्लॉट {assigned_start}-{assigned_end} यथावत रहा"
+        if kept_existing
+        else (
+            f"अधिक पाला-जोखिम वाले खेतों के लिए {requested_start}-{req_end} सुरक्षित रहा; "
+            f"{assigned_pump} पर निकटतम उपलब्ध स्लॉट {assigned_start}-{assigned_end} दिया गया"
+        )
+    )
     remaining_slots = [s for s in slots if s.plot_id != requester.id]
     remaining_slots.append(
         _build_pump_slot(
             requester,
             pump_id=assigned_pump,
             start=assigned_start,
-            status="SHIFTED",
-            note_en=(
-                f"Higher-risk plots retained {requested_start}-{req_end}; assigned nearest open "
-                f"earlier window {assigned_start}-{assigned_end} on {assigned_pump}"
-            ),
-            note_hi=(
-                f"अधिक पाला-जोखिम वाले खेतों के लिए {requested_start}-{req_end} सुरक्षित रहा; "
-                f"{assigned_pump} पर निकटतम उपलब्ध स्लॉट {assigned_start}-{assigned_end} दिया गया"
-            ),
+            status=assigned_status,
+            note_en=note_en,
+            note_hi=note_hi,
         )
     )
 

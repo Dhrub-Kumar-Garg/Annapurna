@@ -141,8 +141,8 @@ def score_village_frost(
         for i in range(18):
             hour_label = timeline_hours[i]
             f_night = _NIGHT_WEIGHT_BY_HOUR.get(hour_label, 1.0)
-            f_clear = max(0.0, 1.0 - (cloud_low[i] / 100.0))
-            f_calm = max(0.0, 1.0 - (wind_10m[i] / 16.0))
+            f_clear = min(1.0, max(0.0, 1.0 - (cloud_low[i] / 100.0)))
+            f_calm = min(1.0, max(0.0, 1.0 - (wind_10m[i] / 16.0)))
 
             dew_depression = max(0.0, temp_2m[i] - dew_2m[i])
             delta_rad = (

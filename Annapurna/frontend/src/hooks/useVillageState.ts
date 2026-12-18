@@ -91,6 +91,10 @@ export function useVillageState(
   const lastNonPostModeRef = useRef<AppMode>(
     mode === 'post_frost' ? 'simulate_frost' : mode,
   )
+  const selectedPlotIdRef = useRef<string>(selectedPlotId)
+  useEffect(() => {
+    selectedPlotIdRef.current = selectedPlotId
+  }, [selectedPlotId])
   const fetchSeqRef = useRef<number>(0)
   const hasInitializedScrubberRef = useRef<boolean>(false)
 
@@ -218,6 +222,8 @@ export function useVillageState(
   }, [])
 
   const selectPlot = useCallback((plotId: string) => {
+    if (!plotId || plotId === selectedPlotIdRef.current) return
+    selectedPlotIdRef.current = plotId
     setLoading(true)
     setSelectedPlotId(plotId)
   }, [])

@@ -35,8 +35,8 @@ export const COORDINATOR_CREDENTIAL: CoordinatorCredential = {
 export const FARMER_CREDENTIALS: FarmerCredential[] = [
   {
     plotId: 'plot-1',
-    nameEn: 'Ramesh Kumar',
-    nameHi: 'रमेश कुमार',
+    nameEn: 'Ramesh Chaudhary',
+    nameHi: 'रमेश चौधरी',
     cropEn: 'Mustard',
     cropHi: 'सरसों',
     username: 'ramesh',
@@ -71,8 +71,8 @@ export const FARMER_CREDENTIALS: FarmerCredential[] = [
   },
   {
     plotId: 'plot-5',
-    nameEn: 'Sunita Meena',
-    nameHi: 'सुनीता मीणा',
+    nameEn: 'Sunita Verma',
+    nameHi: 'सुनीता वर्मा',
     cropEn: 'Tomato',
     cropHi: 'टमाटर',
     username: 'sunita',
@@ -80,8 +80,8 @@ export const FARMER_CREDENTIALS: FarmerCredential[] = [
   },
   {
     plotId: 'plot-6',
-    nameEn: 'Brijesh Gurjar',
-    nameHi: 'बृजेश गुर्जर',
+    nameEn: 'Brijesh Meena',
+    nameHi: 'बृजेश मीणा',
     cropEn: 'Gram',
     cropHi: 'चना',
     username: 'brijesh',

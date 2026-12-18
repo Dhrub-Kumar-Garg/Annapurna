@@ -141,6 +141,7 @@ export function DamagePmfbyTab({
   const [notes, setNotes] = useState('')
   const [processingPhoto, setProcessingPhoto] = useState(false)
   const [saveNotice, setSaveNotice] = useState<string | null>(null)
+  const [saveError, setSaveError] = useState<string | null>(null)
 
   const pruneDays =
     postFrost.prune_lock_days_remaining > 0
@@ -185,20 +186,30 @@ export function DamagePmfbyTab({
 
   const handleSaveEvidence = async () => {
     if (!capturedPhoto || !currentPlot) return
-    const res = await onSubmitEvidence({
-      cluster_id: clusterId,
-      plot_id: currentPlot.id,
-      lat: capturedPhoto.lat,
-      lon: capturedPhoto.lon,
-      captured_at: capturedPhoto.capturedAt,
-      notes: notes.trim(),
-      image_base64: capturedPhoto.dataUrl,
-    })
+    setSaveError(null)
+    setSaveNotice(null)
+    try {
+      const res = await onSubmitEvidence({
+        cluster_id: clusterId,
+        plot_id: currentPlot.id,
+        lat: capturedPhoto.lat,
+        lon: capturedPhoto.lon,
+        captured_at: capturedPhoto.capturedAt,
+        notes: notes.trim(),
+        image_base64: capturedPhoto.dataUrl,
+      })
 
-    if (res.saved) {
-      setCapturedPhoto(null)
-      setNotes('')
-      setSaveNotice(t.damageTab.evidenceSavedSuccess)
+      if (res.saved) {
+        setCapturedPhoto(null)
+        setNotes('')
+        setSaveNotice(t.damageTab.evidenceSavedSuccess)
+      }
+    } catch {
+      setSaveError(
+        lang === 'hi'
+          ? 'फोटो प्रमाण सेव करने में समस्या आई। कृपया पुनः प्रयास करें।'
+          : 'Could not save evidence photo. Please try again.',
+      )
     }
   }
 
@@ -472,7 +483,15 @@ export function DamagePmfbyTab({
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
-              <span className="rounded-full border border-[#C8643B]/40 bg-[#F9EBE4] px-2 py-0.5 text-[#9F4420] tabular-nums">
+              <span
+                className={`rounded-full border px-2 py-0.5 tabular-nums ${
+                  currentPlot.risk_level === 'RED'
+                    ? 'border-[#C8643B]/40 bg-[#F9EBE4] text-[#9F4420]'
+                    : currentPlot.risk_level === 'AMBER'
+                      ? 'border-[#B88D16]/50 bg-[#FCF4D9] text-[#242926]'
+                      : 'border-[#3E8E55]/45 bg-[#E5F2E8] text-[#2A643B]'
+                }`}
+              >
                 {currentPlot.min_canopy_c.toFixed(1)}°C
               </span>
               <span className="inline-flex items-center gap-1 rounded-full border border-[#3B5B78]/35 bg-[#E8EFF5] px-2 py-0.5 font-mono text-[#3B5B78]">
@@ -481,6 +500,14 @@ export function DamagePmfbyTab({
               </span>
             </div>
           </div>
+        )}
+
+        {currentPlot && currentPlot.risk_level === 'GREEN' && (
+          <p className="rounded-xl border border-[#3E8E55]/35 bg-[#E5F2E8] px-3 py-2 text-[11px] font-bold text-[#2A643B]">
+            {lang === 'hi'
+              ? `वर्तमान लाइव मौसम (${currentPlot.min_canopy_c.toFixed(1)}°C) में पाला नहीं है — पाला दावा रिकॉर्ड करने के लिए ऊपर "पाला सिमुलेट करें" या "पाले के बाद" चुनें।`
+              : `Current Live Weather (${currentPlot.min_canopy_c.toFixed(1)}°C) is above frost threshold — switch to Simulate Frost or Morning After before logging frost claim proof.`}
+          </p>
         )}
 
         {/* 3-Step Visual Guide */}
@@ -573,6 +600,15 @@ export function DamagePmfbyTab({
                   : t.damageTab.saveEvidenceBtn}
               </span>
             </button>
+          </div>
+        )}
+
+        {saveError && (
+          <div
+            role="alert"
+            className="rounded-xl border border-[#C8643B]/60 bg-[#F9EBE4] px-3.5 py-2.5 text-xs font-bold text-[#9F4420]"
+          >
+            {saveError}
           </div>
         )}
 

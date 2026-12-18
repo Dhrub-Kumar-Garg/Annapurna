@@ -396,7 +396,7 @@ export const STRINGS: Record<Lang, UiStrings> = {
         'निचले खेतों में भी पत्तियों का तापमान 4°C से ऊपर है। नियमित सिंचाई और फसल निगरानी जारी रखें।',
       postFrostTitle: 'पाला बीत चुका है — पहले नुकसान दर्ज करें, फसल न काटें!',
       postFrostBody:
-        '14 दिन तक जली हुई टहनियां न काटें और 72 घंटे के भीतर 14447 या नीचे दिए फॉर्म से फोटो सहित PMFBY सूचना भेजें।',
+        '7 दिन तक जली हुई टहनियां न काटें और 72 घंटे के भीतर 14447 या नीचे दिए फॉर्म से फोटो सहित PMFBY सूचना भेजें।',
       offlineTitle: 'इंटरनेट बंद है — पिछला सेव किया डेटा दिख रहा है',
       offlineBody:
         'नेटवर्क न होने पर भी आपका आखिरी सेव डेटा और फोटो यहीं सुरक्षित हैं। नेटवर्क आते ही भेजें।',
@@ -425,7 +425,7 @@ export const STRINGS: Record<Lang, UiStrings> = {
       dewPointLabel: 'ओस बिंदु',
       soilTempLabel: 'मिट्टी का तापमान',
       moistureLabel: 'मिट्टी की नमी',
-      curveTitle: '18 घंटे का पत्ती तापमान अनुमान (शाम 6 बजे – सुबह 11 बजे)',
+      curveTitle: '18 घंटे का पत्ती तापमान अनुमान (दोपहर 2 बजे – सुबह 7 बजे)',
       curveSubtitle: 'हल्की सिंचाई से मिट्टी की गर्मी बाहर आकर पत्तियों को पाले से बचाती है',
       frostThresholdLabel: 'पाला सीमा (0°C)',
       nadirLabel: 'सुबह सबसे कम तापमान',
@@ -627,7 +627,7 @@ export const STRINGS: Record<Lang, UiStrings> = {
       hoursRemainingLabel: 'बीमा सूचना के बचे घंटे',
       pruneLockLabel: 'कटाई रोक (प्रूनिंग लॉक)',
       pruneLockWarning:
-        '14 दिन तक पाले से झुलसी फसल की कटाई या जुताई न करें — नई कोंपलें निकल सकती हैं और सर्वे के लिए फसल खड़ी रहना जरूरी है।',
+        '7 दिन तक पाले से झुलसी फसल की कटाई या जुताई न करें — अगली ठंडी रात में निचले तने के बचाव व सर्वे के लिए फसल खड़ी रहना जरूरी है।',
       helplinePrimaryLabel: 'PMFBY कृषि रक्षक हेल्पलाइन',
       helplineSecondaryLabel: 'किसान कॉल सेंटर (मुफ्त)',
       perilNoticeTitle: 'बीमा नियम सूचना',
@@ -750,7 +750,7 @@ export const STRINGS: Record<Lang, UiStrings> = {
       safeNightTitle: 'No radiation frost expected tonight',
       safeNightBody:
         'Canopy temperatures across all 8 Bharatpur plots stay safely above 4°C. Maintain normal schedule.',
-      postFrostTitle: 'Post-Frost Window Active — Do NOT prune for 14 days!',
+      postFrostTitle: 'Post-Frost Window Active — Do NOT prune for 7 days!',
       postFrostBody:
         'Log geo-tagged damage photos within the 72-hour PMFBY window and call 14447 before disturbing damaged shoots.',
       offlineTitle: 'Offline — showing last saved village state',
@@ -781,7 +781,7 @@ export const STRINGS: Record<Lang, UiStrings> = {
       dewPointLabel: 'Dew Point',
       soilTempLabel: 'Surface Soil Temp',
       moistureLabel: 'Soil Moisture',
-      curveTitle: '18-Hour Canopy Cooling Curve (18:00 – 11:00 IST)',
+      curveTitle: '18-Hour Canopy Cooling Curve (14:00 – 07:00 IST)',
       curveSubtitle: 'Light pre-sunset irrigation releases soil latent heat to buffer freezing leaves',
       frostThresholdLabel: 'Frost Threshold (0°C)',
       nadirLabel: 'Pre-Dawn Minimum',
@@ -983,7 +983,7 @@ export const STRINGS: Record<Lang, UiStrings> = {
       hoursRemainingLabel: 'PMFBY Hours Remaining',
       pruneLockLabel: 'No-Prune Safety Lock',
       pruneLockWarning:
-        'Wait 14 days before pruning or ploughing frost-scorched shoots so auxiliary buds recover and loss assessors can inspect.',
+        'Wait 7 days before pruning or ploughing frost-scorched shoots so scorched outer leaves insulate lower stems and loss assessors can inspect.',
       helplinePrimaryLabel: 'PMFBY Krishi Rakshak Helpline',
       helplineSecondaryLabel: 'Kisan Call Centre (Toll-Free)',
       perilNoticeTitle: 'Coverage & Peril Notice',

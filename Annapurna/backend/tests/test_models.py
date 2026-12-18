@@ -336,3 +336,34 @@ def test_invalid_literals_and_malformed_inputs_raise_validation_error() -> None:
     village_data.pop("weather_summary")
     with pytest.raises(ValidationError):
         VillageState.model_validate(village_data)
+
+    bad_timeline = _sample_village_state().model_dump(mode="json")
+    bad_timeline["timeline_hours"] = ["14:00"] * 17
+    with pytest.raises(ValidationError):
+        VillageState.model_validate(bad_timeline)
+
+    with pytest.raises(ValidationError):
+        SlotRequestBody(
+            plot_id="   ",
+            requested_start="16:30",
+            action="request",
+            mode="live",
+            lang="hi",
+        )
+
+    with pytest.raises(ValidationError):
+        TtsRequestBody(text="   \n\t ", lang="hi")
+
+    with pytest.raises(ValidationError):
+        TtsRequestBody(text="x" * 601, lang="hi")
+
+    with pytest.raises(ValidationError):
+        EvidenceRequestBody(
+            cluster_id="../escape",
+            plot_id="plot-1",
+            lat=27.2144,
+            lon=77.5028,
+            captured_at="2026-12-16T07:15:00+05:30",
+            notes="",
+            image_base64="abc",
+        )

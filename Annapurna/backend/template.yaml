@@ -52,6 +52,7 @@ Resources:
         AllowHeaders:
           - Content-Type
           - Authorization
+          - X-Requested-With
 
   PalaGuardClustersTable:
     Type: AWS::DynamoDB::Table

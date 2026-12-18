@@ -51,14 +51,6 @@ def lambda_handler(event: dict[str, Any] | None = None, context: Any = None) -> 
         plot_id="plot-1",
     )
 
-    repo.save_cluster_evaluation(
-        cluster_id,
-        mode,
-        state.cluster.evaluated_at,
-        state.weather_summary,
-        plot_min_canopy={p.id: p.min_canopy_c for p in state.plots},
-    )
-
     summary: dict[str, Any] = {
         "event": "daily_frost_evaluation_complete",
         "cluster_id": state.cluster.id,

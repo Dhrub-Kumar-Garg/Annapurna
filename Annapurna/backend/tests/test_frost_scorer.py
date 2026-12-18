@@ -118,3 +118,20 @@ def test_cold_alert_label_when_standard_temp_below_3_5() -> None:
     assert summary.standard_app_temp_c == 3.0
     assert summary.standard_app_label_en == "Cold Alert"
     assert summary.standard_app_label_hi == "शीतलहर चेतावनी"
+
+
+def test_negative_cloud_or_wind_readings_clamp_cleanly() -> None:
+    plots = get_default_plots()
+    baseline = get_simulated_frost_forecast()
+    zero_fc = get_simulated_frost_forecast()
+    zero_fc["cloud_cover_low"] = [0.0] * 18
+    zero_fc["wind_speed_10m"] = [0.0] * 18
+
+    neg_fc = get_simulated_frost_forecast()
+    neg_fc["cloud_cover_low"] = [-25.0] * 18
+    neg_fc["wind_speed_10m"] = [-10.0] * 18
+
+    zero_scored, _ = score_village_frost(plots, zero_fc, mode="simulate_frost")
+    neg_scored, _ = score_village_frost(plots, neg_fc, mode="simulate_frost")
+    assert neg_scored[0].hourly_canopy_c == zero_scored[0].hourly_canopy_c
+    assert len(baseline["temperature_2m"]) == 18

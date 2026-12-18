@@ -118,6 +118,12 @@ export function VillageSvgMap({
     hourTemps.length > 0 ? Math.min(...hourTemps) : weatherSummary.lowest_canopy_c
 
   const midnightIdx = timelineHours.indexOf('00:00')
+  const sunsetIdx =
+    timelineHours.indexOf('17:00') !== -1
+      ? timelineHours.indexOf('17:00')
+      : timelineHours.indexOf('18:00') !== -1
+        ? timelineHours.indexOf('18:00')
+        : 0
   const peakFrostIdx =
     timelineHours.indexOf('04:00') !== -1
       ? timelineHours.indexOf('04:00')
@@ -131,11 +137,11 @@ export function VillageSvgMap({
     {
       key: 'start',
       index: 0,
-      label: `${timelineHours[0] ?? '18:00'} • ${t.villageMap.markerStart}`,
+      label: `${timelineHours[0] ?? '14:00'} • ${t.villageMap.markerStart}`,
     },
     {
       key: 'sunset',
-      index: 0,
+      index: sunsetIdx,
       label: t.villageMap.markerSunset,
     },
     {

@@ -59,13 +59,18 @@ _MANDATORY_DONT_LIST: tuple[BilingualText, ...] = (
 
 
 def _format_window_12h(start_24: str, end_24: str) -> tuple[str, str]:
-    """Convert 24h afternoon slot strings (e.g. 17:15-18:00) into natural Hindi & English."""
+    """Convert 24h slot strings (e.g. 17:15-18:00) into natural Hindi & English."""
     sh, sm = (int(part) for part in start_24.split(":", 1))
     eh, em = (int(part) for part in end_24.split(":", 1))
-    s12 = f"{sh - 12 if sh > 12 else sh}:{sm:02d}"
-    e12 = f"{eh - 12 if eh > 12 else eh}:{em:02d}"
-    period_hi = "शाम" if sh >= 16 else "दोपहर"
-    return f"आज {period_hi} {s12}–{e12} बजे", f"{s12}–{e12} PM"
+    s12_h = 12 if sh % 12 == 0 else sh % 12
+    e12_h = 12 if eh % 12 == 0 else eh % 12
+    s12 = f"{s12_h}:{sm:02d}"
+    e12 = f"{e12_h}:{em:02d}"
+    period_hi = "सुबह" if sh < 12 else ("शाम" if sh >= 16 else "दोपहर")
+    s_ampm = "AM" if sh < 12 else "PM"
+    e_ampm = "AM" if eh < 12 else "PM"
+    en_window = f"{s12}–{e12} {e_ampm}" if s_ampm == e_ampm else f"{s12} {s_ampm}–{e12} {e_ampm}"
+    return f"आज {period_hi} {s12}–{e12} बजे", en_window
 
 
 def _build_headlines(plot: PlotState) -> tuple[str, str]:
@@ -200,6 +205,8 @@ def build_post_frost_state(
     if now_iso:
         try:
             ref_dt = datetime.fromisoformat(now_iso.replace("Z", "+00:00"))
+            if ref_dt.tzinfo is None:
+                ref_dt = ref_dt.replace(tzinfo=IST)
         except ValueError:
             ref_dt = datetime.now(IST)
     else:

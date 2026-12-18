@@ -140,6 +140,7 @@ export function App() {
     onTogglePostFrost: handleTogglePostFrost,
     onToggleLanguage: handleToggleLanguage,
     onTogglePlay: togglePlaying,
+    enabled: Boolean(session),
   })
 
   const handleSpeak = useCallback(

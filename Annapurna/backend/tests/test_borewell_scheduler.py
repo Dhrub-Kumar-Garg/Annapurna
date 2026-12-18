@@ -154,3 +154,20 @@ def test_open_lane_request_and_validation_errors() -> None:
 
     with pytest.raises(ValueError, match="Invalid requested_start"):
         resolve_slot_request(plots, slots, plot_id="plot-3", requested_start="19:00", action="request")
+
+
+def test_resolve_slot_request_refreshes_stale_cached_priority_scores() -> None:
+    scored = _scored_simulate_frost_plots()
+    plots, slots = build_initial_schedule(scored)
+
+    # Inject an artificially inflated stale priority score on cached plot-7 slot
+    for s in slots:
+        if s.plot_id == "plot-7":
+            s.priority_score = 999.0
+
+    updated_plots, updated_slots, summary = resolve_slot_request(
+        plots, slots, plot_id="plot-3", requested_start="16:30", action="request"
+    )
+    _assert_invariants(updated_plots, updated_slots)
+    assert summary["winner_plot_id"] == "plot-3"
+    assert summary["shifted_plot_id"] == "plot-7"

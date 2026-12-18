@@ -13,7 +13,7 @@ from botocore.config import Config
 CORS_HEADERS: dict[str, str] = {
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type,Authorization",
+    "Access-Control-Allow-Headers": "Content-Type,Authorization,X-Requested-With",
 }
 
 JSON_HEADERS: dict[str, str] = {

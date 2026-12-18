@@ -181,12 +181,42 @@ export async function requestBorewellSlot(
     cacheVillageState(state)
     return { ...state, isOfflineFallback: false }
   } catch {
+    const mockResolved = resolveMockSlotConflict(clusterId, body)
     const cached = readCachedVillageState()
     if (cached) {
-      return { ...cached, isOfflineFallback: true }
+      const slotByPlot = new Map(
+        mockResolved.pump_slots
+          .filter((slot) => slot.status !== 'CANCELLED')
+          .map((slot) => [slot.plot_id, slot]),
+      )
+      const updatedCached: VillageState = {
+        ...cached,
+        pump_slots: mockResolved.pump_slots,
+        agent_trace: mockResolved.agent_trace,
+        plots: cached.plots.map((plot) => {
+          const matched = slotByPlot.get(plot.id)
+          return {
+            ...plot,
+            assigned_slot: matched
+              ? {
+                  slot_id: matched.slot_id,
+                  pump_id: matched.pump_id,
+                  start: matched.start,
+                  end: matched.end,
+                  duration_min: matched.duration_min,
+                  status: matched.status,
+                  note_en: matched.note_en,
+                  note_hi: matched.note_hi,
+                }
+              : null,
+          }
+        }),
+      }
+      cacheVillageState(updatedCached)
+      return { ...updatedCached, isOfflineFallback: true }
     }
-    const localResolved = resolveMockSlotConflict(clusterId, body)
-    return { ...localResolved, isOfflineFallback: true }
+    cacheVillageState(mockResolved)
+    return { ...mockResolved, isOfflineFallback: true }
   }
 }
 
@@ -206,10 +236,14 @@ export async function seedVillage(
       method: 'POST',
       body: JSON.stringify({}),
     })
-    const maybeState = normalizeStateResponse(raw)
-    if (maybeState && 'plots' in maybeState && Array.isArray(maybeState.plots)) {
-      cacheVillageState(maybeState)
-      return { ...maybeState, isOfflineFallback: false }
+    if (
+      raw &&
+      typeof raw === 'object' &&
+      ('plots' in raw || 'state' in raw || 'village_state' in raw)
+    ) {
+      const state = normalizeStateResponse(raw)
+      cacheVillageState(state)
+      return { ...state, isOfflineFallback: false }
     }
     return await fetchVillageState(clusterId)
   } catch {
