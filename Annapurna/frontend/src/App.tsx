@@ -7,6 +7,7 @@ import {
   saveStoredSession,
 } from './auth/credentials'
 import { BeforeAfterBanner } from './components/BeforeAfterBanner'
+import { CommunityTab } from './components/CommunityTab'
 import { CoordinatorDashboard } from './components/CoordinatorDashboard'
 import { DamagePmfbyTab } from './components/DamagePmfbyTab'
 import { FarmerIntroSplash } from './components/FarmerIntroSplash'
@@ -242,6 +243,9 @@ export function App() {
     }
 
     if (activeTab === 'damage') return renderDamageTab()
+    if (activeTab === 'community' && session) {
+      return <CommunityTab session={session} lang={lang} />
+    }
 
     return (
       <div className="w-full min-w-0 space-y-3.5 sm:space-y-4">
@@ -307,6 +311,9 @@ export function App() {
         mutating={mutating}
         compact={compact}
         damageWorkspace={renderDamageTab()}
+        communityWorkspace={
+          session ? <CommunityTab session={session} lang={lang} /> : null
+        }
         onSelectPlot={handleSelectPlot}
         onScrub={setScrubberIndex}
         onTogglePlay={togglePlaying}
